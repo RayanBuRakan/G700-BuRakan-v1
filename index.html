@@ -1018,8 +1018,10 @@
         width: 100%;
         background: #ffffff !important;
         color: #111111 !important;
-        padding: 18mm;
+        padding: 16mm;
         font-family: 'IBM Plex Sans Arabic', sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .print-table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 18px; font-size: 12px; }
       .print-table th, .print-table td { border: 1px solid #cccccc; padding: 7px; text-align: right; }
@@ -1162,7 +1164,7 @@
           <div class="top-actions">
             <button type="button" class="gh-cloud-pill" onclick="syncWithGitHubCloud(false)" title="فحص تحديثات GitHub">
               <span id="gh-status-dot" class="gh-dot"></span>
-              <span class="num">v2050.2.1</span>
+              <span class="num">v2050.2.3</span>
               <span id="gh-status-label">محدّث</span>
             </button>
 
@@ -1415,48 +1417,64 @@
             <div id="location-trip-results" style="background:rgba(7, 10, 15, 0.92); border:1px solid rgba(var(--mode-aura-rgb), 0.42); border-radius:16px; padding:16px; margin-top:4px;"></div>
           </div>
 
-          <!-- Daily Fuel & Electricity Consumption Log (Editable & Deletable) -->
+          <!-- Monthly Paid Fuel & Electricity Spending Log + Auto-Archive + Chart + PDF -->
           <div class="glass-card">
             <div class="card-header">
-              <div class="card-title">سجل صرفية البنزين والكهرباء اليومي (بتاريخ اليوم • قابل للتعديل والحذف)</div>
-              <span id="daily-consumption-total-badge" class="badge badge-tan num">0.00 SAR</span>
+              <div>
+                <div class="card-title">إحصائية المدفوع الشهري للبنزين والكهرباء (أرشفة تلقائية كل شهر)</div>
+                <div id="active-month-subtitle" style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">
+                  يبدأ كل شهر ميلادي من الصفر تلقائياً وتُحفظ الأشهر السابقة في الأرشيف الإحصائي
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <select id="spending-month-selector" class="form-control" style="min-height:36px; padding:4px 10px; font-size:12px; width:auto;" onchange="selectSpendingMonth(this.value)"></select>
+                <button type="button" class="btn btn-sm btn-tan" onclick="exportMonthlySpendingPDF()">📄 تصدير PDF + الرسم البياني</button>
+              </div>
             </div>
 
+            <!-- Selected Month Summary Stats -->
+            <div id="spending-summary-stats" class="grid-3" style="margin-bottom:14px;"></div>
+
+            <!-- Monthly Visual Chart (Fuel vs Electricity across months) -->
+            <div style="background:rgba(7,10,15,0.72); border:1px solid var(--border-subtle); border-radius:14px; padding:14px; margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <strong style="font-size:13px; color:var(--accent-gold-light);">📊 الرسم البياني الشهري للمدفوع (بنزين مقابل كهرباء)</strong>
+                <div style="display:flex; gap:12px; font-size:11.5px;">
+                  <span style="display:inline-flex; align-items:center; gap:5px; color:var(--status-orange);"><span style="width:10px; height:10px; border-radius:3px; background:#FFAA2B; display:inline-block;"></span> بنزين (SAR)</span>
+                  <span style="display:inline-flex; align-items:center; gap:5px; color:var(--status-green);"><span style="width:10px; height:10px; border-radius:3px; background:#2EE584; display:inline-block;"></span> كهرباء (SAR)</span>
+                </div>
+              </div>
+              <div id="monthly-spending-chart-container"></div>
+            </div>
+
+            <!-- Add Payment Form -->
             <form onsubmit="addDailyConsumptionEntry(event)" style="margin-bottom:14px;">
               <div class="grid-4">
                 <div class="form-group">
-                  <label class="form-label">تاريخ يوم الصرفية</label>
+                  <label class="form-label">تاريخ يوم الدفع</label>
                   <input type="date" id="cons-date" class="form-control" required />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">المسافة المقطوعة في اليوم (كم)</label>
-                  <input type="number" step="0.1" id="cons-distance" class="form-control num" placeholder="مثال: 85" oninput="autoEstimateDailyConsumptionCost()" required />
+                  <label class="form-label">المبلغ المدفوع للبنزين (SAR)</label>
+                  <input type="number" step="0.01" id="cons-fuel-sar" class="form-control num" value="0" min="0" placeholder="مثال: 115" required />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">صرفية البنزين (لتر أو كم من 800)</label>
-                  <input type="number" step="0.1" id="cons-fuel-liters" class="form-control num" value="0" min="0" oninput="autoEstimateDailyConsumptionCost()" required />
+                  <label class="form-label">المبلغ المدفوع للكهرباء (SAR)</label>
+                  <input type="number" step="0.01" id="cons-elec-sar" class="form-control num" value="0" min="0" placeholder="مثال: 6.50" required />
                 </div>
                 <div class="form-group">
-                  <label class="form-label">صرفية الكهرباء (kWh)</label>
-                  <input type="number" step="0.1" id="cons-elec-kwh" class="form-control num" value="0" min="0" oninput="autoEstimateDailyConsumptionCost()" required />
+                  <label class="form-label">ملاحظات (المحطة / الشاحن)</label>
+                  <input type="text" id="cons-notes" class="form-control" placeholder="مثال: تعبئة فل بنزين 95 أو شحن منزلي" />
                 </div>
               </div>
 
-              <div class="grid-3">
-                <div class="form-group">
-                  <label class="form-label">إجمالي التكلفة (ريال SAR)</label>
-                  <input type="number" step="0.01" id="cons-cost-sar" class="form-control num" placeholder="تُحسب تلقائياً أو أدخلها" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">وصف المشوار / ملاحظات اليوم</label>
-                  <input type="text" id="cons-notes" class="form-control" placeholder="مثال: مشوار مكة - جدة مود Comfort" />
-                </div>
-                <div class="form-group" style="justify-content:flex-end;">
-                  <button type="submit" class="btn btn-tan" style="width:100%;">+ تسجيل صرفية اليوم</button>
-                </div>
-              </div>
+              <button type="submit" class="btn btn-tan" style="width:100%;">+ تدوين المدفوع في سجل الشهر</button>
             </form>
 
+            <!-- Monthly Archive Pills -->
+            <div id="monthly-archive-pills-bar" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+
+            <!-- Selected Month Entries List -->
             <div id="daily-consumption-history-list" style="display:flex; flex-direction:column; gap:9px; max-height:360px; overflow-y:auto;"></div>
           </div>
 
@@ -1864,7 +1882,7 @@
     /* ========================================================================
        CORE APPLICATION STATE & STORAGE
        ======================================================================== */
-    const APP_VERSION = '2050.2.1';
+    const APP_VERSION = '2050.2.3';
     const STORAGE_KEY = 'jetour_g700_phev_2026_clean_v1';
     const DOCK_STATE_KEY = 'jetour_g700_dock_collapsed_v1';
 
@@ -1876,6 +1894,13 @@
     let currentPlaceLabel = 'جاري تحديد موقعك الحالي...';
     let wasMovingRecently = false;
     let lastAutoParkTimestamp = 0;
+
+    function getCurrentYearMonth() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    let selectedSpendingMonth = getCurrentYearMonth();
 
     const DEFAULT_STATE = {
       purchaseDate: '2026-09-28',
@@ -2491,7 +2516,7 @@
     }
 
     /* ========================================================================
-       MODULE 2: AUTO DISTANCE CALCULATION + GOOGLE MAPS PICKER + DAILY LOGS
+       MODULE 2: AUTO DISTANCE + GOOGLE MAPS PICKER + MONTHLY SPENDING ARCHIVE & PDF
        ======================================================================== */
     function loadTariffsToInputs() {
       const t = appState.tariffs || DEFAULT_STATE.tariffs;
@@ -2606,7 +2631,7 @@
         const parsed = parseCoordinatesFromText(trimmed);
         if (parsed) return parsed;
         if (currentCoords) return { lat: currentCoords.latitude, lon: currentCoords.longitude };
-        return { lat: 21.3891, lon: 39.8579 }; // Makkah fallback
+        return { lat: 21.3891, lon: 39.8579 };
       }
 
       const directCoords = parseCoordinatesFromText(trimmed);
@@ -2652,7 +2677,6 @@
       }
 
       if (window._tripOriginCoords && window._tripDestCoords) {
-        // Try OSRM driving route distance first, fallback to road-adjusted Haversine
         try {
           const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${window._tripOriginCoords.lon},${window._tripOriginCoords.lat};${window._tripDestCoords.lon},${window._tripDestCoords.lat}?overview=false`;
           const res = await fetch(osrmUrl);
@@ -2973,10 +2997,7 @@
               📍 ${origin} ➔ 🏁 ${dest} (<span class="num">${distKm}</span> كم) • <span style="color:${selectedMode.color};">${selectedMode.icon} ${selectedMode.arName}</span>
             </div>
           </div>
-          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-tan" onclick="logCurrentCalculatedTripToDaily()">+ تسجيل هذه الصرفية بتاريخ اليوم</button>
-            <a href="${gmapsRouteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="text-decoration:none;">🗺️ قوقل ماب</a>
-          </div>
+          <a href="${gmapsRouteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="text-decoration:none;">🗺️ قوقل ماب</a>
         </div>
 
         <div class="grid-4" style="margin-bottom:12px;">
@@ -3041,77 +3062,95 @@
       `;
     }
 
-    /* ================= DAILY FUEL & ELECTRICITY CONSUMPTION LOG ================= */
-    function autoEstimateDailyConsumptionCost() {
-      const liters = Number(document.getElementById('cons-fuel-liters').value) || 0;
-      const kwh = Number(document.getElementById('cons-elec-kwh').value) || 0;
-      const p91 = Number(document.getElementById('tariff-p91').value) || 2.18;
-      const p95 = Number(document.getElementById('tariff-p95').value) || 2.33;
-      const activeGrade = document.getElementById('active-fuel-grade').value || '95';
-      const fuelPrice = activeGrade === '95' ? p95 : p91;
-      const elecPrice = Number(document.getElementById('tariff-elec-ac').value) || 0.18;
+    /* ================= MONTHLY SPENDING ARCHIVE + VISUAL CHART + PDF ================= */
+    const ARABIC_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
 
-      const totalCost = (liters * fuelPrice) + (kwh * elecPrice);
-      document.getElementById('cons-cost-sar').value = totalCost.toFixed(2);
+    function formatYearMonthArabic(ym) {
+      if (!ym || !ym.includes('-')) return ym;
+      const [y, m] = ym.split('-');
+      const mIdx = Math.max(0, Math.min(11, parseInt(m, 10) - 1));
+      return `${ARABIC_MONTHS[mIdx]} ${y}`;
     }
 
-    function logCurrentCalculatedTripToDaily() {
-      const origin = document.getElementById('trip-origin-name').value || 'نقطة الانطلاق';
-      const dest = document.getElementById('trip-dest-name').value || 'الوجهة';
-      const distKm = Math.max(1, Number(document.getElementById('trip-distance-km').value) || 85);
-      const currentFuelRangeKm = Math.min(800, Math.max(0, Number(document.getElementById('trip-current-fuel-km').value) || 0));
-      const startSoc = Math.min(100, Math.max(0, Number(document.getElementById('trip-start-soc').value) || 0));
-      const chargeSource = document.getElementById('trip-charge-source').value || 'ac';
-      const selectedMode = DRIVE_MODES_DATA.find(m => m.id === selectedTripModeId) || DRIVE_MODES_DATA[1];
+    function getMonthlySpendingSummary() {
+      const logs = appState.dailyConsumptionLogs || [];
+      const currentYm = getCurrentYearMonth();
+      const map = {};
 
-      const calc = computeCostForModeAndDistance(selectedMode, distKm, startSoc, chargeSource, currentFuelRangeKm);
-      const todayStr = new Date().toISOString().slice(0, 10);
+      map[currentYm] = {
+        ym: currentYm,
+        label: formatYearMonthArabic(currentYm),
+        isCurrent: true,
+        fuelTotal: 0,
+        elecTotal: 0,
+        grandTotal: 0,
+        entries: []
+      };
 
-      appState.dailyConsumptionLogs = appState.dailyConsumptionLogs || [];
-      appState.dailyConsumptionLogs.unshift({
-        id: Date.now(),
-        date: todayStr,
-        distanceKm: distKm,
-        fuelLiters: Number(calc.litersUsed.toFixed(2)),
-        elecKwh: Number(calc.kwhUsed.toFixed(2)),
-        costSar: Number(calc.totalTripCost.toFixed(2)),
-        notes: `${origin} ➔ ${dest} (مود ${selectedMode.id})`
+      logs.forEach(item => {
+        const ym = (item.date && item.date.length >= 7) ? item.date.slice(0, 7) : currentYm;
+        if (!map[ym]) {
+          map[ym] = {
+            ym,
+            label: formatYearMonthArabic(ym),
+            isCurrent: ym === currentYm,
+            fuelTotal: 0,
+            elecTotal: 0,
+            grandTotal: 0,
+            entries: []
+          };
+        }
+        const f = typeof item.fuelPaidSar === 'number' ? item.fuelPaidSar : 0;
+        const el = typeof item.elecPaidSar === 'number' ? item.elecPaidSar : (Number(item.costSar) || 0);
+        map[ym].fuelTotal += f;
+        map[ym].elecTotal += el;
+        map[ym].grandTotal += (f + el);
+        map[ym].entries.push(item);
       });
 
-      saveState();
+      const allMonthsAsc = Object.values(map).sort((a, b) => a.ym.localeCompare(b.ym));
+      const allMonthsDesc = Object.values(map).sort((a, b) => b.ym.localeCompare(a.ym));
+      return { map, allMonthsAsc, allMonthsDesc, currentYm };
+    }
+
+    function selectSpendingMonth(ym) {
+      selectedSpendingMonth = ym;
       renderDailyConsumptionLogs();
-      showToast('تم تسجيل صرفية المشوار في سجل الصرفية اليومي');
     }
 
     function addDailyConsumptionEntry(e) {
       e.preventDefault();
       const date = document.getElementById('cons-date').value || new Date().toISOString().slice(0, 10);
-      const distanceKm = Number(document.getElementById('cons-distance').value) || 0;
-      const fuelLiters = Number(document.getElementById('cons-fuel-liters').value) || 0;
-      const elecKwh = Number(document.getElementById('cons-elec-kwh').value) || 0;
-      const costSar = Number(document.getElementById('cons-cost-sar').value) || 0;
+      const fuelPaidSar = Number(document.getElementById('cons-fuel-sar').value) || 0;
+      const elecPaidSar = Number(document.getElementById('cons-elec-sar').value) || 0;
       const notes = (document.getElementById('cons-notes').value || '').trim();
+
+      if (fuelPaidSar <= 0 && elecPaidSar <= 0) {
+        showToast('يرجى إدخال المبلغ المدفوع للبنزين أو الكهرباء');
+        return;
+      }
 
       appState.dailyConsumptionLogs = appState.dailyConsumptionLogs || [];
       appState.dailyConsumptionLogs.unshift({
         id: Date.now(),
         date,
-        distanceKm,
-        fuelLiters,
-        elecKwh,
-        costSar,
+        fuelPaidSar: Number(fuelPaidSar.toFixed(2)),
+        elecPaidSar: Number(elecPaidSar.toFixed(2)),
+        totalPaidSar: Number((fuelPaidSar + elecPaidSar).toFixed(2)),
         notes
       });
 
-      document.getElementById('cons-distance').value = '';
-      document.getElementById('cons-fuel-liters').value = '0';
-      document.getElementById('cons-elec-kwh').value = '0';
-      document.getElementById('cons-cost-sar').value = '';
+      selectedSpendingMonth = date.slice(0, 7);
+      document.getElementById('cons-fuel-sar').value = '0';
+      document.getElementById('cons-elec-sar').value = '0';
       document.getElementById('cons-notes').value = '';
 
       saveState();
       renderDailyConsumptionLogs();
-      showToast('تم تسجيل صرفية البنزين والكهرباء بتاريخ اليوم');
+      showToast(`تم تدوين المبلغ في سجل ${formatYearMonthArabic(selectedSpendingMonth)}`);
     }
 
     function openEditConsumptionLogModal(entryId) {
@@ -3119,36 +3158,29 @@
       const item = list.find(x => x.id === entryId);
       if (!item) return;
 
-      openModal('تعديل سجل صرفية البنزين والكهرباء', `
+      const fuelVal = typeof item.fuelPaidSar === 'number' ? item.fuelPaidSar : 0;
+      const elecVal = typeof item.elecPaidSar === 'number' ? item.elecPaidSar : 0;
+
+      openModal('تعديل سجل المدفوع للبنزين والكهرباء', `
         <form onsubmit="saveEditedConsumptionLog(event, ${item.id})">
           <div class="grid-2">
             <div class="form-group">
-              <label class="form-label">تاريخ الصرفية</label>
+              <label class="form-label">تاريخ يوم الدفع</label>
               <input type="date" id="edit-cons-date" class="form-control" value="${item.date}" required />
             </div>
             <div class="form-group">
-              <label class="form-label">المسافة (كم)</label>
-              <input type="number" step="0.1" id="edit-cons-dist" class="form-control num" value="${item.distanceKm}" required />
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">صرفية البنزين (لتر)</label>
-              <input type="number" step="0.01" id="edit-cons-fuel" class="form-control num" value="${item.fuelLiters}" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">صرفية الكهرباء (kWh)</label>
-              <input type="number" step="0.01" id="edit-cons-elec" class="form-control num" value="${item.elecKwh}" required />
-            </div>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">إجمالي التكلفة (SAR)</label>
-              <input type="number" step="0.01" id="edit-cons-cost" class="form-control num" value="${item.costSar}" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">ملاحظات / المشوار</label>
+              <label class="form-label">ملاحظات (المحطة / الشاحن)</label>
               <input type="text" id="edit-cons-notes" class="form-control" value="${item.notes || ''}" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">المبلغ المدفوع للبنزين (SAR)</label>
+              <input type="number" step="0.01" id="edit-cons-fuel" class="form-control num" value="${fuelVal}" min="0" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">المبلغ المدفوع للكهرباء (SAR)</label>
+              <input type="number" step="0.01" id="edit-cons-elec" class="form-control num" value="${elecVal}" min="0" required />
             </div>
           </div>
           <button type="submit" class="btn btn-tan" style="width:100%;">حفظ التعديلات</button>
@@ -3162,27 +3194,96 @@
       const idx = list.findIndex(x => x.id === entryId);
       if (idx === -1) return;
 
+      const newDate = document.getElementById('edit-cons-date').value;
+      const fuelPaidSar = Number(document.getElementById('edit-cons-fuel').value) || 0;
+      const elecPaidSar = Number(document.getElementById('edit-cons-elec').value) || 0;
+
       list[idx] = {
         ...list[idx],
-        date: document.getElementById('edit-cons-date').value,
-        distanceKm: Number(document.getElementById('edit-cons-dist').value) || 0,
-        fuelLiters: Number(document.getElementById('edit-cons-fuel').value) || 0,
-        elecKwh: Number(document.getElementById('edit-cons-elec').value) || 0,
-        costSar: Number(document.getElementById('edit-cons-cost').value) || 0,
+        date: newDate,
+        fuelPaidSar: Number(fuelPaidSar.toFixed(2)),
+        elecPaidSar: Number(elecPaidSar.toFixed(2)),
+        totalPaidSar: Number((fuelPaidSar + elecPaidSar).toFixed(2)),
         notes: document.getElementById('edit-cons-notes').value.trim()
       };
 
+      selectedSpendingMonth = newDate.slice(0, 7);
       saveState();
       closeModal();
       renderDailyConsumptionLogs();
-      showToast('تم تعديل سجل الصرفية بنجاح');
+      showToast('تم تعديل سجل المدفوع بنجاح');
     }
 
     function deleteConsumptionLog(entryId) {
       appState.dailyConsumptionLogs = (appState.dailyConsumptionLogs || []).filter(x => x.id !== entryId);
       saveState();
       renderDailyConsumptionLogs();
-      showToast('تم حذف سجل الصرفية');
+      showToast('تم حذف السجل');
+    }
+
+    function buildMonthlySpendingSVGChart(monthsAsc, highlightYm, isPrint = false) {
+      const chartMonths = monthsAsc.slice(-6);
+      const maxVal = Math.max(100, ...chartMonths.map(m => Math.max(m.fuelTotal, m.elecTotal, m.grandTotal)));
+      const width = 680;
+      const height = 220;
+      const padLeft = 48;
+      const padRight = 24;
+      const padTop = 24;
+      const padBottom = 46;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+      const groupW = plotW / Math.max(1, chartMonths.length);
+      const barW = Math.min(26, Math.max(12, groupW * 0.26));
+
+      const gridTextColor = isPrint ? '#444444' : '#8A96AB';
+      const gridLineColor = isPrint ? '#E2E8F0' : 'rgba(255,255,255,0.08)';
+      const fuelColor = isPrint ? '#D97706' : '#FFAA2B';
+      const elecColor = isPrint ? '#059669' : '#2EE584';
+      const activeBoxFill = isPrint ? 'rgba(214,158,96,0.12)' : 'rgba(214,158,96,0.14)';
+
+      let gridLines = '';
+      for (let i = 0; i <= 4; i++) {
+        const y = padTop + (plotH * i) / 4;
+        const val = Math.round(maxVal * (1 - i / 4));
+        gridLines += `
+          <line x1="${padLeft}" y1="${y}" x2="${width - padRight}" y2="${y}" stroke="${gridLineColor}" stroke-width="1" stroke-dasharray="${i === 4 ? '0' : '4 4'}" />
+          <text x="${padLeft - 8}" y="${y + 4}" fill="${gridTextColor}" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="end">${val}</text>
+        `;
+      }
+
+      let barsSvg = '';
+      chartMonths.forEach((m, idx) => {
+        const centerX = padLeft + groupW * idx + groupW / 2;
+        const fuelH = Math.max(m.fuelTotal > 0 ? 4 : 0, (m.fuelTotal / maxVal) * plotH);
+        const elecH = Math.max(m.elecTotal > 0 ? 4 : 0, (m.elecTotal / maxVal) * plotH);
+        const fuelY = padTop + plotH - fuelH;
+        const elecY = padTop + plotH - elecH;
+        const isSel = m.ym === highlightYm;
+
+        if (isSel) {
+          barsSvg += `<rect x="${centerX - groupW * 0.42}" y="${padTop - 6}" width="${groupW * 0.84}" height="${plotH + 34}" rx="8" fill="${activeBoxFill}" stroke="#D69E60" stroke-width="1" />`;
+        }
+
+        barsSvg += `
+          <g style="cursor:pointer;" onclick="selectSpendingMonth('${m.ym}')">
+            <rect x="${centerX - barW - 2}" y="${fuelY}" width="${barW}" height="${fuelH}" rx="4" fill="${fuelColor}" />
+            ${m.fuelTotal > 0 ? `<text x="${centerX - barW / 2 - 2}" y="${fuelY - 5}" fill="${fuelColor}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">${Math.round(m.fuelTotal)}</text>` : ''}
+
+            <rect x="${centerX + 2}" y="${elecY}" width="${barW}" height="${elecH}" rx="4" fill="${elecColor}" />
+            ${m.elecTotal > 0 ? `<text x="${centerX + barW / 2 + 2}" y="${elecY - 5}" fill="${elecColor}" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" text-anchor="middle">${Math.round(m.elecTotal)}</text>` : ''}
+
+            <text x="${centerX}" y="${padTop + plotH + 17}" fill="${isSel ? '#D69E60' : gridTextColor}" font-size="10.5" font-weight="${isSel ? '700' : '600'}" text-anchor="middle">${m.label}</text>
+            <text x="${centerX}" y="${padTop + plotH + 30}" fill="${gridTextColor}" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">${m.grandTotal.toFixed(0)} SAR</text>
+          </g>
+        `;
+      });
+
+      return `
+        <svg viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; display:block;">
+          ${gridLines}
+          ${barsSvg}
+        </svg>
+      `;
     }
 
     function renderDailyConsumptionLogs() {
@@ -3191,30 +3292,81 @@
         dateInput.value = new Date().toISOString().slice(0, 10);
       }
 
+      const { map, allMonthsAsc, allMonthsDesc, currentYm } = getMonthlySpendingSummary();
+      if (!map[selectedSpendingMonth]) selectedSpendingMonth = currentYm;
+      const activeMonthObj = map[selectedSpendingMonth];
+
+      const selectorEl = document.getElementById('spending-month-selector');
+      if (selectorEl) {
+        selectorEl.innerHTML = allMonthsDesc.map(m => `
+          <option value="${m.ym}" ${m.ym === selectedSpendingMonth ? 'selected' : ''}>
+            ${m.isCurrent ? '🟢 الشهر الحالي: ' : '📁 أرشيف: '}${m.label} (${m.grandTotal.toFixed(0)} SAR)
+          </option>
+        `).join('');
+      }
+
+      const subEl = document.getElementById('active-month-subtitle');
+      if (subEl) {
+        subEl.textContent = activeMonthObj.isCurrent
+          ? `عرض إحصائية الشهر الحالي (${activeMonthObj.label}) — يبدأ كل شهر جديد من الصفر تلقائياً`
+          : `عرض سجل الأرشيف لشهر (${activeMonthObj.label}) — مغلق ومؤرشف`;
+      }
+
+      const summaryStatsEl = document.getElementById('spending-summary-stats');
+      if (summaryStatsEl) {
+        const archiveAllTotal = allMonthsDesc.reduce((sum, m) => sum + m.grandTotal, 0);
+        summaryStatsEl.innerHTML = `
+          <div style="background:rgba(255,170,43,0.1); border:1px solid rgba(255,170,43,0.34); border-radius:12px; padding:11px;">
+            <div style="font-size:11.5px; color:var(--text-secondary);">⛽ مدفوع البنزين (${activeMonthObj.label})</div>
+            <div class="num" style="font-size:18px; font-weight:700; color:var(--status-orange); margin-top:2px;">${activeMonthObj.fuelTotal.toFixed(2)} SAR</div>
+          </div>
+          <div style="background:rgba(46,229,132,0.1); border:1px solid rgba(46,229,132,0.34); border-radius:12px; padding:11px;">
+            <div style="font-size:11.5px; color:var(--text-secondary);">⚡ مدفوع الكهرباء (${activeMonthObj.label})</div>
+            <div class="num" style="font-size:18px; font-weight:700; color:var(--status-green); margin-top:2px;">${activeMonthObj.elecTotal.toFixed(2)} SAR</div>
+          </div>
+          <div style="background:rgba(214,158,96,0.14); border:1px solid var(--border-aura); border-radius:12px; padding:11px;">
+            <div style="font-size:11.5px; color:var(--text-secondary);">💰 إجمالي الشهر (الأرشيف الكلي: ${archiveAllTotal.toFixed(0)} SAR)</div>
+            <div class="num" style="font-size:18px; font-weight:700; color:var(--accent-gold-light); margin-top:2px;">${activeMonthObj.grandTotal.toFixed(2)} SAR</div>
+          </div>
+        `;
+      }
+
+      const chartContainer = document.getElementById('monthly-spending-chart-container');
+      if (chartContainer) {
+        chartContainer.innerHTML = buildMonthlySpendingSVGChart(allMonthsAsc, selectedSpendingMonth, false);
+      }
+
+      const archivePillsEl = document.getElementById('monthly-archive-pills-bar');
+      if (archivePillsEl) {
+        archivePillsEl.innerHTML = allMonthsDesc.map(m => `
+          <button type="button" class="btn btn-sm ${m.ym === selectedSpendingMonth ? 'btn-tan' : 'btn-outline'}" onclick="selectSpendingMonth('${m.ym}')">
+            <span>${m.isCurrent ? '🟢' : '📁'} ${m.label}</span>
+            <span class="num">(${m.grandTotal.toFixed(0)} SAR)</span>
+          </button>
+        `).join('');
+      }
+
       const listEl = document.getElementById('daily-consumption-history-list');
-      const totalBadge = document.getElementById('daily-consumption-total-badge');
       if (!listEl) return;
 
-      const logs = appState.dailyConsumptionLogs || [];
-      let totalSar = 0;
-
-      if (logs.length === 0) {
-        listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:14px;">لا توجد سجلات صرفية يومية بعد. يمكنك الإضافة من النموذج أعلاه أو مباشرة من حاسبة المشوار.</div>`;
-        if (totalBadge) totalBadge.textContent = '0.00 SAR';
+      const entries = activeMonthObj.entries || [];
+      if (entries.length === 0) {
+        listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:14px;">لا توجد مبالغ مسجلة في ${activeMonthObj.label} (بدأ الشهر من 0.00 SAR). دوّن أول عملية دفع من النموذج أعلاه.</div>`;
         return;
       }
 
-      listEl.innerHTML = logs.map(item => {
-        totalSar += Number(item.costSar) || 0;
+      listEl.innerHTML = entries.map(item => {
+        const f = typeof item.fuelPaidSar === 'number' ? item.fuelPaidSar : 0;
+        const el = typeof item.elecPaidSar === 'number' ? item.elecPaidSar : (Number(item.costSar) || 0);
+        const rowTotal = f + el;
         return `
           <div style="background:rgba(7,10,15,0.68); border:1px solid var(--border-subtle); border-radius:12px; padding:11px 13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
             <div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:3px;">
                 <strong class="num" style="color:var(--accent-gold-light); font-size:13px;">📅 ${item.date}</strong>
-                <span class="badge badge-tan num">${Number(item.distanceKm).toLocaleString('en-US')} كم</span>
-                <span class="badge badge-orange num">⛽ ${Number(item.fuelLiters).toFixed(1)} لتر</span>
-                <span class="badge badge-green num">⚡ ${Number(item.elecKwh).toFixed(1)} kWh</span>
-                <span class="badge badge-blue num">${Number(item.costSar).toFixed(2)} SAR</span>
+                <span class="badge badge-orange num">⛽ بنزين: ${f.toFixed(2)} SAR</span>
+                <span class="badge badge-green num">⚡ كهرباء: ${el.toFixed(2)} SAR</span>
+                <span class="badge badge-tan num">المجموع: ${rowTotal.toFixed(2)} SAR</span>
               </div>
               ${item.notes ? `<div style="font-size:12px; color:var(--text-secondary);">📝 ${item.notes}</div>` : ''}
             </div>
@@ -3225,8 +3377,104 @@
           </div>
         `;
       }).join('');
+    }
 
-      if (totalBadge) totalBadge.textContent = `الإجمالي: ${totalSar.toFixed(2)} SAR`;
+    function exportMonthlySpendingPDF() {
+      const container = document.getElementById('print-report-container');
+      const { map, allMonthsAsc, allMonthsDesc, currentYm } = getMonthlySpendingSummary();
+      const activeMonthObj = map[selectedSpendingMonth] || map[currentYm];
+      const svgChartPrint = buildMonthlySpendingSVGChart(allMonthsAsc, activeMonthObj.ym, true);
+
+      const archiveFuelSum = allMonthsDesc.reduce((s, m) => s + m.fuelTotal, 0);
+      const archiveElecSum = allMonthsDesc.reduce((s, m) => s + m.elecTotal, 0);
+      const archiveGrandSum = archiveFuelSum + archiveElecSum;
+
+      container.innerHTML = `
+        <div style="border-bottom: 3px solid #D69E60; padding-bottom: 12px; margin-bottom: 16px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h1 style="margin:0; font-size:20px;">تقرير إحصائية مدفوعات البنزين والكهرباء الشهرية</h1>
+            <p style="margin:4px 0 0 0; font-size:13px;">المركبة: <strong>Jetour G700 Comfort 2026 (2.0T PHEV 904 Ps)</strong> • BuRakan OS</p>
+          </div>
+          <div style="text-align:left; font-size:12px;">
+            <div>تاريخ التصدير: <strong>${new Date().toLocaleDateString('ar-SA')}</strong></div>
+            <div>الشهر المحدد: <strong>${activeMonthObj.label}</strong></div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:16px;">
+          <div style="border:1px solid #D97706; background:#FFFBEB; padding:10px; border-radius:8px;">
+            <div style="font-size:11.5px; color:#92400E;">إجمالي البنزين (${activeMonthObj.label})</div>
+            <div style="font-size:18px; font-weight:700; color:#B45309;">${activeMonthObj.fuelTotal.toFixed(2)} SAR</div>
+          </div>
+          <div style="border:1px solid #059669; background:#ECFDF5; padding:10px; border-radius:8px;">
+            <div style="font-size:11.5px; color:#065F46;">إجمالي الكهرباء (${activeMonthObj.label})</div>
+            <div style="font-size:18px; font-weight:700; color:#047857;">${activeMonthObj.elecTotal.toFixed(2)} SAR</div>
+          </div>
+          <div style="border:1px solid #B45309; background:#FEF3C7; padding:10px; border-radius:8px;">
+            <div style="font-size:11.5px; color:#78350F;">الإجمالي الكلي (${activeMonthObj.label})</div>
+            <div style="font-size:18px; font-weight:700; color:#111111;">${activeMonthObj.grandTotal.toFixed(2)} SAR</div>
+          </div>
+        </div>
+
+        <h3 style="margin-bottom:6px; font-size:15px;">1. الرسم البياني التوضيحي لمقارنة الأشهر (بنزين SAR مقابل كهرباء SAR)</h3>
+        <div style="border:1px solid #CBD5E1; border-radius:10px; padding:10px; margin-bottom:16px; background:#FAFAFA;">
+          ${svgChartPrint}
+        </div>
+
+        <h3 style="margin-bottom:6px; font-size:15px;">2. ملخص الأرشيف الشهري التراكمي</h3>
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>الشهر</th>
+              <th>الحالة</th>
+              <th>مدفوع البنزين (SAR)</th>
+              <th>مدفوع الكهرباء (SAR)</th>
+              <th>الإجمالي الشهري (SAR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${allMonthsDesc.map(m => `
+              <tr>
+                <td><strong>${m.label}</strong></td>
+                <td>${m.isCurrent ? 'الشهر الحالي' : 'مؤرشف'}</td>
+                <td>${m.fuelTotal.toFixed(2)}</td>
+                <td>${m.elecTotal.toFixed(2)}</td>
+                <td><strong>${m.grandTotal.toFixed(2)}</strong></td>
+              </tr>
+            `).join('')}
+            <tr style="background:#F4ECE3; font-weight:700;">
+              <td colspan="2">المجموع التراكمي لكافة الأشهر</td>
+              <td>${archiveFuelSum.toFixed(2)} SAR</td>
+              <td>${archiveElecSum.toFixed(2)} SAR</td>
+              <td>${archiveGrandSum.toFixed(2)} SAR</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-bottom:6px; font-size:15px;">3. تفاصيل عمليات الدفع المسجلة في شهر (${activeMonthObj.label})</h3>
+        <table class="print-table">
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>مدفوع البنزين (SAR)</th>
+              <th>مدفوع الكهرباء (SAR)</th>
+              <th>المجموع (SAR)</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${activeMonthObj.entries.length > 0
+              ? activeMonthObj.entries.map(e => {
+                  const f = typeof e.fuelPaidSar === 'number' ? e.fuelPaidSar : 0;
+                  const el = typeof e.elecPaidSar === 'number' ? e.elecPaidSar : 0;
+                  return `<tr><td>${e.date}</td><td>${f.toFixed(2)}</td><td>${el.toFixed(2)}</td><td><strong>${(f + el).toFixed(2)}</strong></td><td>${e.notes || '-'}</td></tr>`;
+                }).join('')
+              : `<tr><td colspan="5" style="text-align:center;">لا توجد عمليات مسجلة في هذا الشهر (0.00 SAR)</td></tr>`
+            }
+          </tbody>
+        </table>
+      `;
+      window.print();
     }
 
     /* ========================================================================
