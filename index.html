@@ -384,6 +384,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
       transition: border-color 0.45s ease;
     }
 
@@ -447,6 +448,19 @@
       gap: 6px;
       flex-wrap: wrap;
       margin-top: 2px;
+    }
+
+    .live-gps-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 14px;
+      background: rgba(8, 11, 16, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 11.5px;
+      color: var(--text-primary);
+      max-width: 100%;
     }
 
     .top-actions {
@@ -1308,11 +1322,17 @@
           </div>
         </div>
 
+        <div class="live-gps-bar" title="الموقع الجغرافي الحي المتصل بالتطبيق">
+          <span style="color: var(--status-blue);">📡</span>
+          <span id="live-gps-location-text">جاري تحديد موقعك الحالي...</span>
+          <button type="button" class="btn btn-sm btn-outline" style="min-height:28px; padding:2px 8px; font-size:11px;" onclick="refreshLiveCurrentLocation(false)">تحديث الموقع</button>
+        </div>
+
         <div class="top-actions">
           <button id="gh-header-pill" class="gh-cloud-pill" onclick="openGitHubCloudModal()" title="سحابة GitHub للتحديثات التلقائية">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .225.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             <span id="gh-status-dot" class="gh-dot"></span>
-            <span id="gh-version-badge" class="num">v2050.1.6</span>
+            <span id="gh-version-badge" class="num">v2050.1.7</span>
             <span id="gh-status-label">GitHub Cloud</span>
           </button>
 
@@ -1590,18 +1610,18 @@
 
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;">
               <span style="font-size:12px; color:var(--text-secondary); align-self:center;">مسارات سريعة:</span>
-              <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('مكة المكرمة', 'جدة (الكورنيش)', 85, 'Comfort')">مكة ← جدة (85 كم)</button>
-              <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('مكة المكرمة', 'الطائف (عقبة الهدا)', 88, 'Sport')">مكة ← الطائف الهدا (88 كم)</button>
-              <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('مكة المكرمة', 'المدينة المنورة', 450, 'Comfort')">مكة ← المدينة (450 كم)</button>
+              <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('موقعي الحالي', 'جدة (الكورنيش)', 85, 'Comfort')">موقعي الحالي ← جدة (85 كم)</button>
+              <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('موقعي الحالي', 'الطائف (عقبة الهدا)', 88, 'Sport')">موقعي الحالي ← الطائف (88 كم)</button>
+              <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('موقعي الحالي', 'المدينة المنورة', 450, 'Comfort')">موقعي الحالي ← المدينة (450 كم)</button>
               <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('الرياض', 'نفود الثمامة (تطعيس)', 65, 'Sand')">الرياض ← الثمامة (65 كم)</button>
-              <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('مشوار داخل المدينة', 'وجهة داخلية', 32, 'Eco')">مشوار مدينة (32 كم)</button>
+              <button class="btn btn-sm btn-outline" onclick="applyRoutePreset('موقعي الحالي', 'وجهة داخل المدينة', 32, 'Eco')">مشوار مدينة (32 كم)</button>
             </div>
 
             <div class="grid-3">
               <div class="form-group">
                 <label class="form-label">نقطة الانطلاق (بحث في قوقل ماب + موقعي الحالي)</label>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <input type="text" id="trip-origin-name" class="form-control" style="flex:1; min-width:150px;" value="مكة المكرمة" placeholder="ابحث في قوقل ماب عن نقطة الانطلاق..." oninput="calculateLocationTripCost()" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchGoogleMapsLocation('origin');}" />
+                  <input type="text" id="trip-origin-name" class="form-control" style="flex:1; min-width:150px;" value="موقعي الحالي" placeholder="ابحث في قوقل ماب عن نقطة الانطلاق..." oninput="calculateLocationTripCost()" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchGoogleMapsLocation('origin');}" />
                   <button type="button" class="btn btn-sm btn-outline" onclick="useCurrentGPSForOrigin()" title="تحديد موقعي الحالي">📍 موقعي الحالي</button>
                   <button type="button" class="btn btn-sm btn-outline" onclick="searchGoogleMapsLocation('origin')" title="بحث في قوقل ماب">🗺️</button>
                 </div>
@@ -1997,7 +2017,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '2050.1.6';
+    const APP_VERSION = '2050.1.7';
     const GH_CLOUD_KEY = 'jetour_g700_github_cloud_v2050';
     const DOCK_STATE_KEY = 'jetour_g700_dock_collapsed_v1';
 
@@ -2005,6 +2025,15 @@
     let pendingGHHtml = null;
     let pendingGHLabel = null;
     let swWaitingWorker = null;
+
+    let currentSpeedKmh = 0;
+    let accelArmed = false;
+    let accelStartTime = null;
+    let accelInterval = null;
+    let currentCoords = null;
+    let currentPlaceLabel = 'جاري تحديد موقعك الحالي...';
+    let wasMovingRecently = false;
+    let lastAutoParkTimestamp = 0;
 
     function loadGHConfig() {
       try {
@@ -2020,8 +2049,8 @@
         lastCommitSha: '',
         lastSyncTime: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
         releases: [
-          { tag: 'v2050.1.6', date: '2026-11-28', note: 'إضافة زر موقعي الحالي في نقطة الانطلاق، عداد البنزين بالكيلومتر من 800 كم، إصلاح فتح قوقل ماب لمكان السيارة، وتعديل/حذف سجل المواقف.' },
-          { tag: 'v2050.1.5', date: '2026-11-28', note: 'إضافة جميع صيانات G700 2.0T PHEV ابتداءً من صيانة 10,000 كم مع ضبط الممشى الحالي إلى 3,800 كم.' }
+          { tag: 'v2050.1.7', date: '2026-11-28', note: 'ربط موقعك الحالي الحي في كافة أجزاء التطبيق وحاسبة المشوار ومواقف السيارة.' },
+          { tag: 'v2050.1.6', date: '2026-11-28', note: 'إضافة زر موقعي الحالي في نقطة الانطلاق، عداد البنزين بالكيلومتر من 800 كم، إصلاح فتح قوقل ماب لمكان السيارة، وتعديل/حذف سجل المواقف.' }
         ]
       };
     }
@@ -2274,6 +2303,88 @@
           ${releasesHtml}
         </div>
       `);
+    }
+
+    async function resolvePlaceNameFromCoords(lat, lng) {
+      const coordText = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=ar`,
+          { headers: { 'Accept': 'application/json' } }
+        );
+        if (!res.ok) return coordText;
+        const data = await res.json();
+        if (data && data.display_name) {
+          const shortParts = data.display_name.split(',').slice(0, 2).map(s => s.trim()).filter(Boolean);
+          if (shortParts.length > 0) return `${shortParts.join('، ')} (${coordText})`;
+        }
+      } catch (e) {}
+      return coordText;
+    }
+
+    function applyLivePositionToApp(coords, notifyUser = false) {
+      currentCoords = coords;
+      const locEl = document.getElementById('live-gps-location-text');
+      const coordFallback = `${coords.latitude.toFixed(4)}, ${coords.longitude.toFixed(4)}`;
+      const accText = typeof coords.accuracy === 'number' ? ` (±${Math.round(coords.accuracy)}م)` : '';
+
+      currentPlaceLabel = `${coordFallback}${accText}`;
+      if (locEl) locEl.textContent = currentPlaceLabel;
+
+      const originInput = document.getElementById('trip-origin-name');
+      if (originInput && originInput.value.trim() === 'موقعي الحالي') {
+        window._tripOriginCoords = { lat: coords.latitude, lon: coords.longitude };
+        calculateLocationTripCost();
+      }
+
+      if (coords.speed !== null && coords.speed >= 0) {
+        updateSpeedUI(coords.speed * 3.6);
+      }
+
+      updateParkedDistance();
+
+      resolvePlaceNameFromCoords(coords.latitude, coords.longitude).then((placeTitle) => {
+        if (!currentCoords) return;
+        currentPlaceLabel = `${placeTitle}${accText}`;
+        if (locEl) locEl.textContent = currentPlaceLabel;
+        if (notifyUser) {
+          showToast(`تم تحديد موقعك الحالي: ${placeTitle}`);
+        }
+      });
+    }
+
+    function refreshLiveCurrentLocation(silent = true) {
+      const locEl = document.getElementById('live-gps-location-text');
+      if (!('geolocation' in navigator)) {
+        if (locEl) locEl.textContent = 'GPS غير مدعوم في هذا الجهاز';
+        if (!silent) showToast('خدمة تحديد الموقع غير مدعومة في هذا المتصفح');
+        return;
+      }
+
+      if (locEl) locEl.textContent = 'جاري تحديد موقعك الحالي...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          applyLivePositionToApp(pos.coords, !silent);
+        },
+        () => {
+          if (locEl) locEl.textContent = 'فعّل صلاحية الموقع (GPS)';
+          if (!silent) showToast('تعذر تحديد موقعك — تأكد من تفعيل صلاحية الموقع في المتصفح');
+        },
+        { enableHighAccuracy: true, timeout: 9000, maximumAge: 5000 }
+      );
+    }
+
+    function startContinuousLiveGPS() {
+      refreshLiveCurrentLocation(true);
+      if ('geolocation' in navigator) {
+        navigator.geolocation.watchPosition(
+          (pos) => {
+            applyLivePositionToApp(pos.coords, false);
+          },
+          () => {},
+          { enableHighAccuracy: true, maximumAge: 2000, timeout: 12000 }
+        );
+      }
     }
 
     const DRIVE_MODES_DATA = [
@@ -2648,6 +2759,9 @@
       document.getElementById('trip-origin-name').value = origin;
       document.getElementById('trip-dest-name').value = dest;
       document.getElementById('trip-distance-km').value = distKm;
+      if (origin === 'موقعي الحالي' && currentCoords) {
+        window._tripOriginCoords = { lat: currentCoords.latitude, lon: currentCoords.longitude };
+      }
       if (modeId) selectedTripModeId = modeId;
       calculateLocationTripCost();
       showToast(`تم تحميل مسار ${origin} ← ${dest} (${distKm} كم)`);
@@ -2657,6 +2771,9 @@
       const applyCoords = (lat, lon) => {
         window._tripOriginCoords = { lat, lon };
         document.getElementById('trip-origin-name').value = `موقعي الحالي (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
+        if (window._tripDestCoords) {
+          computeDistanceFromCoordsToDest();
+        }
         calculateLocationTripCost();
         showToast('تم تحديد موقعك الحالي كنقطة انطلاق');
       };
@@ -2670,7 +2787,7 @@
         showToast('جاري تحديد موقعك الحالي عبر GPS...');
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            currentCoords = pos.coords;
+            applyLivePositionToApp(pos.coords, false);
             applyCoords(pos.coords.latitude, pos.coords.longitude);
           },
           () => {
@@ -2681,6 +2798,20 @@
       } else {
         showToast('خدمة تحديد الموقع غير متوفرة في هذا المتصفح');
       }
+    }
+
+    function computeDistanceFromCoordsToDest() {
+      if (!window._tripOriginCoords || !window._tripDestCoords) return;
+      const R = 6371;
+      const dLat = (window._tripDestCoords.lat - window._tripOriginCoords.lat) * Math.PI / 180;
+      const dLon = (window._tripDestCoords.lon - window._tripOriginCoords.lon) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(window._tripOriginCoords.lat * Math.PI / 180) *
+        Math.cos(window._tripDestCoords.lat * Math.PI / 180) *
+        Math.sin(dLon / 2) ** 2;
+      const straightKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      const estimatedRoadKm = Math.max(1, Math.round(straightKm * 1.25));
+      document.getElementById('trip-distance-km').value = estimatedRoadKm;
     }
 
     async function searchGoogleMapsLocation(target) {
@@ -2745,17 +2876,8 @@
       }
 
       if (window._tripOriginCoords && window._tripDestCoords) {
-        const R = 6371;
-        const dLat = (window._tripDestCoords.lat - window._tripOriginCoords.lat) * Math.PI / 180;
-        const dLon = (window._tripDestCoords.lon - window._tripOriginCoords.lon) * Math.PI / 180;
-        const a = Math.sin(dLat / 2) ** 2 +
-          Math.cos(window._tripOriginCoords.lat * Math.PI / 180) *
-          Math.cos(window._tripDestCoords.lat * Math.PI / 180) *
-          Math.sin(dLon / 2) ** 2;
-        const straightKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        const estimatedRoadKm = Math.max(1, Math.round(straightKm * 1.25));
-        document.getElementById('trip-distance-km').value = estimatedRoadKm;
-        showToast(`تم تحديد المسافة التقديرية عبر قوقل ماب: ${estimatedRoadKm} كم`);
+        computeDistanceFromCoordsToDest();
+        showToast(`تم تحديد المسافة التقديرية عبر قوقل ماب: ${document.getElementById('trip-distance-km').value} كم`);
       } else {
         showToast(`تم اختيار: ${shortName}`);
       }
@@ -2869,7 +2991,7 @@
 
       const originParam = window._tripOriginCoords
         ? `${window._tripOriginCoords.lat},${window._tripOriginCoords.lon}`
-        : origin;
+        : (currentCoords ? `${currentCoords.latitude},${currentCoords.longitude}` : origin);
       const gmapsRouteUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originParam)}&destination=${encodeURIComponent(dest)}`;
 
       const resBox = document.getElementById('location-trip-results');
@@ -3826,10 +3948,6 @@
       window.print();
     }
 
-    let currentSpeedKmh = 0, accelArmed = false, accelStartTime = null, accelInterval = null, currentCoords = null;
-    let wasMovingRecently = false;
-    let lastAutoParkTimestamp = 0;
-
     function playBeep(freq = 880, duration = 0.25) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -3902,14 +4020,6 @@
     }
     function renderAccelRecords() {
       document.getElementById('accel-records-list').innerHTML = appState.accelRecords.slice(0, 6).map(r => `<span class="badge badge-tan num">${r}</span>`).join('');
-    }
-
-    if ('geolocation' in navigator) {
-      navigator.geolocation.watchPosition((pos) => {
-        currentCoords = pos.coords;
-        if (pos.coords.speed !== null && pos.coords.speed >= 0) updateSpeedUI(pos.coords.speed * 3.6);
-        updateParkedDistance();
-      }, () => {}, { enableHighAccuracy: true, maximumAge: 1000 });
     }
 
     function requestMotionPermission() {
@@ -4029,16 +4139,16 @@
       if ('geolocation' in navigator) {
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            currentCoords = pos.coords;
+            applyLivePositionToApp(pos.coords, false);
             saveCoords(pos.coords.latitude, pos.coords.longitude, true);
           },
           () => {
-            saveCoords(21.4225, 39.8262, false);
+            showToast('تعذر تحديد موقعك — فعّل صلاحية الموقع (GPS) ثم حاول مرة أخرى');
           },
-          { enableHighAccuracy: true, timeout: 5000 }
+          { enableHighAccuracy: true, timeout: 7000 }
         );
       } else {
-        saveCoords(21.4225, 39.8262, false);
+        showToast('خدمة تحديد الموقع غير مدعومة في هذا الجهاز');
       }
     }
 
@@ -4275,6 +4385,7 @@
     }
 
     renderAll();
+    startContinuousLiveGPS();
     setTimeout(() => syncWithGitHubCloud(true), 1200);
   </script>
 </body>
