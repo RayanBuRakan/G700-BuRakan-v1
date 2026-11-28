@@ -10,17 +10,14 @@
   <meta name="description" content="قمرة القيادة الذكية عام 2050 ونظام إدارة سيارة Jetour G700 Comfort 2026 PHEV إصدار BuRakan" />
   <title>BuRakan • Jetour G700 2050 OS</title>
 
-  <!-- Static PWA Manifest & Icons (Compatible with GitHub Pages Root & Subpaths) -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 
-  <!-- Fonts: IBM Plex Sans Arabic, Tajawal, Orbitron & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <!-- Official BuRakan G700 High-Res PNG Icon Engine & Dynamic Blob Manifest Fallback -->
   <script>
     window.BURAKAN_ICONS = { png180: '', png192: '', png512: '' };
 
@@ -36,7 +33,6 @@
         return canvas.toDataURL('image/png');
       }
 
-      // 1. Deep 2050 Obsidian-Titanium Radial Field
       const bgGrad = ctx.createRadialGradient(256 * s, 200 * s, 18 * s, 256 * s, 256 * s, 365 * s);
       bgGrad.addColorStop(0, '#363C47');
       bgGrad.addColorStop(0.55, '#171A21');
@@ -44,7 +40,6 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, size, size);
 
-      // Subtle Quantum Telemetry Grid
       ctx.save();
       ctx.strokeStyle = 'rgba(218, 172, 116, 0.08)';
       ctx.lineWidth = 1.2 * s;
@@ -60,7 +55,6 @@
       }
       ctx.restore();
 
-      // Chamfered 2050 Frame
       ctx.save();
       ctx.strokeStyle = 'rgba(226, 177, 118, 0.42)';
       ctx.lineWidth = 3.5 * s;
@@ -75,7 +69,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // 2. Ground Shadow
       const shGrad = ctx.createRadialGradient(265 * s, 305 * s, 10 * s, 265 * s, 305 * s, 190 * s);
       shGrad.addColorStop(0, 'rgba(0,0,0,0.92)');
       shGrad.addColorStop(0.7, 'rgba(0,0,0,0.48)');
@@ -85,7 +78,6 @@
       ctx.ellipse(268 * s, 304 * s, 185 * s, 28 * s, -0.06, 0, Math.PI * 2);
       ctx.fill();
 
-      // 3. Jetour G700 Hero 3/4 Silhouette
       ctx.save();
       ctx.fillStyle = '#14171D';
       ctx.beginPath();
@@ -207,7 +199,6 @@
       drawWheel(422 * s, 246 * s, 24 * s, 34 * s);
       ctx.restore();
 
-      // 4. Metallic Champagne-Gold "BuRakan" Typography
       ctx.save();
       ctx.font = `700 ${Math.round(96 * s)}px Georgia, "Times New Roman", serif`;
       ctx.textAlign = 'center';
@@ -254,7 +245,7 @@
           const manifest = {
             name: "BuRakan • Jetour G700 2050 OS",
             short_name: "BuRakan G700",
-            description: "قمرة القيادة الذكية ومودات القيادة وحاسبة التكلفة والصيانة لسيارة Jetour G700 Comfort 2026",
+            description: "قمرة القيادة الذكية ومودات القيادة وحاسبة التكلفة والصيانة لسيارة Jetour G700 Comfort 2026 PHEV",
             start_url: "./",
             scope: "./",
             display: "standalone",
@@ -298,9 +289,6 @@
   </script>
 
   <style>
-    /* ==========================================================================
-       1. 2050 NEXT-GEN AUTOMOTIVE DESIGN TOKENS & DYNAMIC AMBIENT AURA
-       ========================================================================== */
     :root {
       --bg-void: #07080B;
       --bg-cockpit: #0D1016;
@@ -374,9 +362,6 @@
       border-radius: 99px;
     }
 
-    /* ==========================================================================
-       2. ADAPTIVE SHELL, 2050 TOP COMMAND BAR & COLLAPSIBLE DOCK
-       ========================================================================== */
     .app-shell {
       display: flex;
       flex-direction: column;
@@ -511,7 +496,6 @@
       to { opacity: 1; transform: scale(1.25); }
     }
 
-    /* Mobile Bottom Glass Dock */
     .nav-dock {
       position: fixed;
       bottom: calc(10px + var(--safe-bottom));
@@ -594,7 +578,6 @@
       flex: 1;
     }
 
-    /* Desktop / Android Head-Unit Collapsible Side Dock (> 900px) */
     @media (min-width: 901px) {
       .app-shell {
         flex-direction: row;
@@ -765,9 +748,6 @@
       }
     }
 
-    /* ==========================================================================
-       3. 2050 TITANIUM GLASS PANELS, CONTROLS & MICRO-INTERACTIONS
-       ========================================================================== */
     .glass-card {
       position: relative;
       background: linear-gradient(155deg, rgba(22, 27, 37, 0.84) 0%, rgba(12, 15, 21, 0.90) 100%);
@@ -933,9 +913,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==========================================================================
-       4. DRIVE MODES, ROAD ADVISOR, BANNERS & BLUEPRINT STAGE
-       ========================================================================== */
     .drive-mode-card {
       position: relative;
       background: rgba(11, 14, 20, 0.88);
@@ -1105,9 +1082,6 @@
       font-weight: 700;
     }
 
-    /* ==========================================================================
-       5. FULLSCREEN 2050 HUD, MODAL, TOAST & A4 PRINT
-       ========================================================================== */
     .hud-overlay {
       position: fixed;
       inset: 0;
@@ -1226,13 +1200,11 @@
 </head>
 <body>
 
-  <!-- Toast Notification -->
   <div id="toast" class="toast-banner" role="status" aria-live="polite">
     <span style="color: var(--mode-aura);">◆</span>
     <span id="toast-msg">تم التحديث بنجاح</span>
   </div>
 
-  <!-- Fullscreen 2050 HUD Overlay -->
   <div id="hud-overlay" class="hud-overlay">
     <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -1248,14 +1220,13 @@
       <div class="hud-display-font" style="font-size: 20px; color: #94A3B8; font-weight: 600; letter-spacing: 4px;">KM/H</div>
       <div style="margin-top: 22px; display: flex; gap: 24px; font-size: 15px; color: var(--accent-tan-light); flex-wrap:wrap; justify-content:center;">
         <span>الحد المنبّه: <strong class="num" id="hud-limit-display">120</strong> كم/س</span>
-        <span>العداد: <strong class="num" id="hud-odo-display">18,650</strong> كم</span>
+        <span>العداد: <strong class="num" id="hud-odo-display">3,800</strong> كم</span>
       </div>
     </div>
 
     <div style="color: var(--text-muted); font-size: 12px;">ضع الهاتف أسفل الزجاج الأمامي ليلاً مع تفعيل وضع الانعكاس</div>
   </div>
 
-  <!-- Custom Modal -->
   <div id="app-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border-subtle); padding-bottom:10px;">
@@ -1266,13 +1237,10 @@
     </div>
   </div>
 
-  <!-- A4 Printable Report Container -->
   <div id="print-report-container"></div>
 
-  <!-- Main Application Shell -->
   <div class="app-shell">
 
-    <!-- Collapsible Automotive Side Dock -->
     <nav id="automotive-nav-dock" class="nav-dock" aria-label="التنقل الرئيسي">
       <div class="dock-collapse-header">
         <span class="dock-header-title">قمرة G700 • 2050</span>
@@ -1321,9 +1289,7 @@
       </button>
     </nav>
 
-    <!-- Content Wrapper -->
     <div class="content-wrapper">
-      <!-- Top Header -->
       <header class="top-cockpit-bar">
         <div class="brand-cluster">
           <div class="brand-emblem" onclick="handleInstallClick()" title="أيقونة التطبيق الرسمية BuRakan G700">
@@ -1346,7 +1312,7 @@
           <button id="gh-header-pill" class="gh-cloud-pill" onclick="openGitHubCloudModal()" title="سحابة GitHub للتحديثات التلقائية">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .225.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             <span id="gh-status-dot" class="gh-dot"></span>
-            <span id="gh-version-badge" class="num">v2050.1.2</span>
+            <span id="gh-version-badge" class="num">v2050.1.6</span>
             <span id="gh-status-label">GitHub Cloud</span>
           </button>
 
@@ -1363,10 +1329,8 @@
         </div>
       </header>
 
-      <!-- Main Viewport -->
       <main class="main-viewport">
 
-        <!-- GITHUB CLOUD AUTO-UPDATE BANNER -->
         <div id="gh-update-banner" class="gh-update-banner">
           <div style="display:flex; align-items:center; gap:12px;">
             <div style="width:42px; height:42px; border-radius:12px; background:rgba(56,189,248,0.2); color:var(--status-blue); display:flex; align-items:center; justify-content:center; font-size:20px;">☁️</div>
@@ -1381,7 +1345,6 @@
           </div>
         </div>
 
-        <!-- LIVE SMART UPCOMING MAINTENANCE ALERT BANNER -->
         <div id="live-maint-alert-banner" class="maintenance-alert-bar level-ok">
           <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:260px;">
             <div id="alert-pulse-icon" style="width:42px; height:42px; border-radius:12px; background:rgba(46,229,132,0.14); color:var(--status-green); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">
@@ -1393,7 +1356,7 @@
                 <span id="alert-banner-badge" class="badge badge-green num">محدّث</span>
               </div>
               <p id="alert-banner-desc" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
-                يتم احتساب المواعيد حسب العداد (10,000 كم) أو المدة الزمنية (6 أشهر) أيهما أسبق.
+                يتم احتساب المواعيد حسب العداد أو المدة الزمنية أيهما أسبق وفق جدول G700 2.0T PHEV.
               </p>
             </div>
           </div>
@@ -1403,9 +1366,7 @@
           </div>
         </div>
 
-        <!-- ==================================================================
-             MODULE 1: DRIVE MODES & SMART ROAD INTELLIGENCE APP
-             ================================================================== -->
+        <!-- MODULE 1: DRIVE MODES & SMART ROAD INTELLIGENCE APP -->
         <section id="sec-modes" class="module-section active">
 
           <div class="blueprint-stage" style="margin-bottom: 16px;">
@@ -1508,7 +1469,7 @@
                   <g class="hotspot-ring" onclick="openHotspot('fuel')">
                     <circle cx="185" cy="190" r="11" fill="#FFAA2B" class="hotspot-pulse"/>
                     <circle cx="185" cy="190" r="7" fill="#0B0D12" stroke="#FFAA2B" stroke-width="2.5"/>
-                    <text x="185" y="156" fill="#FFAA2B" font-size="10.5" font-weight="700" text-anchor="middle">100L</text>
+                    <text x="185" y="156" fill="#FFAA2B" font-size="10.5" font-weight="700" text-anchor="middle">800 km</text>
                   </g>
                   <g class="hotspot-ring" onclick="openHotspot('tires')">
                     <circle cx="345" cy="130" r="11" fill="#38BDF8" class="hotspot-pulse"/>
@@ -1563,9 +1524,7 @@
           </div>
         </section>
 
-        <!-- ==================================================================
-             MODULE 2: PHEV ENERGY & LOCATION + MODE TRIP COST
-             ================================================================== -->
+        <!-- MODULE 2: PHEV ENERGY & LOCATION + MODE TRIP COST -->
         <section id="sec-phev" class="module-section">
 
           <div class="glass-card">
@@ -1640,9 +1599,10 @@
 
             <div class="grid-3">
               <div class="form-group">
-                <label class="form-label">نقطة الانطلاق (بحث في قوقل ماب)</label>
-                <div style="display:flex; gap:6px;">
-                  <input type="text" id="trip-origin-name" class="form-control" value="مكة المكرمة" placeholder="ابحث في قوقل ماب عن نقطة الانطلاق..." oninput="calculateLocationTripCost()" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchGoogleMapsLocation('origin');}" />
+                <label class="form-label">نقطة الانطلاق (بحث في قوقل ماب + موقعي الحالي)</label>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <input type="text" id="trip-origin-name" class="form-control" style="flex:1; min-width:150px;" value="مكة المكرمة" placeholder="ابحث في قوقل ماب عن نقطة الانطلاق..." oninput="calculateLocationTripCost()" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchGoogleMapsLocation('origin');}" />
+                  <button type="button" class="btn btn-sm btn-outline" onclick="useCurrentGPSForOrigin()" title="تحديد موقعي الحالي">📍 موقعي الحالي</button>
                   <button type="button" class="btn btn-sm btn-outline" onclick="searchGoogleMapsLocation('origin')" title="بحث في قوقل ماب">🗺️</button>
                 </div>
                 <div id="trip-origin-results" style="display:none; flex-direction:column; gap:5px; margin-top:4px; max-height:145px; overflow-y:auto;"></div>
@@ -1663,8 +1623,8 @@
 
             <div class="grid-3">
               <div class="form-group">
-                <label class="form-label">عداد البنزين الحالي (لتر من 100L)</label>
-                <input type="number" id="trip-current-fuel-l" class="form-control num" value="75" min="0" max="100" step="0.5" oninput="syncStartSocFromFuelGauge(); calculateLocationTripCost();" />
+                <label class="form-label">عداد البنزين الحالي (كم من 800 كم)</label>
+                <input type="number" id="trip-current-fuel-km" class="form-control num" value="600" min="0" max="800" step="5" oninput="syncFuelRangeState(); calculateLocationTripCost();" />
               </div>
               <div class="form-group">
                 <label class="form-label">عداد الكهرباء الحالي (%)</label>
@@ -1720,9 +1680,7 @@
           </div>
         </section>
 
-        <!-- ==================================================================
-             MODULE 3: OWNERSHIP DURATION, MAINTENANCE & WARRANTY
-             ================================================================== -->
+        <!-- MODULE 3: OWNERSHIP DURATION, G700 PERIODIC MAINTENANCE & WARRANTY -->
         <section id="sec-maintenance" class="module-section">
           <div class="glass-card">
             <div class="card-header">
@@ -1740,7 +1698,7 @@
               <div style="background:rgba(8,10,14,0.6); border:1px solid var(--border-aura); border-radius:14px; padding:14px;">
                 <div style="font-size:12px; color:var(--text-secondary);">المسافة المقطوعة الحالية</div>
                 <div style="font-size:28px; font-weight:700; color:var(--status-green); margin-top:2px;" class="num">
-                  <span id="odometer-display">18,650</span> <span style="font-size:14px; color:var(--text-secondary);">KM</span>
+                  <span id="odometer-display">3,800</span> <span style="font-size:14px; color:var(--text-secondary);">KM</span>
                 </div>
                 <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">المعدل اليومي منذ الشراء: <strong id="ownership-avg-daily" class="num">0</strong> كم/يوم</div>
               </div>
@@ -1761,9 +1719,17 @@
 
           <div class="glass-card">
             <div class="card-header">
-              <div class="card-title">جدول الصيانات الدورية المخصص لـ G700 PHEV</div>
-              <button class="btn btn-outline btn-sm" onclick="openAddCustomScheduleModal()">+ بند صيانة مخصص</button>
+              <div class="card-title">البنود الدورية والمواعيد المعتمدة لسيارتك Jetour G700 2.0T PHEV (من صيانة 10,000 كم)</div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span class="badge badge-tan num">شامل أجور العمل والقطع + 15% VAT • NMS</span>
+                <button class="btn btn-outline btn-sm" onclick="openAddCustomScheduleModal()">+ بند صيانة مخصص</button>
+              </div>
             </div>
+
+            <p style="font-size:12.5px; color:var(--text-secondary); margin-bottom:14px; line-height:1.7;">
+              تعتمد صيانة G700 2.0T PHEV على زيت المحرك التخليقي <strong>Total Quartz</strong> وقطع الغيار الأصلية عبر وكالة التوريدات الوطنية للسيارات (NMS — الرقم الموحد <span class="num" style="color:var(--accent-tan-light);">920051222</span>)، وكل موعد يوضح السعر المعتمد والتغييرات والفحوصات المشمولة ابتداءً من صيانة 10,000 كم.
+            </p>
+
             <div id="maintenance-schedules-grid" class="grid-2"></div>
           </div>
 
@@ -1790,7 +1756,7 @@
                 <div class="grid-2">
                   <div class="form-group">
                     <label class="form-label">التكلفة (ريال سعودي SAR)</label>
-                    <input type="number" id="log-cost" class="form-control num" placeholder="540" required />
+                    <input type="number" id="log-cost" class="form-control num" placeholder="1125" required />
                   </div>
                   <div class="form-group">
                     <label class="form-label">المركز / الوكالة</label>
@@ -1799,7 +1765,7 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label">ملاحظات الفني ورقم الفاتورة</label>
-                  <input type="text" id="log-notes" class="form-control" placeholder="مثال: تغيير زيت 0W-20 + فحص بطارية الهايبرد..." />
+                  <input type="text" id="log-notes" class="form-control" placeholder="مثال: زيت Total Quartz + فحص بطارية الهايبرد..." />
                 </div>
                 <button type="submit" class="btn btn-tan" style="width:100%;">حفظ في السجل المعتمد</button>
               </form>
@@ -1822,9 +1788,7 @@
           </div>
         </section>
 
-        <!-- ==================================================================
-             MODULE 4: COCKPIT & TELEMETRY
-             ================================================================== -->
+        <!-- MODULE 4: COCKPIT & TELEMETRY -->
         <section id="sec-cockpit" class="module-section">
           <div class="grid-2">
             <div class="glass-card">
@@ -1903,9 +1867,7 @@
           </div>
         </section>
 
-        <!-- ==================================================================
-             MODULE 5: SMART AUTO-PARKING MEMORY
-             ================================================================== -->
+        <!-- MODULE 5: SMART AUTO-PARKING MEMORY -->
         <section id="sec-offroad" class="module-section">
           <div class="glass-card">
             <div class="card-header">
@@ -1933,15 +1895,13 @@
 
           <div class="glass-card">
             <div class="card-header">
-              <div class="card-title">سجل مواقف السيارة الأخيرة</div>
+              <div class="card-title">سجل مواقف السيارة الأخيرة (قابل للتعديل والحذف)</div>
             </div>
             <div id="parking-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
           </div>
         </section>
 
-        <!-- ==================================================================
-             MODULE 6: DIMENSIONS & TIGHT-SPOT HELPER
-             ================================================================== -->
+        <!-- MODULE 6: DIMENSIONS & TIGHT-SPOT HELPER -->
         <section id="sec-dimensions" class="module-section">
           <div class="grid-2">
             <div class="glass-card">
@@ -1980,9 +1940,7 @@
           </div>
         </section>
 
-        <!-- ==================================================================
-             MODULE 7: FATIGUE GUARD & RECOVERY
-             ================================================================== -->
+        <!-- MODULE 7: FATIGUE GUARD & RECOVERY -->
         <section id="sec-trips" class="module-section">
           <div class="glass-card">
             <div class="card-header">
@@ -2038,14 +1996,8 @@
     </div>
   </div>
 
-  <!-- ========================================================================
-       JAVASCRIPT: 2050 COCKPIT ENGINE, GITHUB OTA, DRIVE MODES & TRIP COST
-       ======================================================================== -->
   <script>
-    /* ------------------------------------------------------------------------
-       1. APP VERSION & GITHUB SERVICE WORKER + CLOUD OTA ENGINE
-       ------------------------------------------------------------------------ */
-    const APP_VERSION = '2050.1.2';
+    const APP_VERSION = '2050.1.6';
     const GH_CLOUD_KEY = 'jetour_g700_github_cloud_v2050';
     const DOCK_STATE_KEY = 'jetour_g700_dock_collapsed_v1';
 
@@ -2068,8 +2020,8 @@
         lastCommitSha: '',
         lastSyncTime: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
         releases: [
-          { tag: 'v2050.1.2', date: '2026-11-28', note: 'تحديث تاريخ امتلاك السيارة إلى 28/9/2026 وحساب مدة الامتلاك والضمان تلقائياً.' },
-          { tag: 'v2050.1.1', date: '2026-11-28', note: 'توافق كامل مع GitHub Pages وملفات manifest.json و sw.js المنفصلة مع تحديث تلقائي.' }
+          { tag: 'v2050.1.6', date: '2026-11-28', note: 'إضافة زر موقعي الحالي في نقطة الانطلاق، عداد البنزين بالكيلومتر من 800 كم، إصلاح فتح قوقل ماب لمكان السيارة، وتعديل/حذف سجل المواقف.' },
+          { tag: 'v2050.1.5', date: '2026-11-28', note: 'إضافة جميع صيانات G700 2.0T PHEV ابتداءً من صيانة 10,000 كم مع ضبط الممشى الحالي إلى 3,800 كم.' }
         ]
       };
     }
@@ -2324,9 +2276,6 @@
       `);
     }
 
-    /* ------------------------------------------------------------------------
-       2. DRIVE MODES & SMART ROAD INTELLIGENCE ENGINE (8 MODES + CONSUMPTION)
-       ------------------------------------------------------------------------ */
     const DRIVE_MODES_DATA = [
       {
         id: 'Eco',
@@ -2658,9 +2607,6 @@
       }
     }
 
-    /* ------------------------------------------------------------------------
-       3. GOOGLE MAPS SEARCH + LOCATION & MODE TRIP COST CALCULATOR
-       ------------------------------------------------------------------------ */
     function loadTariffsToInputs() {
       const t = appState.tariffs || DEFAULT_STATE.tariffs;
       document.getElementById('tariff-p91').value = t.p91;
@@ -2708,13 +2654,32 @@
     }
 
     function useCurrentGPSForOrigin() {
-      if (currentCoords) {
-        document.getElementById('trip-origin-name').value = `موقعي الحالي (${currentCoords.latitude.toFixed(4)}, ${currentCoords.longitude.toFixed(4)})`;
-        window._tripOriginCoords = { lat: currentCoords.latitude, lon: currentCoords.longitude };
+      const applyCoords = (lat, lon) => {
+        window._tripOriginCoords = { lat, lon };
+        document.getElementById('trip-origin-name').value = `موقعي الحالي (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
         calculateLocationTripCost();
-        showToast('تم تعيين موقعك الحالي كنقطة انطلاق');
+        showToast('تم تحديد موقعك الحالي كنقطة انطلاق');
+      };
+
+      if (currentCoords) {
+        applyCoords(currentCoords.latitude, currentCoords.longitude);
+        return;
+      }
+
+      if ('geolocation' in navigator) {
+        showToast('جاري تحديد موقعك الحالي عبر GPS...');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            currentCoords = pos.coords;
+            applyCoords(pos.coords.latitude, pos.coords.longitude);
+          },
+          () => {
+            showToast('تعذر الوصول إلى GPS — تأكد من تفعيل صلاحية الموقع في المتصفح');
+          },
+          { enableHighAccuracy: true, timeout: 8000 }
+        );
       } else {
-        showToast('فعّل خدمة الموقع GPS في المتصفح أو اختر من مسارات المشاوير');
+        showToast('خدمة تحديد الموقع غير متوفرة في هذا المتصفح');
       }
     }
 
@@ -2743,7 +2708,7 @@
 
         resultsEl.innerHTML = places.map((p, idx) => {
           const shortName = p.display_name.split(',').slice(0, 3).join('، ');
-          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.display_name)}`;
+          const gmapsUrl = buildGoogleMapsSearchUrl(p.display_name, Number(p.lat), Number(p.lon));
           return `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:rgba(15,19,28,0.95); border:1px solid var(--border-subtle); border-radius:9px; padding:7px 9px; font-size:11.5px;">
               <button type="button" style="background:none; border:none; color:var(--text-primary); text-align:right; cursor:pointer; flex:1; font-family:inherit;" onclick="selectGoogleMapsPlace('${target}', ${idx})">
@@ -2756,7 +2721,7 @@
 
         window._lastMapPlaces = places;
       } catch (err) {
-        const fallbackUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+        const fallbackUrl = buildGoogleMapsSearchUrl(q);
         resultsEl.innerHTML = `<a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="text-decoration:none;">فتح "${q}" في قوقل ماب ↗</a>`;
       }
     }
@@ -2798,15 +2763,15 @@
       calculateLocationTripCost();
     }
 
-    function syncStartSocFromFuelGauge() {
-      const fuelL = Number(document.getElementById('trip-current-fuel-l').value);
-      if (!isNaN(fuelL)) {
-        appState.currentFuelLiters = Math.max(0, Math.min(100, fuelL));
+    function syncFuelRangeState() {
+      const fuelKm = Number(document.getElementById('trip-current-fuel-km').value);
+      if (!isNaN(fuelKm)) {
+        appState.currentFuelRangeKm = Math.max(0, Math.min(800, fuelKm));
         saveState();
       }
     }
 
-    function computeCostForModeAndDistance(modeObj, distKm, startSoc, chargeSource, currentFuelLiters = 75) {
+    function computeCostForModeAndDistance(modeObj, distKm, startSoc, chargeSource, currentFuelRangeKm = 600) {
       const p91 = Number(document.getElementById('tariff-p91').value) || 2.18;
       const p95 = Number(document.getElementById('tariff-p95').value) || 2.33;
       const activeGrade = document.getElementById('active-fuel-grade').value || '95';
@@ -2830,11 +2795,11 @@
       const petrolKm = Math.max(0, distKm - electricKm);
 
       const kwhUsed = (electricKm / 100) * adjKwhPer100;
+      const fuelRangeConsumedKm = (petrolKm / mult);
+      const remainingFuelRangeKm = Math.max(0, Math.round(currentFuelRangeKm - fuelRangeConsumedKm));
       const litersUsed = (petrolKm / 100) * adjFuelPer100;
 
-      const remainingFuelLiters = Math.max(0, currentFuelLiters - litersUsed);
       const remainingBatterySoc = Math.max(0, startSoc - (kwhUsed / 34.13) * 100);
-      const remainingFuelRangeKm = Math.round((remainingFuelLiters / adjFuelPer100) * 100);
       const remainingBatteryRangeKm = Math.round((Math.max(0, (remainingBatterySoc - 15) / 100) * 34.13 / adjKwhPer100) * 100);
 
       const elecCost = kwhUsed * elecPrice;
@@ -2846,9 +2811,8 @@
         petrolKm,
         kwhUsed,
         litersUsed,
-        remainingFuelLiters,
-        remainingBatterySoc,
         remainingFuelRangeKm,
+        remainingBatterySoc,
         remainingBatteryRangeKm,
         elecCost,
         fuelCost,
@@ -2862,7 +2826,7 @@
       const origin = document.getElementById('trip-origin-name').value || 'نقطة الانطلاق';
       const dest = document.getElementById('trip-dest-name').value || 'الوجهة';
       const distKm = Math.max(1, Number(document.getElementById('trip-distance-km').value) || 85);
-      const currentFuelLiters = Math.min(100, Math.max(0, Number(document.getElementById('trip-current-fuel-l').value) || 0));
+      const currentFuelRangeKm = Math.min(800, Math.max(0, Number(document.getElementById('trip-current-fuel-km').value) || 0));
       const startSoc = Math.min(100, Math.max(0, Number(document.getElementById('trip-start-soc').value) || 0));
       const chargeSource = document.getElementById('trip-charge-source').value || 'ac';
 
@@ -2882,7 +2846,7 @@
       factorBadge.style.borderColor = selectedMode.color;
       factorBadge.style.color = selectedMode.color;
 
-      const calc = computeCostForModeAndDistance(selectedMode, distKm, startSoc, chargeSource, currentFuelLiters);
+      const calc = computeCostForModeAndDistance(selectedMode, distKm, startSoc, chargeSource, currentFuelRangeKm);
       const costPerKm = calc.totalTripCost / distKm;
 
       const traditionalLiters = (distKm / 100) * (15.5 * selectedMode.consumptionFactor);
@@ -2890,7 +2854,7 @@
       const tripSavings = Math.max(0, traditionalCost - calc.totalTripCost);
 
       const compareRowsHtml = DRIVE_MODES_DATA.map(m => {
-        const mCalc = computeCostForModeAndDistance(m, distKm, startSoc, chargeSource, currentFuelLiters);
+        const mCalc = computeCostForModeAndDistance(m, distKm, startSoc, chargeSource, currentFuelRangeKm);
         const isCurrent = m.id === selectedMode.id;
         return `
           <tr class="${isCurrent ? 'active-row' : ''}" style="cursor:pointer;" onclick="selectTripMode('${m.id}')">
@@ -2903,7 +2867,10 @@
         `;
       }).join('');
 
-      const gmapsRouteUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}`;
+      const originParam = window._tripOriginCoords
+        ? `${window._tripOriginCoords.lat},${window._tripOriginCoords.lon}`
+        : origin;
+      const gmapsRouteUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originParam)}&destination=${encodeURIComponent(dest)}`;
 
       const resBox = document.getElementById('location-trip-results');
       resBox.innerHTML = `
@@ -2948,9 +2915,9 @@
 
         <div class="grid-2" style="margin-bottom:14px;">
           <div style="background:rgba(255,170,43,0.08); border:1px solid rgba(255,170,43,0.35); border-radius:12px; padding:12px;">
-            <div style="font-size:12px; color:var(--status-orange); font-weight:700; margin-bottom:4px;">⛽ التوقع للمتبقي من البنزين بعد المشوار</div>
-            <div class="num" style="font-size:18px; font-weight:700; color:var(--text-primary);">${calc.remainingFuelLiters.toFixed(1)} لتر <span style="font-size:12px; color:var(--text-secondary);">(${Math.round(calc.remainingFuelLiters)}% من 100L)</span></div>
-            <div class="num" style="font-size:12px; color:var(--accent-tan-light); margin-top:2px;">المدى المتوقع بالبنزين المتبقي: ~${calc.remainingFuelRangeKm.toLocaleString('en-US')} كم</div>
+            <div style="font-size:12px; color:var(--status-orange); font-weight:700; margin-bottom:4px;">⛽ التوقع للمتبقي من البنزين بعد المشوار (من 800 كم)</div>
+            <div class="num" style="font-size:18px; font-weight:700; color:var(--text-primary);">${calc.remainingFuelRangeKm.toLocaleString('en-US')} كم <span style="font-size:12px; color:var(--text-secondary);">(${Math.round((calc.remainingFuelRangeKm / 800) * 100)}% من 800 كم)</span></div>
+            <div class="num" style="font-size:12px; color:var(--accent-tan-light); margin-top:2px;">المستهلك في المشوار: ${calc.litersUsed.toFixed(1)} لتر تقريباً</div>
           </div>
 
           <div style="background:rgba(46,229,132,0.08); border:1px solid rgba(46,229,132,0.35); border-radius:12px; padding:12px;">
@@ -2982,9 +2949,6 @@
       `;
     }
 
-    /* ------------------------------------------------------------------------
-       4. PWA INSTALL PROMPT (ANDROID CHROME & iOS SAFARI)
-       ------------------------------------------------------------------------ */
     let deferredInstallPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -3073,15 +3037,12 @@
       reader.readAsDataURL(file);
     }
 
-    /* ------------------------------------------------------------------------
-       5. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
-       ------------------------------------------------------------------------ */
-    const STORAGE_KEY = 'jetour_g700_phev_2026_state_v5';
+    const STORAGE_KEY = 'jetour_g700_phev_2026_state_v9';
 
     const DEFAULT_STATE = {
       purchaseDate: '2026-09-28',
-      currentFuelLiters: 75,
-      odometer: 18650,
+      currentFuelRangeKm: 600,
+      odometer: 3800,
       driveMode: 'Comfort',
       speedLimit: 120,
       snoozedUntil: null,
@@ -3096,25 +3057,98 @@
       },
       tires: { fl: 36, fr: 36, rl: 36, rr: 36, treadDepth: 7.8 },
       schedules: [
-        { id: 'oil_2t', name: 'زيت المحرك 2.0TD والفلتر (صيانة 10,000 كم)', interval: 10000, intervalMonths: 6, lastOdo: 10000, lastDate: '2026-10-15' },
-        { id: 'dht_oil', name: 'زيت ناقل الحركة الهجين (2-Speed DHT)', interval: 60000, intervalMonths: 36, lastOdo: 0, lastDate: '2026-09-28' },
-        { id: 'coolant_ev', name: 'سائل تبريد بطارية 800V والمحركات', interval: 40000, intervalMonths: 24, lastOdo: 0, lastDate: '2026-09-28' },
-        { id: 'filters_pm25', name: 'فلتر الهواء وفلتر المقصورة (PM2.5)', interval: 15000, intervalMonths: 12, lastOdo: 10000, lastDate: '2026-10-15' },
-        { id: 'brake_pads', name: 'تيل الفرامل (الأمامي والخلفي)', interval: 30000, intervalMonths: 24, lastOdo: 0, lastDate: '2026-09-28' },
-        { id: 'tire_rotate', name: 'تدوير وترصيص الإطارات (275/60 R20)', interval: 10000, intervalMonths: 6, lastOdo: 10000, lastDate: '2026-10-15' }
-      ],
-      maintenanceLogs: [
         {
-          id: 1,
-          serviceId: 'oil_2t',
-          serviceName: 'زيت المحرك 2.0TD والفلتر (صيانة 10,000 كم)',
-          date: '2026-10-15',
-          odo: 10000,
-          cost: 540,
-          center: 'وكالة التوريدات الوطنية (NMS)',
-          notes: 'صيانة الـ 10 آلاف كم الدورية + فحص بطارية CATL 800V'
+          id: 'g700_6m_10k',
+          name: 'صيانة 6 أشهر / 10,000 كم (الصيانة الأولى) — السعر المعتمد: 1,125 SAR',
+          interval: 10000,
+          intervalMonths: 6,
+          priceSar: 1125,
+          includedChanges: 'استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف. فحص/استبدال: البواجي، زيت ناقل الحركة، زيت الفرامل، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
+        },
+        {
+          id: 'g700_12m_20k',
+          name: 'صيانة 12 شهر / 20,000 كم — السعر المعتمد: 1,173 SAR',
+          interval: 20000,
+          intervalMonths: 12,
+          priceSar: 1173,
+          includedChanges: 'استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف، البواجي، زيت الفرامل. فحص/استبدال: زيت ناقل الحركة، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
+        },
+        {
+          id: 'g700_18m_30k',
+          name: 'صيانة 18 شهر / 30,000 كم — السعر المعتمد: 1,125 SAR',
+          interval: 30000,
+          intervalMonths: 18,
+          priceSar: 1125,
+          includedChanges: 'استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف. فحص/استبدال: البواجي، زيت ناقل الحركة، زيت الفرامل، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
+        },
+        {
+          id: 'g700_24m_40k',
+          name: 'صيانة 24 شهر / 40,000 كم — السعر المعتمد: 1,173 SAR',
+          interval: 40000,
+          intervalMonths: 24,
+          priceSar: 1173,
+          includedChanges: 'استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف، البواجي، زيت الفرامل. فحص/استبدال: زيت ناقل الحركة، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
+        },
+        {
+          id: 'g700_36m_60k',
+          name: 'صيانة 36 شهر / 60,000 كم — السعر المعتمد: 2,086 SAR',
+          interval: 60000,
+          intervalMonths: 36,
+          priceSar: 2086,
+          includedChanges: 'صيانة كبرى شاملة — استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف، البواجي، زيت ناقل الحركة، زيت الفرامل، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
+        },
+        {
+          id: 'g700_48m_80k',
+          name: 'صيانة 48 شهر / 80,000 كم — السعر المعتمد: 1,125 SAR',
+          interval: 80000,
+          intervalMonths: 48,
+          priceSar: 1125,
+          includedChanges: 'استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف. فحص/استبدال: البواجي، زيت ناقل الحركة، زيت الفرامل، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
+        },
+        {
+          id: 'g700_54m_90k',
+          name: 'صيانة 54 شهر / 90,000 كم — السعر المعتمد: 1,173 SAR',
+          interval: 90000,
+          intervalMonths: 54,
+          priceSar: 1173,
+          includedChanges: 'استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف، البواجي، زيت الفرامل. فحص/استبدال: زيت ناقل الحركة، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
+        },
+        {
+          id: 'g700_60m_100k',
+          name: 'صيانة 60 شهر / 100,000 كم — السعر المعتمد: 882 SAR',
+          interval: 100000,
+          intervalMonths: 60,
+          priceSar: 882,
+          includedChanges: 'استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف. فحص/استبدال: البواجي، زيت ناقل الحركة، زيت الفرامل، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
+        },
+        {
+          id: 'g700_66m_110k',
+          name: 'صيانة 66 شهر / 110,000 كم — السعر المعتمد: 705 SAR',
+          interval: 110000,
+          intervalMonths: 66,
+          priceSar: 705,
+          includedChanges: 'استبدال: زيت المحرك Total Quartz، فلتر الزيت، حلقة صرة التصريف، فلتر الهواء، فلتر المكيف. فحص/استبدال: البواجي، زيت ناقل الحركة، زيت الفرامل، سائل تبريد المحرك.',
+          lastOdo: 0,
+          lastDate: '2026-09-28'
         }
       ],
+      maintenanceLogs: [],
       accelRecords: ['4.62 s', '4.75 s'],
       voiceNotes: [],
       parkedLocation: null,
@@ -3135,9 +3169,6 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
     }
 
-    /* ------------------------------------------------------------------------
-       6. NAVIGATION, MODALS, TOAST & BACKUP JSON
-       ------------------------------------------------------------------------ */
     function switchTab(tabId) {
       document.querySelectorAll('.module-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
@@ -3219,10 +3250,10 @@
           </div>
         `);
       } else if (part === 'fuel') {
-        openModal('خزان الوقود العملاق (100 لتر)', `
+        openModal('عداد البنزين والمدى الهجين (حتى 800 كم)', `
           <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
-            <div style="display:flex; justify-content:space-between;"><span>السعة الرسمية:</span><strong class="num">100 لتر</strong></div>
-            <div style="display:flex; justify-content:space-between;"><span>المدى الإجمالي المشترك:</span><strong class="num" style="color:var(--accent-tan-light);">1,000 - 1,400 كم</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>عداد البنزين الحالي:</span><strong class="num" style="color:var(--accent-tan-light);">${appState.currentFuelRangeKm || 600} كم من 800 كم</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>المدى الإجمالي المشترك:</span><strong class="num" style="color:var(--status-green);">1,000 - 1,400 كم</strong></div>
           </div>
         `);
       } else if (part === 'tires') {
@@ -3255,9 +3286,6 @@
       showToast('تم تحديث ضغط وعمق نقشة الإطارات');
     }
 
-    /* ------------------------------------------------------------------------
-       7. OWNERSHIP DURATION (FROM 28/9/2026), MAINTENANCE & WARRANTY
-       ------------------------------------------------------------------------ */
     function getOwnershipStats() {
       const pDateStr = appState.purchaseDate || '2026-09-28';
       const startObj = new Date(pDateStr + 'T00:00:00');
@@ -3374,7 +3402,7 @@
         titleEl.textContent = `موعد صيانة قريب: ${closest.name}`;
         badgeEl.className = 'badge badge-orange num';
         badgeEl.textContent = `${kmText} • ${daysText}`;
-        descEl.textContent = `تنبيه استباقي وفق جدول صيانات جيتور (كل 10,000 كم أو 6 أشهر أيهما أسبق).`;
+        descEl.textContent = `تنبيه استباقي وفق جدول صيانات جيتور G700 2.0T PHEV.`;
       } else {
         banner.className = 'maintenance-alert-bar level-ok';
         iconBox.style.background = 'rgba(46, 229, 132, 0.16)';
@@ -3402,6 +3430,7 @@
               <strong style="font-size:13.5px;">${item.name}</strong>
               <span class="badge ${badgeClass}">${statusLabel}</span>
             </div>
+            ${item.includedChanges ? `<div style="font-size:11.5px; color:var(--accent-tan-light); margin-bottom:6px;">${item.includedChanges}</div>` : ''}
             <div style="font-size:12px; color:var(--text-secondary); display:flex; justify-content:space-between;">
               <span>المتبقي بالعداد: <strong class="num">${item.remainingKm.toLocaleString('en-US')} كم</strong></span>
               <span>المتبقي بالوقت: <strong class="num">${item.remainingDays} يوم</strong> (${item.dueDateStr})</span>
@@ -3427,6 +3456,7 @@
       if (sorted[0]) {
         const sel = document.getElementById('log-service-type');
         sel.value = sorted[0].id;
+        if (sorted[0].priceSar) document.getElementById('log-cost').value = sorted[0].priceSar;
         sel.scrollIntoView({ behavior: 'smooth', block: 'center' });
         showToast(`جاهز لتسجيل: ${sorted[0].name}`);
       }
@@ -3435,7 +3465,7 @@
     function updateOdometer() {
       const inp = document.getElementById('odometer-input');
       const val = Number(inp.value);
-      if (!val || val < 0) {
+      if (isNaN(val) || val < 0) {
         showToast('يرجى إدخال قراءة عداد صحيحة');
         return;
       }
@@ -3481,12 +3511,21 @@
           statusText = `قريبة: ${item.remainingKm} كم / ${item.remainingDays} يوم`;
         }
 
+        const priceBadge = item.priceSar ? `<span class="badge badge-tan num">${Number(item.priceSar).toLocaleString('en-US')} SAR (شامل 15% VAT)</span>` : '';
+        const changesHtml = item.includedChanges
+          ? `<div style="font-size:12px; color:var(--accent-tan-light); background:rgba(214,158,96,0.08); border-right:2.5px solid var(--accent-tan); padding:8px 10px; border-radius:8px; margin-bottom:10px; line-height:1.6;">
+               <strong>يشمل هذا الموعد:</strong> ${item.includedChanges}
+             </div>`
+          : '';
+
         grid.innerHTML += `
           <div style="background:rgba(8,10,14,0.55); border:1px solid ${item.severity === 'critical' ? 'rgba(255,77,77,0.45)' : 'var(--border-subtle)'}; border-radius:14px; padding:14px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
               <strong style="font-size:14px; color:var(--text-primary);">${item.name}</strong>
               <span class="badge ${badgeClass} num">${statusText}</span>
             </div>
+            ${priceBadge ? `<div style="margin-bottom:8px;">${priceBadge}</div>` : ''}
+            ${changesHtml}
             <div class="progress-track" style="margin-bottom:8px;">
               <div class="progress-fill" style="width:${item.pctUsed}%; background:${color};"></div>
             </div>
@@ -3512,15 +3551,22 @@
         totalCost += Number(log.cost) || 0;
         histList.innerHTML += `
           <div style="background:rgba(8,10,14,0.55); border:1px solid var(--border-subtle); border-radius:12px; padding:12px;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
               <strong style="color:var(--accent-tan-light); font-size:13.5px;">${log.serviceName}</strong>
               <span class="badge badge-tan num">${Number(log.cost).toLocaleString('en-US')} SAR</span>
             </div>
             <div style="font-size:12px; color:var(--text-secondary);">📅 <span class="num">${log.date}</span> • 🛣️ <span class="num">${Number(log.odo).toLocaleString('en-US')}</span> كم • 🏢 ${log.center}</div>
             ${log.notes ? `<div style="font-size:12px; color:var(--text-muted); margin-top:4px;">📝 ${log.notes}</div>` : ''}
+            <div style="display:flex; gap:6px; justify-content:flex-end; margin-top:8px;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="openEditMaintenanceLogModal(${log.id})">تعديل</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteMaintenanceLog(${log.id})">حذف</button>
+            </div>
           </div>
         `;
       });
+      if (appState.maintenanceLogs.length === 0) {
+        histList.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:16px;">لا توجد سجلات صيانة منفذة حتى الآن (الممشى الحالي 3,800 كم).</div>`;
+      }
       document.getElementById('total-maint-cost').textContent = `${totalCost.toLocaleString('en-US')} SAR`;
 
       const calcExpiryFromPurchase = (yearsToAdd) => {
@@ -3546,13 +3592,74 @@
       `).join('');
     }
 
+    function openEditMaintenanceLogModal(logId) {
+      const logItem = appState.maintenanceLogs.find(l => l.id === logId);
+      if (!logItem) return;
+      openModal('تعديل سجل الصيانة', `
+        <form onsubmit="saveEditedMaintenanceLog(event, ${logItem.id})">
+          <div class="form-group">
+            <label class="form-label">نوع الصيانة / البند</label>
+            <input type="text" id="edit-log-name" class="form-control" value="${logItem.serviceName}" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">قراءة العداد (كم)</label>
+              <input type="number" id="edit-log-odo" class="form-control num" value="${logItem.odo}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">التاريخ</label>
+              <input type="date" id="edit-log-date" class="form-control" value="${logItem.date}" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">التكلفة (SAR)</label>
+              <input type="number" id="edit-log-cost" class="form-control num" value="${logItem.cost}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">المركز / الوكالة</label>
+              <input type="text" id="edit-log-center" class="form-control" value="${logItem.center}" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ملاحظات الفني ورقم الفاتورة</label>
+            <input type="text" id="edit-log-notes" class="form-control" value="${logItem.notes || ''}" />
+          </div>
+          <button type="submit" class="btn btn-tan" style="width:100%;">حفظ التعديلات</button>
+        </form>
+      `);
+    }
+
+    function saveEditedMaintenanceLog(e, logId) {
+      e.preventDefault();
+      const idx = appState.maintenanceLogs.findIndex(l => l.id === logId);
+      if (idx === -1) return;
+      appState.maintenanceLogs[idx].serviceName = document.getElementById('edit-log-name').value.trim();
+      appState.maintenanceLogs[idx].odo = Number(document.getElementById('edit-log-odo').value) || 0;
+      appState.maintenanceLogs[idx].date = document.getElementById('edit-log-date').value;
+      appState.maintenanceLogs[idx].cost = Number(document.getElementById('edit-log-cost').value) || 0;
+      appState.maintenanceLogs[idx].center = document.getElementById('edit-log-center').value.trim();
+      appState.maintenanceLogs[idx].notes = document.getElementById('edit-log-notes').value.trim();
+      saveState();
+      closeModal();
+      renderMaintenanceModule();
+      showToast('تم تعديل سجل الصيانة بنجاح');
+    }
+
+    function deleteMaintenanceLog(logId) {
+      appState.maintenanceLogs = appState.maintenanceLogs.filter(l => l.id !== logId);
+      saveState();
+      renderMaintenanceModule();
+      showToast('تم حذف سجل الصيانة من التاريخ');
+    }
+
     function openEditScheduleModal(schedId) {
       const item = appState.schedules.find(s => s.id === schedId);
       if (!item) return;
       openModal('تعديل بند الصيانة الدورية', `
         <form onsubmit="saveEditedSchedule(event, '${item.id}')">
           <div class="form-group">
-            <label class="form-label">اسم البند</label>
+            <label class="form-label">اسم البند والموعد</label>
             <input type="text" id="edit-sched-name" class="form-control" value="${item.name}" required />
           </div>
           <div class="grid-2">
@@ -3567,13 +3674,21 @@
           </div>
           <div class="grid-2">
             <div class="form-group">
+              <label class="form-label">السعر المعتمد (SAR شامل VAT)</label>
+              <input type="number" id="edit-sched-price" class="form-control num" value="${item.priceSar || 0}" />
+            </div>
+            <div class="form-group">
               <label class="form-label">عداد آخر صيانة (كم)</label>
               <input type="number" id="edit-sched-lastodo" class="form-control num" value="${item.lastOdo}" required />
             </div>
-            <div class="form-group">
-              <label class="form-label">تاريخ آخر صيانة</label>
-              <input type="date" id="edit-sched-lastdate" class="form-control" value="${item.lastDate || new Date().toISOString().slice(0, 10)}" required />
-            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">تاريخ آخر صيانة</label>
+            <input type="date" id="edit-sched-lastdate" class="form-control" value="${item.lastDate || new Date().toISOString().slice(0, 10)}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">التغييرات والفحوصات التي يشملها الموعد</label>
+            <input type="text" id="edit-sched-changes" class="form-control" value="${item.includedChanges || ''}" />
           </div>
           <button type="submit" class="btn btn-tan" style="width:100%;">حفظ التعديلات</button>
         </form>
@@ -3587,8 +3702,10 @@
       appState.schedules[idx].name = document.getElementById('edit-sched-name').value.trim();
       appState.schedules[idx].interval = Math.max(100, Number(document.getElementById('edit-sched-interval').value) || 10000);
       appState.schedules[idx].intervalMonths = Math.max(1, Number(document.getElementById('edit-sched-months').value) || 6);
+      appState.schedules[idx].priceSar = Number(document.getElementById('edit-sched-price').value) || 0;
       appState.schedules[idx].lastOdo = Math.max(0, Number(document.getElementById('edit-sched-lastodo').value) || 0);
       appState.schedules[idx].lastDate = document.getElementById('edit-sched-lastdate').value;
+      appState.schedules[idx].includedChanges = document.getElementById('edit-sched-changes').value.trim();
       saveState();
       closeModal();
       renderMaintenanceModule();
@@ -3630,10 +3747,10 @@
       openModal('إضافة بند صيانة مخصص (عداد + تاريخ)', `
         <form onsubmit="addCustomSchedule(event)">
           <div class="form-group">
-            <label class="form-label">اسم البند</label>
+            <label class="form-label">اسم البند والموعد</label>
             <input type="text" id="custom-sched-name" class="form-control" required />
           </div>
-          <div class="grid-2">
+          <div class="grid-3">
             <div class="form-group">
               <label class="form-label">التكرار بالكيلومتر</label>
               <input type="number" id="custom-sched-interval" class="form-control num" value="20000" required />
@@ -3642,10 +3759,18 @@
               <label class="form-label">التكرار بالأشهر</label>
               <input type="number" id="custom-sched-months" class="form-control num" value="12" required />
             </div>
+            <div class="form-group">
+              <label class="form-label">السعر (SAR)</label>
+              <input type="number" id="custom-sched-price" class="form-control num" value="0" />
+            </div>
           </div>
           <div class="form-group">
             <label class="form-label">تاريخ آخر تنفيذ للبند</label>
             <input type="date" id="custom-sched-lastdate" class="form-control" value="${new Date().toISOString().slice(0, 10)}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">التغييرات التي يشملها الموعد</label>
+            <input type="text" id="custom-sched-changes" class="form-control" placeholder="مثال: تغيير زيت المحرك والفلتر وفحص الفرامل" />
           </div>
           <button type="submit" class="btn btn-tan" style="width:100%;">إضافة للجدول</button>
         </form>
@@ -3659,6 +3784,8 @@
         name: document.getElementById('custom-sched-name').value,
         interval: Number(document.getElementById('custom-sched-interval').value),
         intervalMonths: Number(document.getElementById('custom-sched-months').value) || 6,
+        priceSar: Number(document.getElementById('custom-sched-price').value) || 0,
+        includedChanges: document.getElementById('custom-sched-changes').value.trim(),
         lastOdo: appState.odometer,
         lastDate: document.getElementById('custom-sched-lastdate').value
       });
@@ -3674,18 +3801,18 @@
         <div style="border-bottom: 3px solid #D69E60; padding-bottom: 12px; margin-bottom: 18px; display:flex; justify-content:space-between; align-items:center;">
           <div>
             <h1 style="margin:0; font-size:22px;">سجل الصيانة والامتلاك الشامل (Certified Vehicle Log)</h1>
-            <p style="margin:4px 0 0 0; font-size:14px;">المركبة: <strong>Jetour G700 Comfort 2026 (PHEV 904 Ps)</strong> • تاريخ الامتلاك: <strong>${appState.purchaseDate || '2026-09-28'}</strong> (${ownStats.formattedText})</p>
+            <p style="margin:4px 0 0 0; font-size:14px;">المركبة: <strong>Jetour G700 Comfort 2026 (2.0T PHEV 904 Ps)</strong> • تاريخ الامتلاك: <strong>${appState.purchaseDate || '2026-09-28'}</strong> (${ownStats.formattedText})</p>
           </div>
           <div style="text-align:left; font-size:13px;">
             <div>تاريخ التقرير: <strong>${new Date().toLocaleDateString('ar-SA')}</strong></div>
             <div>قراءة العداد الحالية: <strong>${appState.odometer.toLocaleString('en-US')} كم</strong></div>
           </div>
         </div>
-        <h3>1. حالة الصيانات الدورية المجدولة</h3>
+        <h3>1. حالة الصيانات الدورية المجدولة (G700 2.0T PHEV)</h3>
         <table class="print-table">
-          <thead><tr><th>البند</th><th>الدورة (كم)</th><th>آخر صيانة (كم)</th><th>المتبقي (كم)</th></tr></thead>
+          <thead><tr><th>البند والموعد</th><th>الدورة (كم)</th><th>السعر (SAR)</th><th>التغييرات والفحوصات المشمولة</th></tr></thead>
           <tbody>
-            ${appState.schedules.map(s => `<tr><td>${s.name}</td><td>${s.interval.toLocaleString('en-US')}</td><td>${s.lastOdo.toLocaleString('en-US')}</td><td>${(s.interval - (appState.odometer - s.lastOdo)).toLocaleString('en-US')}</td></tr>`).join('')}
+            ${appState.schedules.map(s => `<tr><td>${s.name}</td><td>${s.interval.toLocaleString('en-US')}</td><td>${s.priceSar || '-'}</td><td>${s.includedChanges || '-'}</td></tr>`).join('')}
           </tbody>
         </table>
         <h3>2. السجل التاريخي للصيانات والفواتير (الإجمالي: ${totalCost.toLocaleString('en-US')} SAR)</h3>
@@ -3699,9 +3826,6 @@
       window.print();
     }
 
-    /* ------------------------------------------------------------------------
-       8. COCKPIT TELEMETRY, CHARGING, AUTO-PARKING MEMORY, DIMENSIONS & GUARD
-       ------------------------------------------------------------------------ */
     let currentSpeedKmh = 0, accelArmed = false, accelStartTime = null, accelInterval = null, currentCoords = null;
     let wasMovingRecently = false;
     let lastAutoParkTimestamp = 0;
@@ -3859,33 +3983,62 @@
       }, 1000);
     }
 
-    /* Automatic Parking Location Memory */
-    function captureParkedLocation(isAuto = false, reasonText = 'وقوف السيارة') {
-      const lat = currentCoords ? currentCoords.latitude : 21.4225;
-      const lng = currentCoords ? currentCoords.longitude : 39.8262;
-      const nowTime = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
-      const nowDate = new Date().toLocaleDateString('ar-SA');
+    function buildGoogleMapsPinUrl(lat, lng) {
+      const safeLat = Number(lat).toFixed(6);
+      const safeLng = Number(lng).toFixed(6);
+      return `https://maps.google.com/?q=${safeLat},${safeLng}`;
+    }
 
-      const record = {
-        lat,
-        lng,
-        time: nowTime,
-        date: nowDate,
-        reason: reasonText,
-        hasGpsFix: Boolean(currentCoords)
+    function buildGoogleMapsSearchUrl(queryText, lat, lng) {
+      if (typeof lat === 'number' && !isNaN(lat) && typeof lng === 'number' && !isNaN(lng)) {
+        return `https://maps.google.com/?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+      }
+      return `https://maps.google.com/?q=${encodeURIComponent(queryText)}`;
+    }
+
+    function captureParkedLocation(isAuto = false, reasonText = 'وقوف السيارة') {
+      const saveCoords = (lat, lng, hasFix) => {
+        const nowTime = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+        const nowDate = new Date().toLocaleDateString('ar-SA');
+
+        const record = {
+          id: Date.now(),
+          lat: Number(lat),
+          lng: Number(lng),
+          time: nowTime,
+          date: nowDate,
+          reason: reasonText,
+          hasGpsFix: hasFix
+        };
+
+        appState.parkedLocation = record;
+        appState.parkingHistory = appState.parkingHistory || [];
+        appState.parkingHistory.unshift(record);
+        if (appState.parkingHistory.length > 15) appState.parkingHistory.length = 15;
+
+        saveState();
+        renderParkingMemory();
+        showToast(isAuto ? 'تم حفظ مكان سيارتك تلقائياً عند الوقوف' : 'تم حفظ موقع وقوف السيارة الآن');
       };
 
-      appState.parkedLocation = record;
-      appState.parkingHistory = appState.parkingHistory || [];
-      appState.parkingHistory.unshift(record);
-      if (appState.parkingHistory.length > 8) appState.parkingHistory.length = 8;
+      if (currentCoords) {
+        saveCoords(currentCoords.latitude, currentCoords.longitude, true);
+        return;
+      }
 
-      saveState();
-      renderParkingMemory();
-      if (isAuto) {
-        showToast('تم حفظ مكان سيارتك تلقائياً عند الوقوف');
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            currentCoords = pos.coords;
+            saveCoords(pos.coords.latitude, pos.coords.longitude, true);
+          },
+          () => {
+            saveCoords(21.4225, 39.8262, false);
+          },
+          { enableHighAccuracy: true, timeout: 5000 }
+        );
       } else {
-        showToast('تم حفظ موقع وقوف السيارة الآن');
+        saveCoords(21.4225, 39.8262, false);
       }
     }
 
@@ -3904,8 +4057,101 @@
         showToast('لا يوجد موقع وقوف محفوظ بعد');
         return;
       }
-      const url = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const url = buildGoogleMapsPinUrl(p.lat, p.lng);
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+
+    function openHistoryItemInGoogleMaps(index) {
+      const list = appState.parkingHistory || [];
+      const item = list[index];
+      if (!item) return;
+      const url = buildGoogleMapsPinUrl(item.lat, item.lng);
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        window.location.href = url;
+      }
+    }
+
+    function openEditParkingHistoryModal(index) {
+      const list = appState.parkingHistory || [];
+      const item = list[index];
+      if (!item) return;
+
+      openModal('تعديل سجل الموقف', `
+        <form onsubmit="saveEditedParkingHistory(event, ${index})">
+          <div class="form-group">
+            <label class="form-label">اسم / وصف الموقف</label>
+            <input type="text" id="edit-park-reason" class="form-control" value="${item.reason || ''}" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">خط العرض (Latitude)</label>
+              <input type="number" step="0.000001" id="edit-park-lat" class="form-control num" value="${item.lat}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">خط الطول (Longitude)</label>
+              <input type="number" step="0.000001" id="edit-park-lng" class="form-control num" value="${item.lng}" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">التاريخ</label>
+              <input type="text" id="edit-park-date" class="form-control" value="${item.date || ''}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">الوقت</label>
+              <input type="text" id="edit-park-time" class="form-control" value="${item.time || ''}" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-tan" style="width:100%;">حفظ تعديلات الموقف</button>
+        </form>
+      `);
+    }
+
+    function saveEditedParkingHistory(e, index) {
+      e.preventDefault();
+      const list = appState.parkingHistory || [];
+      const item = list[index];
+      if (!item) return;
+
+      const updated = {
+        ...item,
+        reason: document.getElementById('edit-park-reason').value.trim(),
+        lat: Number(document.getElementById('edit-park-lat').value),
+        lng: Number(document.getElementById('edit-park-lng').value),
+        date: document.getElementById('edit-park-date').value.trim(),
+        time: document.getElementById('edit-park-time').value.trim()
+      };
+
+      list[index] = updated;
+      if (appState.parkedLocation && appState.parkedLocation.id === item.id) {
+        appState.parkedLocation = updated;
+      } else if (index === 0) {
+        appState.parkedLocation = updated;
+      }
+
+      saveState();
+      closeModal();
+      renderParkingMemory();
+      showToast('تم تعديل سجل الموقف بنجاح');
+    }
+
+    function deleteParkingHistoryItem(index) {
+      const list = appState.parkingHistory || [];
+      const target = list[index];
+      if (!target) return;
+
+      list.splice(index, 1);
+      if (appState.parkedLocation && appState.parkedLocation.id === target.id) {
+        appState.parkedLocation = list[0] || null;
+      }
+
+      saveState();
+      renderParkingMemory();
+      showToast('تم حذف الموقف من السجل');
     }
 
     function updateParkedDistance() {
@@ -3952,10 +4198,17 @@
       if (history.length === 0) {
         histEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">لا توجد مواقف سابقة مسجلة.</div>`;
       } else {
-        histEl.innerHTML = history.map(item => `
-          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(8,10,14,0.5); border:1px solid var(--border-subtle); border-radius:10px; padding:9px 12px; font-size:12.5px;">
-            <span>📍 <strong>${item.reason}</strong> (<span class="num">${Number(item.lat).toFixed(4)}, ${Number(item.lng).toFixed(4)}</span>)</span>
-            <span class="num" style="color:var(--accent-tan-light);">${item.date} • ${item.time}</span>
+        histEl.innerHTML = history.map((item, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; background:rgba(8,10,14,0.5); border:1px solid var(--border-subtle); border-radius:10px; padding:9px 12px; font-size:12.5px;">
+            <div>
+              <span>📍 <strong>${item.reason}</strong> (<span class="num">${Number(item.lat).toFixed(4)}, ${Number(item.lng).toFixed(4)}</span>)</span>
+              <span class="num" style="color:var(--accent-tan-light); margin-right:8px;">${item.date} • ${item.time}</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="openHistoryItemInGoogleMaps(${idx})">🗺️ Maps</button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="openEditParkingHistoryModal(${idx})">تعديل</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteParkingHistoryItem(${idx})">حذف</button>
+            </div>
           </div>
         `).join('');
       }
@@ -3995,26 +4248,30 @@
     }
     function resetDriverGuardian() { guardianSecs = 90 * 60; document.getElementById('guardian-timer-display').textContent = '90:00'; showToast('تمت إعادة ضبط مؤقت 90 دقيقة'); }
 
-    /* ------------------------------------------------------------------------
-       9. INITIALIZE & RENDER ALL MODULES
-       ------------------------------------------------------------------------ */
     function renderAll() {
-      selectDriveModeById(appState.driveMode || 'Comfort', true);
-      loadTariffsToInputs();
-      const fuelInput = document.getElementById('trip-current-fuel-l');
-      if (fuelInput && typeof appState.currentFuelLiters === 'number') {
-        fuelInput.value = appState.currentFuelLiters;
+      try {
+        selectDriveModeById(appState.driveMode || 'Comfort', true);
+        loadTariffsToInputs();
+        const fuelRangeInput = document.getElementById('trip-current-fuel-km');
+        if (fuelRangeInput) {
+          const initialFuelRange = typeof appState.currentFuelRangeKm === 'number'
+            ? appState.currentFuelRangeKm
+            : (typeof appState.currentFuelLiters === 'number' ? Math.min(800, Math.round((appState.currentFuelLiters / 100) * 800)) : 600);
+          fuelRangeInput.value = initialFuelRange;
+        }
+        calculateLocationTripCost();
+        renderMaintenanceModule();
+        evaluateAndRenderMaintenanceAlerts(false);
+        renderAccelRecords();
+        renderVoiceNotes();
+        calculateChargingTime();
+        renderParkingMemory();
+        checkTightSpot();
+        document.getElementById('speed-limit-input').value = appState.speedLimit || 120;
+        document.getElementById('hud-limit-display').textContent = appState.speedLimit || 120;
+      } catch (err) {
+        showToast('حدث خطأ أثناء عرض بعض البيانات وتمت حمايته');
       }
-      calculateLocationTripCost();
-      renderMaintenanceModule();
-      evaluateAndRenderMaintenanceAlerts(false);
-      renderAccelRecords();
-      renderVoiceNotes();
-      calculateChargingTime();
-      renderParkingMemory();
-      checkTightSpot();
-      document.getElementById('speed-limit-input').value = appState.speedLimit || 120;
-      document.getElementById('hud-limit-display').textContent = appState.speedLimit || 120;
     }
 
     renderAll();
