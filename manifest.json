@@ -1,41 +1,38 @@
 {
-  "id": "./",
-  "name": "BuRakan • Jetour G700 Comfort 2026 PHEV",
-  "short_name": "BuRakan G700",
-  "description": "نظام القيادة والبيانات الحية وتكاليف الرحلات والصيانة لسيارة Jetour G700 Comfort 2026 PHEV.",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "any",
-  "background_color": "#07090d",
-  "theme_color": "#07090d",
-  "lang": "ar",
-  "dir": "rtl",
-  "categories": ["automotive", "utilities", "navigation"],
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ]
+"name": "BuRakan • Jetour G700 2050 OS",
+"short_name": "BuRakan G700",
+"description": "قمرة القيادة الذكية ومودات القيادة وحاسبة التكلفة والصيانة لسيارة Jetour G700 Comfort 2026 PHEV",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"orientation": "any",
+"background_color": "#08090C",
+"theme_color": "#08090C",
+"dir": "rtl",
+"lang": "ar",
+"icons": [
+{
+"src": "./icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "./icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "maskable"
+},
+{
+"src": "./icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "./icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "maskable"
 }
+]
