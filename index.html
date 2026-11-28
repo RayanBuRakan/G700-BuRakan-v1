@@ -33,32 +33,30 @@
         return canvas.toDataURL('image/png');
       }
 
-      const bgGrad = ctx.createRadialGradient(256 * s, 200 * s, 18 * s, 256 * s, 256 * s, 365 * s);
-      bgGrad.addColorStop(0, '#363C47');
-      bgGrad.addColorStop(0.55, '#171A21');
-      bgGrad.addColorStop(1, '#07080B');
+      // Metallic brushed dark charcoal studio background matching official BuRakan logo
+      const bgGrad = ctx.createRadialGradient(256 * s, 185 * s, 24 * s, 256 * s, 256 * s, 370 * s);
+      bgGrad.addColorStop(0, '#444A52');
+      bgGrad.addColorStop(0.52, '#23272D');
+      bgGrad.addColorStop(1, '#101216');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, size, size);
 
-      ctx.save();
-      ctx.strokeStyle = 'rgba(218, 172, 116, 0.08)';
-      ctx.lineWidth = 1.2 * s;
-      for (let g = 32; g < 512; g += 32) {
-        ctx.beginPath();
-        ctx.moveTo(g * s, 0);
-        ctx.lineTo(g * s, size);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(0, g * s);
-        ctx.lineTo(size, g * s);
-        ctx.stroke();
-      }
-      ctx.restore();
+      // Subtle studio vignette
+      const vigGrad = ctx.createRadialGradient(256 * s, 256 * s, 160 * s, 256 * s, 256 * s, 360 * s);
+      vigGrad.addColorStop(0, 'rgba(0,0,0,0)');
+      vigGrad.addColorStop(1, 'rgba(0,0,0,0.48)');
+      ctx.fillStyle = vigGrad;
+      ctx.fillRect(0, 0, size, size);
 
+      // Silver-steel beveled frame border
       ctx.save();
-      ctx.strokeStyle = 'rgba(226, 177, 118, 0.42)';
-      ctx.lineWidth = 3.5 * s;
-      const pad = 16 * s, r = 44 * s, w = size - pad * 2, h = size - pad * 2;
+      const pad = 16 * s, r = 34 * s, w = size - pad * 2, h = size - pad * 2;
+      const frameGrad = ctx.createLinearGradient(0, pad, size, size - pad);
+      frameGrad.addColorStop(0, '#A6ADB8');
+      frameGrad.addColorStop(0.5, '#59606B');
+      frameGrad.addColorStop(1, '#9BA2AE');
+      ctx.strokeStyle = frameGrad;
+      ctx.lineWidth = 5 * s;
       ctx.beginPath();
       ctx.moveTo(pad + r, pad);
       ctx.arcTo(pad + w, pad, pad + w, pad + h, r);
@@ -67,119 +65,157 @@
       ctx.arcTo(pad, pad, pad + w, pad, r);
       ctx.closePath();
       ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.65)';
+      ctx.lineWidth = 2 * s;
+      ctx.stroke();
       ctx.restore();
 
-      const shGrad = ctx.createRadialGradient(265 * s, 305 * s, 10 * s, 265 * s, 305 * s, 190 * s);
+      // Ground contact shadow beneath Jetour G700
+      const shGrad = ctx.createRadialGradient(272 * s, 314 * s, 14 * s, 272 * s, 314 * s, 198 * s);
       shGrad.addColorStop(0, 'rgba(0,0,0,0.92)');
-      shGrad.addColorStop(0.7, 'rgba(0,0,0,0.48)');
+      shGrad.addColorStop(0.68, 'rgba(0,0,0,0.52)');
       shGrad.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = shGrad;
       ctx.beginPath();
-      ctx.ellipse(268 * s, 304 * s, 185 * s, 28 * s, -0.06, 0, Math.PI * 2);
+      ctx.ellipse(274 * s, 314 * s, 192 * s, 28 * s, -0.05, 0, Math.PI * 2);
       ctx.fill();
 
+      // Jetour G700 3/4 front-left studio illustration (Matte Grey)
       ctx.save();
-      ctx.fillStyle = '#14171D';
+      // Roof rails
+      ctx.fillStyle = '#14171C';
       ctx.beginPath();
-      ctx.roundRect(142 * s, 96 * s, 196 * s, 10 * s, 4 * s);
+      ctx.roundRect(198 * s, 95 * s, 224 * s, 9 * s, 4 * s);
       ctx.fill();
 
-      const bodyGrad = ctx.createLinearGradient(80 * s, 100 * s, 430 * s, 290 * s);
-      bodyGrad.addColorStop(0, '#7B8391');
-      bodyGrad.addColorStop(0.38, '#545B68');
-      bodyGrad.addColorStop(0.75, '#2E333D');
-      bodyGrad.addColorStop(1, '#181B22');
+      // Main body shell
+      const bodyGrad = ctx.createLinearGradient(72 * s, 102 * s, 456 * s, 286 * s);
+      bodyGrad.addColorStop(0, '#8A919C');
+      bodyGrad.addColorStop(0.32, '#626873');
+      bodyGrad.addColorStop(0.7, '#3A3F47');
+      bodyGrad.addColorStop(1, '#1E2126');
       ctx.fillStyle = bodyGrad;
-      ctx.strokeStyle = '#9AA3B2';
-      ctx.lineWidth = 2 * s;
+      ctx.strokeStyle = '#9CA3AF';
+      ctx.lineWidth = 1.6 * s;
 
       ctx.beginPath();
-      ctx.moveTo(128 * s, 104 * s);
-      ctx.lineTo(342 * s, 102 * s);
-      ctx.lineTo(436 * s, 114 * s);
-      ctx.lineTo(456 * s, 168 * s);
-      ctx.lineTo(462 * s, 236 * s);
-      ctx.lineTo(432 * s, 256 * s);
-      ctx.lineTo(270 * s, 296 * s);
-      ctx.lineTo(82 * s, 272 * s);
-      ctx.lineTo(74 * s, 218 * s);
-      ctx.lineTo(78 * s, 174 * s);
-      ctx.lineTo(106 * s, 152 * s);
+      ctx.moveTo(196 * s, 103 * s);
+      ctx.lineTo(444 * s, 103 * s);
+      ctx.lineTo(464 * s, 166 * s);
+      ctx.lineTo(470 * s, 236 * s);
+      ctx.lineTo(442 * s, 258 * s);
+      ctx.lineTo(278 * s, 304 * s);
+      ctx.lineTo(74 * s, 276 * s);
+      ctx.lineTo(66 * s, 220 * s);
+      ctx.lineTo(72 * s, 174 * s);
+      ctx.lineTo(138 * s, 152 * s);
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(235, 210, 172, 0.42)';
-      ctx.lineWidth = 2.2 * s;
+      // Hood sculpting highlights
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.36)';
+      ctx.lineWidth = 2 * s;
       ctx.beginPath();
-      ctx.moveTo(116 * s, 154 * s);
-      ctx.lineTo(232 * s, 166 * s);
-      ctx.lineTo(318 * s, 152 * s);
+      ctx.moveTo(96 * s, 172 * s);
+      ctx.lineTo(164 * s, 154 * s);
+      ctx.lineTo(298 * s, 162 * s);
       ctx.stroke();
 
-      const glassGrad = ctx.createLinearGradient(120 * s, 108 * s, 340 * s, 165 * s);
-      glassGrad.addColorStop(0, '#1A2230');
-      glassGrad.addColorStop(1, '#080A0E');
+      // Windshield
+      const glassGrad = ctx.createLinearGradient(150 * s, 106 * s, 330 * s, 160 * s);
+      glassGrad.addColorStop(0, '#2B3038');
+      glassGrad.addColorStop(1, '#121519');
       ctx.fillStyle = glassGrad;
       ctx.beginPath();
-      ctx.moveTo(132 * s, 110 * s);
-      ctx.lineTo(324 * s, 110 * s);
-      ctx.lineTo(304 * s, 152 * s);
-      ctx.lineTo(114 * s, 148 * s);
+      ctx.moveTo(194 * s, 108 * s);
+      ctx.lineTo(324 * s, 108 * s);
+      ctx.lineTo(302 * s, 156 * s);
+      ctx.lineTo(148 * s, 150 * s);
       ctx.closePath();
       ctx.fill();
 
+      // Side windows
+      ctx.fillStyle = '#14171C';
       ctx.beginPath();
-      ctx.moveTo(334 * s, 110 * s);
-      ctx.lineTo(430 * s, 118 * s);
-      ctx.lineTo(446 * s, 164 * s);
-      ctx.lineTo(324 * s, 162 * s);
+      ctx.moveTo(334 * s, 109 * s);
+      ctx.lineTo(438 * s, 110 * s);
+      ctx.lineTo(454 * s, 164 * s);
+      ctx.lineTo(322 * s, 162 * s);
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillStyle = '#4B5260';
+      // B & C pillars
+      ctx.fillStyle = '#0D0F12';
+      ctx.fillRect(374 * s, 109 * s, 8 * s, 54 * s);
+      ctx.fillRect(416 * s, 109 * s, 7 * s, 54 * s);
+
+      // Side mirror
+      ctx.fillStyle = '#4E545E';
+      ctx.strokeStyle = '#8D95A2';
+      ctx.lineWidth = 1.4 * s;
       ctx.beginPath();
-      ctx.roundRect(326 * s, 156 * s, 32 * s, 20 * s, 6 * s);
+      ctx.roundRect(332 * s, 150 * s, 32 * s, 21 * s, 6 * s);
+      ctx.fill();
+      ctx.stroke();
+
+      // Front grille + LED C-clamp headlights
+      ctx.fillStyle = '#0E1014';
+      ctx.beginPath();
+      ctx.roundRect(72 * s, 174 * s, 168 * s, 46 * s, 6 * s);
       ctx.fill();
 
-      ctx.fillStyle = '#0D0F14';
-      ctx.beginPath();
-      ctx.roundRect(78 * s, 174 * s, 164 * s, 44 * s, 6 * s);
-      ctx.fill();
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.shadowColor = '#7DD3FC';
-      ctx.shadowBlur = 12 * s;
-      ctx.fillRect(82 * s, 180 * s, 22 * s, 18 * s);
-      ctx.fillRect(200 * s, 184 * s, 36 * s, 20 * s);
+      ctx.strokeStyle = '#F8FAFC';
+      ctx.lineWidth = 2.6 * s;
+      ctx.shadowColor = '#FFFFFF';
+      ctx.shadowBlur = 8 * s;
+      // Left DRL
+      ctx.strokeRect(77 * s, 180 * s, 22 * s, 22 * s);
+      // Right DRL
+      ctx.strokeRect(198 * s, 183 * s, 36 * s, 22 * s);
       ctx.shadowBlur = 0;
 
+      // JETOUR illuminated badge
       ctx.fillStyle = '#F8FAFC';
       ctx.font = `700 ${Math.round(11 * s)}px sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('J E T O U R', 152 * s, 194 * s);
+      ctx.fillText('J E T O U R', 148 * s, 195 * s);
 
-      ctx.fillStyle = '#14171D';
+      // Heavy off-road front bumper
+      ctx.fillStyle = '#191C21';
       ctx.beginPath();
-      ctx.roundRect(74 * s, 222 * s, 172 * s, 44 * s, 8 * s);
+      ctx.roundRect(68 * s, 222 * s, 178 * s, 48 * s, 8 * s);
       ctx.fill();
 
-      ctx.fillStyle = '#0B0C10';
-      ctx.strokeStyle = '#D89E5E';
-      ctx.lineWidth = 1.5 * s;
+      // G700 front plate
+      ctx.fillStyle = '#0A0B0E';
+      ctx.strokeStyle = '#9CA3AF';
+      ctx.lineWidth = 1.3 * s;
       ctx.beginPath();
-      ctx.roundRect(114 * s, 232 * s, 66 * s, 22 * s, 4 * s);
+      ctx.roundRect(108 * s, 232 * s, 64 * s, 22 * s, 3 * s);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = '#F7DFBA';
+      ctx.fillStyle = '#F8FAFC';
       ctx.font = `700 ${Math.round(12 * s)}px sans-serif`;
-      ctx.fillText('G700', 147 * s, 247 * s);
+      ctx.fillText('G700', 140 * s, 247 * s);
 
+      // Side step
+      ctx.fillStyle = '#121418';
+      ctx.beginPath();
+      ctx.moveTo(312 * s, 286 * s);
+      ctx.lineTo(404 * s, 258 * s);
+      ctx.lineTo(404 * s, 267 * s);
+      ctx.lineTo(312 * s, 296 * s);
+      ctx.closePath();
+      ctx.fill();
+
+      // Wheels & arches
       const drawWheel = (cx, cy, rx, ry) => {
-        ctx.fillStyle = '#14161A';
+        ctx.fillStyle = '#171A1F';
         ctx.beginPath();
-        ctx.ellipse(cx, cy - 6 * s, rx + 11 * s, ry + 11 * s, 0, Math.PI, 0);
+        ctx.ellipse(cx, cy - 6 * s, rx + 12 * s, ry + 12 * s, 0, Math.PI, 0);
         ctx.fill();
 
         ctx.fillStyle = '#0B0C0F';
@@ -187,38 +223,48 @@
         ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#323742';
-        ctx.strokeStyle = '#D89E5E';
-        ctx.lineWidth = 2 * s;
+        ctx.fillStyle = '#363B44';
+        ctx.strokeStyle = '#737B88';
+        ctx.lineWidth = 1.8 * s;
         ctx.beginPath();
-        ctx.ellipse(cx, cy, rx * 0.62, ry * 0.62, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, rx * 0.6, ry * 0.6, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
+
+        ctx.fillStyle = '#15181E';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx * 0.22, ry * 0.22, 0, 0, Math.PI * 2);
+        ctx.fill();
       };
-      drawWheel(268 * s, 282 * s, 32 * s, 44 * s);
-      drawWheel(422 * s, 246 * s, 24 * s, 34 * s);
+      drawWheel(106 * s, 284 * s, 24 * s, 34 * s);
+      drawWheel(274 * s, 288 * s, 34 * s, 46 * s);
+      drawWheel(430 * s, 248 * s, 26 * s, 36 * s);
       ctx.restore();
 
+      // Champagne-Gold 3D Serif Wordmark: "BuRakan"
       ctx.save();
-      ctx.font = `700 ${Math.round(96 * s)}px Georgia, "Times New Roman", serif`;
+      ctx.font = `700 ${Math.round(98 * s)}px Georgia, "Times New Roman", serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
 
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
-      ctx.fillText('BuRakan', 258 * s, 422 * s);
+      // Deep 3D drop shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.92)';
+      ctx.fillText('BuRakan', 258 * s, 426 * s);
 
-      const goldGrad = ctx.createLinearGradient(0, 342 * s, 0, 422 * s);
-      goldGrad.addColorStop(0, '#FFF5E1');
-      goldGrad.addColorStop(0.32, '#E5C493');
-      goldGrad.addColorStop(0.55, '#9E7B4B');
-      goldGrad.addColorStop(0.82, '#F0D7B0');
-      goldGrad.addColorStop(1, '#7D5E34');
+      // Metallic champagne-gold gradient matching official logo
+      const goldGrad = ctx.createLinearGradient(0, 342 * s, 0, 424 * s);
+      goldGrad.addColorStop(0, '#FFFDF7');
+      goldGrad.addColorStop(0.26, '#E8DEC8');
+      goldGrad.addColorStop(0.52, '#A7997D');
+      goldGrad.addColorStop(0.78, '#EFE6D2');
+      goldGrad.addColorStop(1, '#7D7057');
       ctx.fillStyle = goldGrad;
-      ctx.fillText('BuRakan', 256 * s, 418 * s);
+      ctx.fillText('BuRakan', 256 * s, 420 * s);
 
-      ctx.strokeStyle = 'rgba(255, 248, 232, 0.6)';
-      ctx.lineWidth = 1.4 * s;
-      ctx.strokeText('BuRakan', 256 * s, 418 * s);
+      // Crisp bevel edge
+      ctx.strokeStyle = 'rgba(255, 252, 242, 0.72)';
+      ctx.lineWidth = 1.3 * s;
+      ctx.strokeText('BuRakan', 256 * s, 420 * s);
       ctx.restore();
 
       return canvas.toDataURL('image/png');
@@ -236,12 +282,17 @@
         const modalImg = document.getElementById('modal-official-icon-preview');
         if (modalImg) modalImg.src = png512;
 
+        let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+        if (appleLink) {
+          appleLink.setAttribute('sizes', '180x180');
+          appleLink.href = png180;
+        }
+        let favLink = document.querySelector('link[rel="icon"]');
+        if (favLink) {
+          favLink.href = png192;
+        }
+
         if (imgEl) {
-          let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
-          if (appleLink) {
-            appleLink.setAttribute('sizes', '180x180');
-            appleLink.href = png180;
-          }
           const manifest = {
             name: "BuRakan • Jetour G700 2050 OS",
             short_name: "BuRakan G700",
@@ -279,13 +330,15 @@
         img.onerror = () => finalize(null);
         img.src = savedCustom;
       } else {
-        finalize(null);
+        const repoIcon = new Image();
+        repoIcon.onload = () => finalize(repoIcon);
+        repoIcon.onerror = () => finalize(null);
+        repoIcon.src = './icon-512.png';
       }
     }
 
-    (function initPWAIconsImmediate() {
-      applyOfficialPWAIcons(null);
-    })();
+    document.addEventListener('DOMContentLoaded', () => applyOfficialPWAIcons(null));
+    applyOfficialPWAIcons(null);
   </script>
 
   <style>
@@ -367,45 +420,78 @@
       flex-direction: column;
       min-height: 100vh;
       padding-top: var(--safe-top);
-      padding-bottom: calc(96px + var(--safe-bottom));
+      padding-bottom: calc(88px + var(--safe-bottom));
     }
 
     .top-cockpit-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(10, 12, 17, 0.84);
+      background: rgba(10, 12, 17, 0.88);
       backdrop-filter: blur(26px) saturate(150%);
       -webkit-backdrop-filter: blur(26px) saturate(150%);
       border-bottom: 1px solid rgba(var(--mode-aura-rgb), 0.34);
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-      padding: 11px 18px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       transition: border-color 0.45s ease;
+    }
+
+    .header-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mobile-header-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: rgba(var(--mode-aura-rgb), 0.16);
+      border: 1px solid rgba(var(--mode-aura-rgb), 0.42);
+      color: var(--accent-tan-light);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .header-collapsible-body {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
     }
 
     .brand-emblem {
       position: relative;
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      background: #0D1016;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: #171A20;
       border: 1.5px solid var(--mode-aura);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 0 22px rgba(var(--mode-aura-rgb), 0.34);
+      box-shadow: 0 0 18px rgba(var(--mode-aura-rgb), 0.34);
       flex-shrink: 0;
       cursor: pointer;
       transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
@@ -419,21 +505,22 @@
     }
 
     .brand-titles h1 {
-      font-size: 16.5px;
+      font-size: 15.5px;
       font-weight: 700;
       letter-spacing: -0.2px;
       color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .era-tag {
       font-family: 'Orbitron', sans-serif;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 1px;
-      padding: 2px 7px;
+      letter-spacing: 0.8px;
+      padding: 1px 6px;
       border-radius: 99px;
       background: linear-gradient(90deg, rgba(var(--mode-aura-rgb), 0.24), rgba(56, 189, 248, 0.16));
       border: 1px solid rgba(var(--mode-aura-rgb), 0.45);
@@ -441,11 +528,11 @@
     }
 
     .brand-titles p {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       margin-top: 2px;
     }
@@ -454,11 +541,11 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
-      border-radius: 14px;
+      padding: 5px 10px;
+      border-radius: 12px;
       background: rgba(8, 11, 16, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-primary);
       max-width: 100%;
     }
@@ -466,20 +553,89 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+
+    @media (max-width: 768px) {
+      .top-cockpit-bar {
+        position: relative;
+        padding: 8px 12px;
+        gap: 6px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .header-main-row {
+        width: 100%;
+      }
+
+      .mobile-header-toggle {
+        display: inline-flex;
+      }
+
+      .brand-emblem {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+
+      .brand-titles h1 {
+        font-size: 14px;
+      }
+
+      .brand-titles p {
+        font-size: 10px;
+        gap: 4px;
+      }
+
+      .header-collapsible-body {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-top: 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .top-cockpit-bar.mobile-collapsed .header-collapsible-body {
+        display: none;
+      }
+
+      .live-gps-bar {
+        width: 100%;
+        justify-content: space-between;
+        padding: 4px 8px;
+        font-size: 10.5px;
+      }
+
+      .top-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .gh-cloud-pill {
+        padding: 4px 9px;
+        font-size: 10.5px;
+      }
+
+      .top-actions .btn-sm {
+        min-height: 30px;
+        padding: 4px 9px;
+        font-size: 11px;
+      }
     }
 
     .gh-cloud-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
+      gap: 6px;
+      padding: 6px 11px;
       border-radius: 99px;
       background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(var(--mode-aura-rgb), 0.08));
       border: 1px solid rgba(var(--mode-aura-rgb), 0.38);
       color: var(--text-primary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.22s ease;
@@ -490,8 +646,8 @@
       box-shadow: 0 4px 16px rgba(var(--mode-aura-rgb), 0.22);
     }
     .gh-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--status-green);
       box-shadow: 0 0 10px var(--status-green);
@@ -512,20 +668,20 @@
 
     .nav-dock {
       position: fixed;
-      bottom: calc(10px + var(--safe-bottom));
-      left: 10px;
-      right: 10px;
+      bottom: calc(8px + var(--safe-bottom));
+      left: 8px;
+      right: 8px;
       z-index: 55;
-      background: rgba(14, 17, 24, 0.92);
+      background: rgba(14, 17, 24, 0.94);
       backdrop-filter: blur(26px) saturate(160%);
       -webkit-backdrop-filter: blur(26px) saturate(160%);
       border: 1px solid rgba(var(--mode-aura-rgb), 0.35);
-      border-radius: 22px;
-      padding: 6px;
+      border-radius: 20px;
+      padding: 5px;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 24px rgba(var(--mode-aura-rgb), 0.12);
+      gap: 2px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82), 0 0 20px rgba(var(--mode-aura-rgb), 0.12);
     }
 
     .dock-collapse-header { display: none; }
@@ -536,14 +692,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 7px 2px;
-      border-radius: 15px;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 14px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 9.8px;
+      font-size: 9.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
@@ -551,15 +707,15 @@
 
     .nav-badge-count {
       position: absolute;
-      top: 3px;
-      left: 6px;
-      min-width: 17px;
-      height: 17px;
+      top: 2px;
+      left: 5px;
+      min-width: 16px;
+      height: 16px;
       padding: 0 4px;
       border-radius: 99px;
       background: var(--status-red);
       color: #ffffff;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       display: none;
       align-items: center;
@@ -571,8 +727,8 @@
     .nav-badge-count.visible { display: inline-flex; }
 
     .nav-item svg {
-      width: 19px;
-      height: 19px;
+      width: 18px;
+      height: 18px;
       stroke-width: 2;
       flex-shrink: 0;
     }
@@ -588,7 +744,7 @@
       width: 100%;
       max-width: 1460px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 12px 14px;
       flex: 1;
     }
 
@@ -770,8 +926,8 @@
       border: 1px solid rgba(var(--mode-aura-rgb), 0.24);
       border-top: 1px solid rgba(var(--mode-aura-rgb), 0.42);
       border-radius: var(--radius-xl);
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       transition: border-color 0.35s ease, transform 0.25s ease, box-shadow 0.35s ease;
     }
@@ -782,13 +938,13 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 14px;
-      padding-bottom: 11px;
+      padding-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       flex-wrap: wrap;
     }
 
     .card-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--accent-tan-light);
       display: flex;
@@ -1007,11 +1163,11 @@
       background: linear-gradient(135deg, rgba(16, 38, 58, 0.96), rgba(11, 15, 23, 0.98));
       border: 1px solid rgba(56, 189, 248, 0.55);
       border-radius: var(--radius-xl);
-      padding: 14px 18px;
-      margin-bottom: 14px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
     }
@@ -1021,13 +1177,13 @@
       background: linear-gradient(135deg, rgba(22, 27, 37, 0.95), rgba(11, 14, 20, 0.98));
       border: 1px solid var(--border-aura);
       border-radius: var(--radius-xl);
-      padding: 14px 18px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     }
     .maintenance-alert-bar.level-critical {
@@ -1047,7 +1203,7 @@
         repeating-linear-gradient(90deg, rgba(var(--mode-aura-rgb), 0.04) 0px, rgba(var(--mode-aura-rgb), 0.04) 1px, transparent 1px, transparent 60px);
       border: 1px solid rgba(var(--mode-aura-rgb), 0.34);
       border-radius: var(--radius-xl);
-      padding: 18px;
+      padding: 16px;
       overflow: hidden;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
       transition: background 0.5s ease, border-color 0.5s ease;
@@ -1304,48 +1460,59 @@
     </nav>
 
     <div class="content-wrapper">
-      <header class="top-cockpit-bar">
-        <div class="brand-cluster">
-          <div class="brand-emblem" onclick="handleInstallClick()" title="أيقونة التطبيق الرسمية BuRakan G700">
-            <img id="header-brand-icon-img" alt="BuRakan Jetour G700" />
+      <header id="top-cockpit-bar" class="top-cockpit-bar mobile-collapsed">
+        <div class="header-main-row">
+          <div class="brand-cluster">
+            <div class="brand-emblem" onclick="handleInstallClick()" title="أيقونة التطبيق الرسمية BuRakan G700">
+              <img id="header-brand-icon-img" alt="BuRakan Jetour G700" />
+            </div>
+            <div class="brand-titles">
+              <h1>
+                <span>BuRakan • Jetour G700</span>
+                <span class="era-tag">2050 OS</span>
+              </h1>
+              <p>
+                <span class="badge badge-tan" style="padding:1px 7px; font-size:9.5px;">PHEV 904 Ps</span>
+                <span id="active-mode-header-badge" class="badge badge-green" style="padding:1px 7px; font-size:9.5px;">مود: Comfort</span>
+                <span id="offline-indicator" style="color: var(--status-green); font-size: 10.5px;">● جاهز Offline</span>
+              </p>
+            </div>
           </div>
-          <div class="brand-titles">
-            <h1>
-              <span>BuRakan • Jetour G700</span>
-              <span class="era-tag">2050 OS</span>
-            </h1>
-            <p>
-              <span class="badge badge-tan" style="padding:2px 8px; font-size:10px;">PHEV 904 Ps</span>
-              <span id="active-mode-header-badge" class="badge badge-green" style="padding:2px 8px; font-size:10px;">مود: Comfort</span>
-              <span id="offline-indicator" style="color: var(--status-green); font-size: 11px;">● جاهز Offline</span>
-            </p>
-          </div>
+
+          <button type="button" id="mobile-header-toggle-btn" class="mobile-header-toggle" onclick="toggleMobileHeaderPanel()" aria-expanded="false">
+            <span id="mobile-header-toggle-text">الأدوات</span>
+            <span id="mobile-header-toggle-arrow">▼</span>
+          </button>
         </div>
 
-        <div class="live-gps-bar" title="الموقع الجغرافي الحي المتصل بالتطبيق">
-          <span style="color: var(--status-blue);">📡</span>
-          <span id="live-gps-location-text">جاري تحديد موقعك الحالي...</span>
-          <button type="button" class="btn btn-sm btn-outline" style="min-height:28px; padding:2px 8px; font-size:11px;" onclick="refreshLiveCurrentLocation(false)">تحديث الموقع</button>
-        </div>
+        <div class="header-collapsible-body">
+          <div class="live-gps-bar" title="الموقع الجغرافي الحي المتصل بالتطبيق">
+            <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+              <span style="color: var(--status-blue); flex-shrink:0;">📡</span>
+              <span id="live-gps-location-text" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">جاري تحديد موقعك الحالي...</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" style="min-height:26px; padding:2px 8px; font-size:10.5px; flex-shrink:0;" onclick="refreshLiveCurrentLocation(false)">تحديث</button>
+          </div>
 
-        <div class="top-actions">
-          <button id="gh-header-pill" class="gh-cloud-pill" onclick="openGitHubCloudModal()" title="سحابة GitHub للتحديثات التلقائية">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .225.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            <span id="gh-status-dot" class="gh-dot"></span>
-            <span id="gh-version-badge" class="num">v2050.1.7</span>
-            <span id="gh-status-label">GitHub Cloud</span>
-          </button>
+          <div class="top-actions">
+            <button id="gh-header-pill" class="gh-cloud-pill" onclick="openGitHubCloudModal()" title="سحابة GitHub للتحديثات التلقائية">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .225.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span id="gh-status-dot" class="gh-dot"></span>
+              <span id="gh-version-badge" class="num">v2050.1.9</span>
+              <span id="gh-status-label">GitHub</span>
+            </button>
 
-          <button id="install-pwa-btn" class="btn btn-tan btn-sm" onclick="handleInstallClick()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span>تثبيت</span>
-          </button>
+            <button id="install-pwa-btn" class="btn btn-tan btn-sm" onclick="handleInstallClick()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تثبيت</span>
+            </button>
 
-          <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">تصدير JSON</button>
-          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-            <span>استيراد</span>
-            <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
-          </label>
+            <button class="btn btn-outline btn-sm" onclick="exportBackupJSON()">تصدير</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              <span>استيراد</span>
+              <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+            </label>
+          </div>
         </div>
       </header>
 
@@ -1366,21 +1533,21 @@
         </div>
 
         <div id="live-maint-alert-banner" class="maintenance-alert-bar level-ok">
-          <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:260px;">
-            <div id="alert-pulse-icon" style="width:42px; height:42px; border-radius:12px; background:rgba(46,229,132,0.14); color:var(--status-green); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">
+          <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:220px;">
+            <div id="alert-pulse-icon" style="width:38px; height:38px; border-radius:11px; background:rgba(46,229,132,0.14); color:var(--status-green); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;">
               🔔
             </div>
             <div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <strong id="alert-banner-title" style="font-size:14px; color:var(--text-primary);">جاري فحص جدول صيانات G700...</strong>
-                <span id="alert-banner-badge" class="badge badge-green num">محدّث</span>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong id="alert-banner-title" style="font-size:13.5px; color:var(--text-primary);">جاري فحص جدول صيانات G700...</strong>
+                <span id="alert-banner-badge" class="badge badge-green num" style="padding:2px 8px; font-size:10.5px;">محدّث</span>
               </div>
-              <p id="alert-banner-desc" style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+              <p id="alert-banner-desc" style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">
                 يتم احتساب المواعيد حسب العداد أو المدة الزمنية أيهما أسبق وفق جدول G700 2.0T PHEV.
               </p>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <button class="btn btn-sm btn-outline" onclick="openAlertsCenterModal()">كل التنبيهات</button>
             <button class="btn btn-sm btn-tan" onclick="quickLogNextMaintenance()">تسجيل الصيانة</button>
           </div>
@@ -1389,13 +1556,13 @@
         <!-- MODULE 1: DRIVE MODES & SMART ROAD INTELLIGENCE APP -->
         <section id="sec-modes" class="module-section active">
 
-          <div class="blueprint-stage" style="margin-bottom: 16px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <div class="blueprint-stage" style="margin-bottom: 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
               <div>
-                <h2 style="font-size:17px; font-weight:700; color:var(--accent-tan-light);">مركز مودات القيادة ونظام الدفع الذكي (XWD 8-Modes)</h2>
-                <p style="font-size:12px; color:var(--text-secondary);">انقر على نقاط الفحص التفاعلية في مجسم G700 أو بدّل بين المودات لمعاينة التعليق الهوائي وتوزيع العزم</p>
+                <h2 style="font-size:16px; font-weight:700; color:var(--accent-tan-light);">مركز مودات القيادة ونظام الدفع الذكي (XWD 8-Modes)</h2>
+                <p style="font-size:11.5px; color:var(--text-secondary);">انقر على نقاط الفحص التفاعلية في مجسم G700 أو بدّل بين المودات لمعاينة التعليق الهوائي وتوزيع العزم</p>
               </div>
-              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                 <span id="blueprint-suspension-badge" class="badge badge-tan num">الخلوص: 230 مم</span>
                 <span id="blueprint-torque-badge" class="badge badge-green num">توزيع العزم: 50% أمام / 50% خلف</span>
               </div>
@@ -2017,7 +2184,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '2050.1.7';
+    const APP_VERSION = '2050.1.9';
     const GH_CLOUD_KEY = 'jetour_g700_github_cloud_v2050';
     const DOCK_STATE_KEY = 'jetour_g700_dock_collapsed_v1';
 
@@ -2035,6 +2202,18 @@
     let wasMovingRecently = false;
     let lastAutoParkTimestamp = 0;
 
+    function toggleMobileHeaderPanel() {
+      const header = document.getElementById('top-cockpit-bar');
+      const btn = document.getElementById('mobile-header-toggle-btn');
+      const textEl = document.getElementById('mobile-header-toggle-text');
+      const arrowEl = document.getElementById('mobile-header-toggle-arrow');
+      if (!header) return;
+      const isCollapsed = header.classList.toggle('mobile-collapsed');
+      if (btn) btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+      if (textEl) textEl.textContent = isCollapsed ? 'الأدوات' : 'إخفاء';
+      if (arrowEl) arrowEl.textContent = isCollapsed ? '▼' : '▲';
+    }
+
     function loadGHConfig() {
       try {
         const saved = localStorage.getItem(GH_CLOUD_KEY);
@@ -2049,8 +2228,8 @@
         lastCommitSha: '',
         lastSyncTime: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
         releases: [
-          { tag: 'v2050.1.7', date: '2026-11-28', note: 'ربط موقعك الحالي الحي في كافة أجزاء التطبيق وحاسبة المشوار ومواقف السيارة.' },
-          { tag: 'v2050.1.6', date: '2026-11-28', note: 'إضافة زر موقعي الحالي في نقطة الانطلاق، عداد البنزين بالكيلومتر من 800 كم، إصلاح فتح قوقل ماب لمكان السيارة، وتعديل/حذف سجل المواقف.' }
+          { tag: 'v2050.1.9', date: '2026-11-28', note: 'تحديث الأيقونة الرسمية BuRakan Jetour G700 بالإطار الفضي والخلفية الداكنة المصقولة وشعار BuRakan الذهبي المعدني.' },
+          { tag: 'v2050.1.8', date: '2026-11-28', note: 'ضغط وتصغير الإطار العلوي على الآيفون مع زر طي/فتح سريع لتوسيع مساحة الرؤية.' }
         ]
       };
     }
@@ -2166,7 +2345,7 @@
 
       if (!owner || !repo) {
         setTimeout(() => {
-          setGHStatusUI('ok', 'GitHub Pages');
+          setGHStatusUI('ok', 'GitHub');
           if (!silent) showToast(`النظام على الإصدار v${APP_VERSION} مع التحديث التلقائي عبر sw.js`);
         }, 550);
         return;
@@ -2212,11 +2391,11 @@
             document.getElementById('gh-update-banner').classList.add('visible');
           }
         } else {
-          setGHStatusUI('ok', latestSha ? `GitHub #${latestSha}` : 'GitHub Pages');
+          setGHStatusUI('ok', latestSha ? `#${latestSha}` : 'GitHub');
           if (!silent) showToast(`متزامن مع GitHub (v${APP_VERSION}${latestSha ? ' • #' + latestSha : ''})`);
         }
       } catch (err) {
-        setGHStatusUI('ok', 'GitHub Pages');
+        setGHStatusUI('ok', 'GitHub');
         if (!silent) showToast('تم فحص التحديثات — تأكد من اسم المستودع أو الاتصال بالإنترنت');
       }
     }
@@ -3087,10 +3266,10 @@
         'الأيقونة الرسمية وتثبيت التطبيق (BuRakan G700)',
         `<div style="line-height:1.75; font-size:13.5px;">
           <div style="display:flex; align-items:center; gap:14px; background:rgba(8,10,14,0.65); border:1px solid var(--border-aura); border-radius:16px; padding:12px; margin-bottom:14px;">
-            <img id="modal-official-icon-preview" src="${iconPreviewSrc}" alt="BuRakan G700 Icon" style="width:82px; height:82px; border-radius:18px; border:1.5px solid var(--accent-tan); object-fit:cover; flex-shrink:0; box-shadow:0 8px 22px rgba(0,0,0,0.75);" />
+            <img id="modal-official-icon-preview" src="${iconPreviewSrc}" alt="BuRakan G700 Icon" style="width:86px; height:86px; border-radius:18px; border:1.5px solid #9BA2AE; object-fit:cover; flex-shrink:0; box-shadow:0 8px 22px rgba(0,0,0,0.75);" />
             <div style="flex:1;">
               <div style="font-weight:700; color:var(--accent-tan-light); font-size:15px;">BuRakan • Jetour G700</div>
-              <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">مُجهّزة بأبعاد قياسية PNG (180×180 للآيفون، 192×192 و 512×512 لشاشة السيارة Android)</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">مُجهّزة بأبعاد قياسية PNG (180×180 للآيفون، 192×192 و 512×512 لشاشة السيارة)</div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-sm btn-outline" onclick="downloadOfficialIcon512()">⬇️ تحميل icon-512.png</button>
                 <label class="btn btn-sm btn-outline" style="cursor:pointer;">
@@ -4360,6 +4539,7 @@
 
     function renderAll() {
       try {
+        applyOfficialPWAIcons(null);
         selectDriveModeById(appState.driveMode || 'Comfort', true);
         loadTariffsToInputs();
         const fuelRangeInput = document.getElementById('trip-current-fuel-km');
