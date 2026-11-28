@@ -10,12 +10,17 @@
   <meta name="description" content="قمرة القيادة الذكية عام 2050 ونظام إدارة سيارة Jetour G700 Comfort 2026 PHEV إصدار BuRakan" />
   <title>BuRakan • Jetour G700 2050 OS</title>
 
+  <!-- Static PWA Manifest & Icons (Compatible with GitHub Pages Root & Subpaths) -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+
   <!-- Fonts: IBM Plex Sans Arabic, Tajawal, Orbitron & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
 
-  <!-- Official BuRakan G700 High-Res PNG Icon Engine, Manifest & Apple Touch Icon -->
+  <!-- Official BuRakan G700 High-Res PNG Icon Engine & Dynamic Blob Manifest Fallback -->
   <script>
     window.BURAKAN_ICONS = { png180: '', png192: '', png512: '' };
 
@@ -235,53 +240,43 @@
         const png512 = renderOfficialBuRakanIconCanvas(512, imgEl);
         window.BURAKAN_ICONS = { png180, png192, png512 };
 
-        let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
-        if (!appleLink) {
-          appleLink = document.createElement('link');
-          appleLink.rel = 'apple-touch-icon';
-          document.head.appendChild(appleLink);
-        }
-        appleLink.setAttribute('sizes', '180x180');
-        appleLink.href = png180;
-
-        let favLink = document.querySelector('link[rel="icon"]');
-        if (!favLink) {
-          favLink = document.createElement('link');
-          favLink.rel = 'icon';
-          favLink.type = 'image/png';
-          document.head.appendChild(favLink);
-        }
-        favLink.href = png192;
-
-        const manifest = {
-          name: "BuRakan • Jetour G700 2050 OS",
-          short_name: "BuRakan G700",
-          description: "قمرة القيادة الذكية ومودات القيادة وحاسبة التكلفة والصيانة لسيارة Jetour G700 Comfort 2026",
-          start_url: window.location.href.split('#')[0],
-          display: "standalone",
-          orientation: "any",
-          background_color: "#08090C",
-          theme_color: "#08090C",
-          icons: [
-            { src: png192, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: png192, sizes: "192x192", type: "image/png", purpose: "maskable" },
-            { src: png512, sizes: "512x512", type: "image/png", purpose: "any" },
-            { src: png512, sizes: "512x512", type: "image/png", purpose: "maskable" }
-          ]
-        };
-
-        const oldManifest = document.querySelector('link[rel="manifest"]');
-        if (oldManifest) oldManifest.remove();
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestLink = document.createElement('link');
-        manifestLink.rel = 'manifest';
-        manifestLink.href = URL.createObjectURL(manifestBlob);
-        document.head.appendChild(manifestLink);
-
         const headerImg = document.getElementById('header-brand-icon-img');
         if (headerImg) headerImg.src = png192;
         const modalImg = document.getElementById('modal-official-icon-preview');
         if (modalImg) modalImg.src = png512;
+
+        // If user uploaded a custom icon, update apple-touch-icon and blob manifest dynamically
+        if (imgEl) {
+          let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+          if (appleLink) {
+            appleLink.setAttribute('sizes', '180x180');
+            appleLink.href = png180;
+          }
+          const manifest = {
+            name: "BuRakan • Jetour G700 2050 OS",
+            short_name: "BuRakan G700",
+            description: "قمرة القيادة الذكية ومودات القيادة وحاسبة التكلفة والصيانة لسيارة Jetour G700 Comfort 2026",
+            start_url: "./",
+            scope: "./",
+            display: "standalone",
+            orientation: "any",
+            background_color: "#08090C",
+            theme_color: "#08090C",
+            icons: [
+              { src: png192, sizes: "192x192", type: "image/png", purpose: "any" },
+              { src: png192, sizes: "192x192", type: "image/png", purpose: "maskable" },
+              { src: png512, sizes: "512x512", type: "image/png", purpose: "any" },
+              { src: png512, sizes: "512x512", type: "image/png", purpose: "maskable" }
+            ]
+          };
+          const oldManifest = document.querySelector('link[rel="manifest"]');
+          if (oldManifest) oldManifest.remove();
+          const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = URL.createObjectURL(manifestBlob);
+          document.head.appendChild(manifestLink);
+        }
       };
 
       const savedCustom = customDataUrl || (function() {
@@ -1352,7 +1347,7 @@
           <button id="gh-header-pill" class="gh-cloud-pill" onclick="openGitHubCloudModal()" title="سحابة GitHub للتحديثات التلقائية">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .225.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             <span id="gh-status-dot" class="gh-dot"></span>
-            <span id="gh-version-badge" class="num">v2050.1.0</span>
+            <span id="gh-version-badge" class="num">v2050.1.1</span>
             <span id="gh-status-label">GitHub Cloud</span>
           </button>
 
@@ -2177,19 +2172,20 @@
   </div>
 
   <!-- ========================================================================
-       JAVASCRIPT: 2050 COCKPIT ENGINE, GITHUB CLOUD OTA, DRIVE MODES & TRIP COST
+       JAVASCRIPT: 2050 COCKPIT ENGINE, GITHUB OTA, DRIVE MODES & TRIP COST
        ======================================================================== -->
   <script>
     /* ------------------------------------------------------------------------
-       1. APP VERSION & GITHUB CLOUD AUTO-UPDATE ENGINE
+       1. APP VERSION & GITHUB SERVICE WORKER + CLOUD OTA ENGINE
        ------------------------------------------------------------------------ */
-    const APP_VERSION = '2050.1.0';
+    const APP_VERSION = '2050.1.1';
     const GH_CLOUD_KEY = 'jetour_g700_github_cloud_v2050';
     const DOCK_STATE_KEY = 'jetour_g700_dock_collapsed_v1';
 
     let ghConfig = loadGHConfig();
     let pendingGHHtml = null;
     let pendingGHLabel = null;
+    let swWaitingWorker = null;
 
     function loadGHConfig() {
       try {
@@ -2205,8 +2201,8 @@
         lastCommitSha: '',
         lastSyncTime: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
         releases: [
-          { tag: 'v2050.1.0', date: '2026-11-28', note: 'إعادة بناء شاملة بمعمارية عام 2050 الفضائية والتيتانيوم مع الحفاظ الكامل على مودات القيادة وحاسبة المشوار والصيانة والمزامنة السحابية.' },
-          { tag: 'v3.2.0', date: '2026-11-28', note: 'ربط حاسبة تكلفة المشوار باللوكيشن مع مودات القيادة الثمانية مباشرة + جدول مقارنة التكلفة عبر جميع المودات.' }
+          { tag: 'v2050.1.1', date: '2026-11-28', note: 'توافق كامل مع GitHub Pages وملفات manifest.json و sw.js المنفصلة مع تحديث تلقائي.' },
+          { tag: 'v2050.1.0', date: '2026-11-28', note: 'معمارية عام 2050 الفضائية والتيتانيوم مع مودات القيادة وحاسبة المشوار والصيانة.' }
         ]
       };
     }
@@ -2229,55 +2225,71 @@
     }
     initSideDockState();
 
-    (function registerOfflineAndGHServiceWorker() {
+    // Register external ./sw.js for GitHub Pages automatic updates & offline support
+    (function registerGitHubServiceWorker() {
       if ('serviceWorker' in navigator) {
-        const swCode = `
-          const CACHE_NAME = 'g700-phev-2050-cache-v2050.1.0';
-          self.addEventListener('install', () => self.skipWaiting());
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(
-              caches.keys().then((keys) =>
-                Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-              ).then(() => self.clients.claim())
-            );
-          });
-          self.addEventListener('message', (event) => {
-            if (event.data && event.data.type === 'CACHE_GH_HTML' && event.data.html) {
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(event.data.url || './', new Response(event.data.html, {
-                  headers: { 'Content-Type': 'text/html; charset=utf-8' }
-                }));
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then((reg) => {
+              // Check for updates periodically on GitHub Pages
+              setInterval(() => {
+                if (navigator.onLine) reg.update().catch(() => {});
+              }, 10 * 60 * 1000);
+
+              if (reg.waiting) {
+                swWaitingWorker = reg.waiting;
+                showServiceWorkerUpdateBanner('نسخة جديدة جاهزة من GitHub Pages');
+              }
+
+              reg.addEventListener('updatefound', () => {
+                const newWorker = reg.installing;
+                if (!newWorker) return;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    swWaitingWorker = newWorker;
+                    showServiceWorkerUpdateBanner('تم تنزيل تحديث جديد من GitHub Pages');
+                  }
+                });
               });
+            })
+            .catch(() => {});
+
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!refreshing) {
+              refreshing = true;
+              window.location.reload();
             }
           });
-          self.addEventListener('fetch', (event) => {
-            if (event.request.method !== 'GET') return;
-            event.respondWith(
-              fetch(event.request)
-                .then((res) => {
-                  const copy = res.clone();
-                  caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-                  return res;
-                })
-                .catch(() => caches.match(event.request))
-            );
-          });
-        `;
-        try {
-          const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'application/javascript' }));
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        } catch (e) {}
+        });
       }
+
       window.addEventListener('online', () => {
         const ind = document.getElementById('offline-indicator');
         if (ind) ind.innerHTML = '● متصل + جاهز Offline';
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.ready.then(r => r.update().catch(() => {}));
+        }
         if (ghConfig.autoUpdate && ghConfig.repoOwner && ghConfig.repoName) syncWithGitHubCloud(true);
       });
+
       window.addEventListener('offline', () => {
         const ind = document.getElementById('offline-indicator');
         if (ind) ind.innerHTML = '● وضع بدون إنترنت (Offline)';
       });
     })();
+
+    function showServiceWorkerUpdateBanner(titleText) {
+      setGHStatusUI('ready', 'تحديث متوفر');
+      if (ghConfig.autoUpdate && swWaitingWorker) {
+        showToast('تم العثور على تحديث جديد — جاري التفعيل التلقائي...');
+        setTimeout(() => applyGitHubPendingUpdate(), 1400);
+        return;
+      }
+      document.getElementById('gh-banner-title').textContent = titleText;
+      document.getElementById('gh-banner-desc').textContent = 'اضغط تطبيق التحديث الآن لتفعيل أحدث تحسينات قمرة القيادة.';
+      document.getElementById('gh-update-banner').classList.add('visible');
+    }
 
     function setGHStatusUI(state, label) {
       const dot = document.getElementById('gh-status-dot');
@@ -2298,15 +2310,19 @@
       const branch = (ghConfig.branch || 'main').trim();
       const filePath = (ghConfig.filePath || 'index.html').trim();
 
-      setGHStatusUI('syncing', 'مزامنة GitHub...');
+      setGHStatusUI('syncing', 'فحص التحديثات...');
       ghConfig.lastSyncTime = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
       saveGHConfig();
 
+      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.ready.then(r => r.update().catch(() => {}));
+      }
+
       if (!owner || !repo) {
         setTimeout(() => {
-          setGHStatusUI('ok', 'GitHub Cloud');
-          if (!silent) showToast(`النظام على أحدث إصدار محلي (v${APP_VERSION}) — اربط مستودع GitHub للتحديث التلقائي`);
-        }, 650);
+          setGHStatusUI('ok', 'GitHub Pages');
+          if (!silent) showToast(`النظام على الإصدار v${APP_VERSION} مع التحديث التلقائي عبر sw.js`);
+        }, 550);
         return;
       }
 
@@ -2340,34 +2356,30 @@
           ghConfig.lastCommitSha = latestSha;
           saveGHConfig();
 
-          if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-            navigator.serviceWorker.controller.postMessage({
-              type: 'CACHE_GH_HTML',
-              html: htmlContent,
-              url: window.location.href.split('#')[0]
-            });
-          }
-
           setGHStatusUI('ready', `تحديث ${pendingGHLabel}`);
           if (ghConfig.autoUpdate) {
-            showToast(`تم تنزيل تحديث GitHub Cloud (${pendingGHLabel}) تلقائياً — جاري التحديث...`);
-            setTimeout(() => applyGitHubPendingUpdate(), 1600);
+            showToast(`تم رصد تحديث GitHub (${pendingGHLabel}) — جاري التطبيق...`);
+            setTimeout(() => applyGitHubPendingUpdate(), 1500);
           } else {
             document.getElementById('gh-banner-title').textContent = `تحديث جديد من GitHub Cloud: ${pendingGHLabel}`;
             document.getElementById('gh-banner-desc').textContent = `رسالة التحديث: ${commitMsg}`;
             document.getElementById('gh-update-banner').classList.add('visible');
           }
         } else {
-          setGHStatusUI('ok', latestSha ? `GitHub #${latestSha}` : 'GitHub Cloud');
-          if (!silent) showToast(`متزامن مع GitHub Cloud (v${APP_VERSION}${latestSha ? ' • #' + latestSha : ''})`);
+          setGHStatusUI('ok', latestSha ? `GitHub #${latestSha}` : 'GitHub Pages');
+          if (!silent) showToast(`متزامن مع GitHub (v${APP_VERSION}${latestSha ? ' • #' + latestSha : ''})`);
         }
       } catch (err) {
-        setGHStatusUI('ok', 'GitHub Cloud');
-        if (!silent) showToast('تعذر الوصول لمستودع GitHub — تأكد من اسم المستودع أو الاتصال بالإنترنت');
+        setGHStatusUI('ok', 'GitHub Pages');
+        if (!silent) showToast('تم فحص التحديثات — تأكد من اسم المستودع أو الاتصال بالإنترنت');
       }
     }
 
     function applyGitHubPendingUpdate() {
+      if (swWaitingWorker) {
+        swWaitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        return;
+      }
       if (pendingGHHtml) {
         try {
           document.open();
@@ -2388,7 +2400,7 @@
       ghConfig.autoUpdate = document.getElementById('gh-auto-chk').checked;
       saveGHConfig();
       closeModal();
-      showToast('تم حفظ إعدادات سحابة GitHub بنجاح');
+      showToast('تم حفظ إعدادات GitHub بنجاح');
       syncWithGitHubCloud(false);
     }
 
@@ -2403,14 +2415,14 @@
         </div>
       `).join('');
 
-      openModal('سحابة GitHub للتحديثات التلقائية (GitHub Cloud OTA)', `
+      openModal('سحابة GitHub للتحديثات التلقائية (GitHub Pages + sw.js)', `
         <div style="font-size:13.5px;">
           <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(46,229,132,0.1); border:1px solid rgba(46,229,132,0.3); padding:12px; border-radius:12px; margin-bottom:14px;">
             <div>
               <div>الإصدار الحالي: <strong class="num" style="color:var(--status-green);">v${APP_VERSION}</strong> ${ghConfig.lastCommitSha ? `<span class="badge badge-tan num">#${ghConfig.lastCommitSha}</span>` : ''}</div>
-              <div style="font-size:11.5px; color:var(--text-secondary);">آخر مزامنة سحابية: <span class="num">${ghConfig.lastSyncTime}</span></div>
+              <div style="font-size:11.5px; color:var(--text-secondary);">آخر فحص: <span class="num">${ghConfig.lastSyncTime}</span> • Service Worker نشط</div>
             </div>
-            <button class="btn btn-sm btn-tan" onclick="closeModal(); syncWithGitHubCloud(false);">مزامنة الآن ☁️</button>
+            <button class="btn btn-sm btn-tan" onclick="closeModal(); syncWithGitHubCloud(false);">فحص الآن ☁️</button>
           </div>
 
           <form onsubmit="saveGitHubSettingsFromModal(event)" style="margin-bottom:14px;">
@@ -2436,22 +2448,16 @@
             </div>
             <label style="display:flex; align-items:center; gap:10px; margin-bottom:12px; cursor:pointer; font-size:13px;">
               <input type="checkbox" id="gh-auto-chk" ${ghConfig.autoUpdate ? 'checked' : ''} style="width:18px; height:18px; accent-color:var(--accent-tan);" />
-              <span>تحديث تلقائي صامت عند رفع Commit جديد على GitHub مع حفظ البيانات المحلية</span>
+              <span>تحديث تلقائي عند توفر نسخة جديدة مع حفظ البيانات المحلية</span>
             </label>
-            <button type="submit" class="btn btn-tan" style="width:100%;">حفظ وربط مستودع GitHub</button>
+            <button type="submit" class="btn btn-tan" style="width:100%;">حفظ إعدادات المستودع</button>
           </form>
 
-          <h4 style="font-size:13.5px; color:var(--accent-tan-light); margin-bottom:8px;">سجل الإصدارات السحابية (Releases)</h4>
+          <h4 style="font-size:13.5px; color:var(--accent-tan-light); margin-bottom:8px;">سجل الإصدارات (Releases)</h4>
           ${releasesHtml}
         </div>
       `);
     }
-
-    setInterval(() => {
-      if (navigator.onLine && ghConfig.autoUpdate && ghConfig.repoOwner && ghConfig.repoName) {
-        syncWithGitHubCloud(true);
-      }
-    }, 15 * 60 * 1000);
 
     /* ------------------------------------------------------------------------
        2. DRIVE MODES & SMART ROAD INTELLIGENCE ENGINE (8 MODES + CONSUMPTION)
@@ -3054,7 +3060,7 @@
       const dataUrl = (window.BURAKAN_ICONS && window.BURAKAN_ICONS.png512) || renderOfficialBuRakanIconCanvas(512, null);
       const a = document.createElement('a');
       a.href = dataUrl;
-      a.download = 'BuRakan-G700-icon-512.png';
+      a.download = 'icon-512.png';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -3844,107 +3850,98 @@
     function renderOffroadAndEzba() {
       document.getElementById('offroad-protocol-list').innerHTML = appState.offroadChecks.map((c, idx) => `
         <label style="display:flex; align-items:center; gap:10px; background:rgba(8,10,14,0.5); padding:9px 12px; border-radius:10px; cursor:pointer; font-size:12.5px;">
-          <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="appState.offroadChecks[${idx}].checked=!appState.offroadChecks[${idx}].checked; saveState(); renderOffroadAndEzba();" style="accent-color:var(--accent-tan);" />
+          <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="appState.offroadChecks[${idx}].checked=!appState.offroadChecks[${idx}].checked; saveState(); renderOffroadAndEzba();" style="width:17px; height:17px; accent-color:var(--accent-tan);" />
           <span style="${c.checked ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${c.text}</span>
         </label>
       `).join('');
-      renderEzbaGrid();
-    }
 
-    function renderEzbaGrid() {
       document.getElementById('ezba-items-grid').innerHTML = appState.ezbaItems.map((item, idx) => `
-        <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(8,10,14,0.55); border:1px solid ${item.checked ? 'rgba(46,229,132,0.35)' : 'var(--border-subtle)'}; padding:10px 12px; border-radius:12px; font-size:13px;">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; flex:1;">
-            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="appState.ezbaItems[${idx}].checked=!appState.ezbaItems[${idx}].checked; saveState(); renderEzbaGrid();" style="accent-color:var(--accent-tan);" />
+        <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(8,10,14,0.55); border:1px solid ${item.checked ? 'var(--border-aura)' : 'var(--border-subtle)'}; padding:10px 12px; border-radius:12px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; flex:1;">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="appState.ezbaItems[${idx}].checked=!appState.ezbaItems[${idx}].checked; saveState(); renderOffroadAndEzba();" style="accent-color:var(--accent-tan);" />
             <span style="${item.checked ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${item.text}</span>
           </label>
-          <button class="btn btn-sm btn-danger" style="padding:2px 8px; min-height:28px;" onclick="appState.ezbaItems.splice(${idx},1); saveState(); renderEzbaGrid();">✕</button>
+          <button class="btn btn-sm btn-danger" style="min-height:28px; padding:2px 8px;" onclick="appState.ezbaItems.splice(${idx},1); saveState(); renderOffroadAndEzba();">✕</button>
         </div>
       `).join('');
     }
-
     function addEzbaItem() {
       const inp = document.getElementById('new-ezba-item');
       if (!inp.value.trim()) return;
       appState.ezbaItems.push({ text: inp.value.trim(), checked: false });
-      inp.value = ''; saveState(); renderEzbaGrid();
+      inp.value = ''; saveState(); renderOffroadAndEzba();
     }
-
     function loadEzbaPreset(type) {
       const presets = {
-        kashta: ['ماطور هواء + عيار', 'عدة قهوة وشاي + حطب', 'فرشة أرضية + كراسي', 'كشاف LED + باور بانك'],
-        camping: ['خيمة أو مظلة جانبية', 'ثلاجة بر + بطارية إضافية', 'حقيبة نوم + ملابس شتوية', 'ماء شرب 40 لتر + إسعافات', 'واير سحب 12 طن'],
-        family: ['حقيبة السفر العائلية', 'مناديل معقمة + ألعاب أطفال', 'شواحن متعددة + محول طاقة', 'مظلة شمسية + ماء وضيافة']
+        kashta: ['جمر وحطب + مشب', 'عدة القهوة والشاي', 'حافظات ثلج ومياه', 'فرشات أرضية'],
+        camping: ['خيمة مبيت + رواق', 'ثلاجة V2L 45L', 'إنارة مخيم + قاعدة', 'ماطور هواء + واير سحب'],
+        family: ['ألعاب أطفال ومناديل', 'شواحن سريعة للجميع', 'وجبات خفيفة ومياه', 'حقيبة إسعافات']
       };
-      appState.ezbaItems = (presets[type] || []).map(text => ({ text, checked: false }));
-      saveState(); renderEzbaGrid(); showToast('تم تحميل قائمة العزبة المجهزة');
+      appState.ezbaItems = presets[type].map(text => ({ text, checked: false }));
+      saveState(); renderOffroadAndEzba(); showToast('تم تحميل قالب العزبة');
     }
 
     function checkTightSpot() {
-      const h = Number(document.getElementById('spot-height').value) || 0;
-      const w = Number(document.getElementById('spot-width').value) || 0;
+      const h = Number(document.getElementById('spot-height').value) || 2.1;
+      const w = Number(document.getElementById('spot-width').value) || 2.4;
       const res = document.getElementById('tight-spot-result');
-      const hOk = h >= 2.02, wOk = w >= 2.25;
-      if (hOk && wOk) {
-        res.style.background = 'rgba(46,229,132,0.12)'; res.style.borderColor = 'rgba(46,229,132,0.35)';
-        res.innerHTML = `<div style="font-size:16px; font-weight:700; color:var(--status-green); margin-bottom:6px;">✅ آمن للدخول (G700 يتسع بارتياح)</div><div style="font-size:13px;">خلوص الارتفاع: <strong class="num">${(h - 1.956).toFixed(2)} م</strong> • خلوص العرض: <strong class="num">${(w - 2.05).toFixed(2)} م</strong></div>`;
+      const hClear = h - 1.956, wClear = w - 2.050;
+      if (hClear < 0 || wClear < 0) {
+        res.style.background = 'rgba(255,77,77,0.14)'; res.style.borderColor = 'rgba(255,77,77,0.45)';
+        res.innerHTML = `<strong style="color:var(--status-red); font-size:15px;">⚠️ غير مناسب — خطر احتكاك!</strong><p style="font-size:13px; margin-top:6px;">أبعاد G700 هي: الارتفاع <strong>1.956 م</strong> والعرض <strong>2.050 م</strong>.</p>`;
+      } else if (hClear < 0.15 || wClear < 0.25) {
+        res.style.background = 'rgba(255,170,43,0.14)'; res.style.borderColor = 'rgba(255,170,43,0.45)';
+        res.innerHTML = `<strong style="color:var(--status-orange); font-size:15px;">⚡ ضيق جداً — يتطلب حذراً وكاميرات 540°</strong><p style="font-size:13px; margin-top:6px;">الخلوص العلوي: <span class="num">${(hClear*100).toFixed(0)}</span> سم • الخلوص الجانبي: <span class="num">${(wClear*100).toFixed(0)}</span> سم.</p>`;
       } else {
-        res.style.background = 'rgba(255,77,77,0.14)'; res.style.borderColor = 'rgba(255,77,77,0.4)';
-        res.innerHTML = `<div style="font-size:16px; font-weight:700; color:var(--status-red); margin-bottom:6px;">⚠️ تحذير: المساحة ضيقة لـ G700</div><div style="font-size:13px;">${!hOk ? '• الارتفاع أقل من 2.02 م (ارتفاع G700 = 1.956 م)<br>' : ''}${!wOk ? '• العرض أقل من 2.25 م (عرض G700 = 2.05 م)' : ''}</div>`;
+        res.style.background = 'rgba(46,229,132,0.12)'; res.style.borderColor = 'rgba(46,229,132,0.35)';
+        res.innerHTML = `<strong style="color:var(--status-green); font-size:15px;">✅ آمن ومناسب لـ Jetour G700</strong><p style="font-size:13px; margin-top:6px;">خلوص مريح فوق السقف (<span class="num">${(hClear*100).toFixed(0)}</span> سم) وعلى الجوانب (<span class="num">${(wClear*100).toFixed(0)}</span> سم).</p>`;
       }
     }
 
     function renderQatta() {
       const people = Math.max(1, Number(document.getElementById('qatta-people').value) || 1);
-      const total = appState.qattaExpenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-      document.getElementById('qatta-items-list').innerHTML = appState.qattaExpenses.map((item, idx) => `
-        <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(8,10,14,0.5); padding:8px 12px; border-radius:10px; font-size:13px;">
-          <span>${item.desc}</span>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <strong class="num" style="color:var(--accent-tan-light);">${Number(item.amount).toLocaleString('en-US')} SAR</strong>
-            <button class="btn btn-sm btn-danger" style="padding:2px 7px; min-height:26px;" onclick="appState.qattaExpenses.splice(${idx},1); saveState(); renderQatta();">✕</button>
-          </div>
-        </div>
-      `).join('');
+      const listEl = document.getElementById('qatta-items-list');
+      let total = 0;
+      listEl.innerHTML = appState.qattaExpenses.map((item, idx) => {
+        total += Number(item.amount) || 0;
+        return `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(8,10,14,0.5); padding:8px 12px; border-radius:10px; font-size:13px;"><span>${item.desc}</span><div style="display:flex; gap:8px; align-items:center;"><strong class="num" style="color:var(--accent-tan-light);">${Number(item.amount).toLocaleString('en-US')} SAR</strong><button class="btn btn-sm btn-danger" style="min-height:26px; padding:0 7px;" onclick="appState.qattaExpenses.splice(${idx},1); saveState(); renderQatta();">✕</button></div></div>`;
+      }).join('');
       document.getElementById('qatta-total').textContent = total.toLocaleString('en-US');
-      document.getElementById('qatta-per-person').textContent = (total / people).toFixed(2);
+      document.getElementById('qatta-per-person').textContent = (total / people).toFixed(1);
     }
-
     function addQattaExpense(e) {
       e.preventDefault();
       appState.qattaExpenses.push({ desc: document.getElementById('qatta-desc').value.trim(), amount: Number(document.getElementById('qatta-amount').value) || 0 });
       document.getElementById('qatta-desc').value = ''; document.getElementById('qatta-amount').value = '';
       saveState(); renderQatta();
     }
-
     function copyQattaWhatsApp() {
       const people = Math.max(1, Number(document.getElementById('qatta-people').value) || 1);
-      const total = appState.qattaExpenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const total = appState.qattaExpenses.reduce((s, i) => s + Number(i.amount || 0), 0);
       const lines = appState.qattaExpenses.map(i => `• ${i.desc}: ${i.amount} ريال`).join('\n');
-      const summary = `🚗 *قطة رحلة Jetour G700*\n${lines}\n━━━━━━━━━━━━━━\n💰 المجموع: *${total} ريال*\n👥 عدد الأفراد: *${people}*\n✅ نصيب الفرد: *${(total / people).toFixed(2)} ريال*`;
-      const ta = document.createElement('textarea'); ta.value = summary; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast('تم نسخ ملخص القطة للواتساب'); } catch (err) {}
-      document.body.removeChild(ta);
+      const msg = `🚗 *ملخص قطة رحلة Jetour G700*\n${lines}\n━━━━━━━━━━━━━━\n💰 المجموع: *${total} ريال*\n👥 عدد الأشخاص: *${people}*\n✅ نصيب الفرد: *${(total / people).toFixed(1)} ريال*`;
+      navigator.clipboard?.writeText(msg).then(() => showToast('تم نسخ ملخص القطة لواتساب')).catch(() => showToast('تعذر النسخ التلقائي'));
     }
 
-    let guardianSeconds = 90 * 60, guardianInterval = null, guardianRunning = false;
-    function updateGuardianDisplay() {
-      document.getElementById('guardian-timer-display').textContent = `${String(Math.floor(guardianSeconds / 60)).padStart(2,'0')}:${String(guardianSeconds % 60).padStart(2,'0')}`;
-    }
+    let guardianSecs = 90 * 60, guardianInterval = null;
     function toggleDriverGuardian() {
       const badge = document.getElementById('guardian-badge');
-      if (!guardianRunning) {
-        guardianRunning = true; badge.textContent = 'نشط'; badge.className = 'badge badge-orange'; showToast('تم تشغيل حارس الانتباه (90 دقيقة)');
+      if (guardianInterval) {
+        clearInterval(guardianInterval); guardianInterval = null;
+        badge.textContent = 'متوقف'; badge.className = 'badge badge-orange'; showToast('تم إيقاف حارس الانتباه');
+      } else {
+        badge.textContent = 'نشط'; badge.className = 'badge badge-green'; showToast('تم تشغيل حارس الانتباه (90 دقيقة)');
         guardianInterval = setInterval(() => {
-          guardianSeconds--; updateGuardianDisplay();
-          if (guardianSeconds <= 0) { playBeep(1000, 0.8); showToast('مرت 90 دقيقة من القيادة! يُنصح بأخذ استراحة'); guardianSeconds = 90 * 60; }
+          guardianSecs--;
+          document.getElementById('guardian-timer-display').textContent = `${String(Math.floor(guardianSecs/60)).padStart(2,'0')}:${String(guardianSecs%60).padStart(2,'0')}`;
+          if (guardianSecs <= 0) { playBeep(950, 0.6); showToast('تنبيه: مضى 90 دقيقة من القيادة، يُنصح بأخذ استراحة!'); guardianSecs = 90 * 60; }
         }, 1000);
-      } else { guardianRunning = false; clearInterval(guardianInterval); badge.textContent = 'متوقف'; badge.className = 'badge badge-green'; }
+      }
     }
-    function resetDriverGuardian() { guardianRunning = false; clearInterval(guardianInterval); guardianSeconds = 90 * 60; updateGuardianDisplay(); document.getElementById('guardian-badge').textContent = 'متوقف'; document.getElementById('guardian-badge').className = 'badge badge-green'; }
+    function resetDriverGuardian() { guardianSecs = 90 * 60; document.getElementById('guardian-timer-display').textContent = '90:00'; showToast('تمت إعادة ضبط مؤقت 90 دقيقة'); }
 
     /* ------------------------------------------------------------------------
-       9. MASTER INITIALIZATION & RENDER PIPELINE
+       9. INITIALIZE & RENDER ALL MODULES
        ------------------------------------------------------------------------ */
     function renderAll() {
       selectDriveModeById(appState.driveMode || 'Comfort', true);
@@ -3952,26 +3949,20 @@
       calculateLocationTripCost();
       renderMaintenanceModule();
       evaluateAndRenderMaintenanceAlerts(false);
-      calculateChargingTime();
-      renderV2LDevices();
       renderAccelRecords();
       renderVoiceNotes();
-      renderOffroadAndEzba();
+      calculateChargingTime();
+      renderV2LDevices();
       updateWaypointDistance();
+      renderOffroadAndEzba();
       checkTightSpot();
       renderQatta();
-      updateGuardianDisplay();
       document.getElementById('speed-limit-input').value = appState.speedLimit || 120;
       document.getElementById('hud-limit-display').textContent = appState.speedLimit || 120;
-      setGHStatusUI('ok', ghConfig.lastCommitSha ? `GitHub #${ghConfig.lastCommitSha}` : 'GitHub Cloud');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      renderAll();
-      if (navigator.onLine && ghConfig.autoUpdate && ghConfig.repoOwner && ghConfig.repoName) {
-        setTimeout(() => syncWithGitHubCloud(true), 1200);
-      }
-    });
+    renderAll();
+    setTimeout(() => syncWithGitHubCloud(true), 1200);
   </script>
 </body>
 </html>
