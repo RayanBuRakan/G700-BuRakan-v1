@@ -1,0 +1,35 @@
+{
+  "id": "/G700-BuRakan/",
+  "name": "BuRakan G700 — قمرة القيادة الذكية",
+  "short_name": "BuRakan",
+  "description": "نظام القيادة الذكي، مودات الدفع الرباعي، محاسبة البنزين والكهرباء، وسجل الصيانة لسيارة Jetour G700 Comfort 2026 PHEV",
+  "start_url": "/G700-BuRakan/index.html",
+  "scope": "/G700-BuRakan/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#131416",
+  "theme_color": "#131416",
+  "categories": ["automotive", "utilities", "navigation"],
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
