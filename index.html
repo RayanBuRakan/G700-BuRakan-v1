@@ -245,7 +245,6 @@
         const modalImg = document.getElementById('modal-official-icon-preview');
         if (modalImg) modalImg.src = png512;
 
-        // If user uploaded a custom icon, update apple-touch-icon and blob manifest dynamically
         if (imgEl) {
           let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
           if (appleLink) {
@@ -1295,10 +1294,10 @@
         <span class="nav-label-text">الطاقة والمشوار</span>
       </button>
 
-      <button class="nav-item" data-tab="maintenance" data-tooltip="الصيانة والطلاء" onclick="switchTab('maintenance')">
+      <button class="nav-item" data-tab="maintenance" data-tooltip="الصيانة والامتلاك" onclick="switchTab('maintenance')">
         <span id="maint-nav-badge" class="nav-badge-count">0</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        <span class="nav-label-text">الصيانة والطلاء</span>
+        <span class="nav-label-text">الصيانة والامتلاك</span>
       </button>
 
       <button class="nav-item" data-tab="cockpit" data-tooltip="قمرة القيادة HUD" onclick="switchTab('cockpit')">
@@ -1306,9 +1305,9 @@
         <span class="nav-label-text">قمرة القيادة</span>
       </button>
 
-      <button class="nav-item" data-tab="offroad" data-tooltip="البر والمغامرات" onclick="switchTab('offroad')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        <span class="nav-label-text">البر والمغامرات</span>
+      <button class="nav-item" data-tab="offroad" data-tooltip="مكان سيارتي التلقائي" onclick="switchTab('offroad')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span class="nav-label-text">مكان سيارتي</span>
       </button>
 
       <button class="nav-item" data-tab="dimensions" data-tooltip="الأبعاد والمواقف" onclick="switchTab('dimensions')">
@@ -1347,7 +1346,7 @@
           <button id="gh-header-pill" class="gh-cloud-pill" onclick="openGitHubCloudModal()" title="سحابة GitHub للتحديثات التلقائية">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .225.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
             <span id="gh-status-dot" class="gh-dot"></span>
-            <span id="gh-version-badge" class="num">v2050.1.1</span>
+            <span id="gh-version-badge" class="num">v2050.1.2</span>
             <span id="gh-status-label">GitHub Cloud</span>
           </button>
 
@@ -1511,10 +1510,10 @@
                     <circle cx="185" cy="190" r="7" fill="#0B0D12" stroke="#FFAA2B" stroke-width="2.5"/>
                     <text x="185" y="156" fill="#FFAA2B" font-size="10.5" font-weight="700" text-anchor="middle">100L</text>
                   </g>
-                  <g class="hotspot-ring" onclick="openHotspot('paint')">
+                  <g class="hotspot-ring" onclick="openHotspot('tires')">
                     <circle cx="345" cy="130" r="11" fill="#38BDF8" class="hotspot-pulse"/>
                     <circle cx="345" cy="130" r="7" fill="#0B0D12" stroke="#38BDF8" stroke-width="2.5"/>
-                    <text x="345" y="114" fill="#38BDF8" font-size="10" font-weight="700" text-anchor="middle">الطلاء المطفي</text>
+                    <text x="345" y="114" fill="#38BDF8" font-size="10" font-weight="700" text-anchor="middle">التعليق والهواء</text>
                   </g>
                 </g>
 
@@ -1533,7 +1532,7 @@
                   <circle cx="635" cy="238" r="11" fill="#0B0D12" stroke="#F2C792" stroke-width="2.2"/>
                 </g>
 
-                <text x="445" y="318" fill="#A2ACBD" font-size="11" font-weight="600" text-anchor="middle">انقر على نقاط الفحص (المحرك، البطارية، الخزان، الطلاء، الإطارات) أو اختر وضعية القيادة بالأسفل</text>
+                <text x="445" y="318" fill="#A2ACBD" font-size="11" font-weight="600" text-anchor="middle">انقر على نقاط الفحص (المحرك، البطارية، الخزان، التعليق، الإطارات) أو اختر وضعية القيادة بالأسفل</text>
               </svg>
             </div>
           </div>
@@ -1565,7 +1564,7 @@
         </section>
 
         <!-- ==================================================================
-             MODULE 2: PHEV ENERGY, LOCATION + MODE TRIP COST & V2L
+             MODULE 2: PHEV ENERGY & LOCATION + MODE TRIP COST
              ================================================================== -->
         <section id="sec-phev" class="module-section">
 
@@ -1641,12 +1640,20 @@
 
             <div class="grid-3">
               <div class="form-group">
-                <label class="form-label">نقطة الانطلاق (Start Location)</label>
-                <input type="text" id="trip-origin-name" class="form-control" value="مكة المكرمة" placeholder="اسم الموقع أو الإحداثيات" oninput="calculateLocationTripCost()" />
+                <label class="form-label">نقطة الانطلاق (بحث في قوقل ماب)</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="trip-origin-name" class="form-control" value="مكة المكرمة" placeholder="ابحث في قوقل ماب عن نقطة الانطلاق..." oninput="calculateLocationTripCost()" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchGoogleMapsLocation('origin');}" />
+                  <button type="button" class="btn btn-sm btn-outline" onclick="searchGoogleMapsLocation('origin')" title="بحث في قوقل ماب">🗺️</button>
+                </div>
+                <div id="trip-origin-results" style="display:none; flex-direction:column; gap:5px; margin-top:4px; max-height:145px; overflow-y:auto;"></div>
               </div>
               <div class="form-group">
-                <label class="form-label">الوجهة (Destination)</label>
-                <input type="text" id="trip-dest-name" class="form-control" value="جدة (الكورنيش)" placeholder="أدخل الوجهة أو المسافة" oninput="calculateLocationTripCost()" />
+                <label class="form-label">الوجهة (بحث في قوقل ماب)</label>
+                <div style="display:flex; gap:6px;">
+                  <input type="text" id="trip-dest-name" class="form-control" value="جدة (الكورنيش)" placeholder="ابحث في قوقل ماب عن الوجهة..." oninput="calculateLocationTripCost()" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchGoogleMapsLocation('dest');}" />
+                  <button type="button" class="btn btn-sm btn-outline" onclick="searchGoogleMapsLocation('dest')" title="بحث في قوقل ماب">🗺️</button>
+                </div>
+                <div id="trip-dest-results" style="display:none; flex-direction:column; gap:5px; margin-top:4px; max-height:145px; overflow-y:auto;"></div>
               </div>
               <div class="form-group">
                 <label class="form-label">المسافة الإجمالية (كم)</label>
@@ -1654,10 +1661,14 @@
               </div>
             </div>
 
-            <div class="grid-2">
+            <div class="grid-3">
               <div class="form-group">
-                <label class="form-label">شحن البطارية المتوفر قبل الانطلاق (%)</label>
-                <input type="number" id="trip-start-soc" class="form-control num" value="85" min="10" max="100" oninput="calculateLocationTripCost()" />
+                <label class="form-label">عداد البنزين الحالي (لتر من 100L)</label>
+                <input type="number" id="trip-current-fuel-l" class="form-control num" value="75" min="0" max="100" step="0.5" oninput="syncStartSocFromFuelGauge(); calculateLocationTripCost();" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">عداد الكهرباء الحالي (%)</label>
+                <input type="number" id="trip-start-soc" class="form-control num" value="85" min="0" max="100" oninput="calculateLocationTripCost()" />
               </div>
               <div class="form-group">
                 <label class="form-label">مصدر شحن البطارية</label>
@@ -1671,89 +1682,80 @@
             <div id="location-trip-results" style="background:rgba(8, 10, 14, 0.9); border:1px solid rgba(var(--mode-aura-rgb), 0.45); border-radius:16px; padding:16px; margin-top:6px;"></div>
           </div>
 
-          <div class="grid-2">
-            <div class="glass-card">
-              <div class="card-header">
-                <div class="card-title">مُجدول الشحن الذكي (34.13 kWh / 800V)</div>
-                <span class="badge badge-green">CATL LFP</span>
-              </div>
-              <div class="grid-2">
-                <div class="form-group">
-                  <label class="form-label">نسبة البطارية الحالية (%)</label>
-                  <input type="number" id="charge-current" class="form-control num" value="30" min="0" max="99" oninput="calculateChargingTime()" />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">النسبة المستهدفة (%)</label>
-                  <input type="number" id="charge-target" class="form-control num" value="80" min="10" max="100" oninput="calculateChargingTime()" />
-                </div>
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">مُجدول الشحن الذكي (34.13 kWh / 800V)</div>
+              <span class="badge badge-green">CATL LFP</span>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">نسبة البطارية الحالية (%)</label>
+                <input type="number" id="charge-current" class="form-control num" value="30" min="0" max="99" oninput="calculateChargingTime()" />
               </div>
               <div class="form-group">
-                <label class="form-label">نوع الشاحن</label>
-                <select id="charger-power" class="form-control" onchange="calculateChargingTime()">
-                  <option value="170">شاحن سريع DC 170kW (30%→80% في 10 دقائق)</option>
-                  <option value="7.0">شاحن منزلي جداري AC (4.83 ساعة كامل)</option>
-                  <option value="3.3">فيش منزلي محمول AC (3.3 kW)</option>
-                </select>
-              </div>
-              <div style="background:rgba(46,229,132,0.1); border:1px solid rgba(46,229,132,0.3); border-radius:14px; padding:14px; margin-bottom:12px;">
-                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                  <span>الوقت اللازم للاكتمال:</span>
-                  <strong class="num" style="color:var(--status-green); font-size:18px;" id="charge-duration-text">0 ساعة و 10 دقيقة</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary);">
-                  <span>وقت الانتهاء المتوقع:</span>
-                  <strong class="num" id="charge-finish-time">--:--</strong>
-                </div>
-              </div>
-              <button class="btn btn-tan" style="width:100%;" onclick="startChargingCountdown()">بدء مؤقت الشحن + تنبيه قبل الامتلاء بـ 10 دقائق</button>
-              <div id="charge-countdown-box" style="display:none; margin-top:10px; text-align:center; font-size:15px; color:var(--accent-tan-light);" class="num"></div>
-            </div>
-
-            <div class="glass-card">
-              <div class="card-header">
-                <div class="card-title">مدير كهرباء المخيم (V2L 6.6 kW)</div>
-                <span class="badge badge-tan">الحد الآمن: 20%</span>
-              </div>
-              <div class="form-group">
-                <label class="form-label">شحن البطارية الحالي عند التخييم (%)</label>
-                <input type="number" id="v2l-soc" class="form-control num" value="85" min="21" max="100" oninput="calculateV2L()" />
-              </div>
-              <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">اختر الأجهزة المتصلة بالسيارة:</div>
-              <div id="v2l-appliances-grid" class="grid-2" style="gap:8px; margin-bottom:14px;"></div>
-              <div style="background:rgba(214,158,96,0.12); border:1px solid var(--border-aura); border-radius:14px; padding:14px;">
-                <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                  <span>إجمالي السحب اللحظي:</span>
-                  <strong class="num" id="v2l-total-watts" style="color:var(--accent-tan-light);">0 W</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between;">
-                  <span>صمود البطارية حتى حد 20%:</span>
-                  <strong class="num" id="v2l-runtime" style="color:var(--status-green); font-size:18px;">∞ ساعة</strong>
-                </div>
+                <label class="form-label">النسبة المستهدفة (%)</label>
+                <input type="number" id="charge-target" class="form-control num" value="80" min="10" max="100" oninput="calculateChargingTime()" />
               </div>
             </div>
+            <div class="form-group">
+              <label class="form-label">نوع الشاحن</label>
+              <select id="charger-power" class="form-control" onchange="calculateChargingTime()">
+                <option value="170">شاحن سريع DC 170kW (30%→80% في 10 دقائق)</option>
+                <option value="7.0">شاحن منزلي جداري AC (4.83 ساعة كامل)</option>
+                <option value="3.3">فيش منزلي محمول AC (3.3 kW)</option>
+              </select>
+            </div>
+            <div style="background:rgba(46,229,132,0.1); border:1px solid rgba(46,229,132,0.3); border-radius:14px; padding:14px; margin-bottom:12px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                <span>الوقت اللازم للاكتمال:</span>
+                <strong class="num" style="color:var(--status-green); font-size:18px;" id="charge-duration-text">0 ساعة و 10 دقيقة</strong>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary);">
+                <span>وقت الانتهاء المتوقع:</span>
+                <strong class="num" id="charge-finish-time">--:--</strong>
+              </div>
+            </div>
+            <button class="btn btn-tan" style="width:100%;" onclick="startChargingCountdown()">بدء مؤقت الشحن + تنبيه قبل الامتلاء بـ 10 دقائق</button>
+            <div id="charge-countdown-box" style="display:none; margin-top:10px; text-align:center; font-size:15px; color:var(--accent-tan-light);" class="num"></div>
           </div>
         </section>
 
         <!-- ==================================================================
-             MODULE 3: COMPREHENSIVE CARE, MAINTENANCE & MATTE PAINT STUDIO
+             MODULE 3: OWNERSHIP DURATION, MAINTENANCE & WARRANTY
              ================================================================== -->
         <section id="sec-maintenance" class="module-section">
           <div class="glass-card">
             <div class="card-header">
-              <div class="card-title">عداد الكيلومترات الذكي (Smart Odometer)</div>
+              <div class="card-title">مدة امتلاك السيارة والمسافة المقطوعة منذ الشراء (28/9/2026)</div>
               <button class="btn btn-tan btn-sm" onclick="generatePDFReport()">تصدير سجل الصيانة الشامل (PDF A4)</button>
             </div>
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
-              <div>
+
+            <div class="grid-3" style="margin-bottom:16px;">
+              <div style="background:rgba(8,10,14,0.6); border:1px solid var(--border-aura); border-radius:14px; padding:14px;">
+                <div style="font-size:12px; color:var(--text-secondary);">مدة الامتلاك منذ 28/9/2026</div>
+                <div id="ownership-duration-display" style="font-size:20px; font-weight:700; color:var(--accent-tan-light); margin-top:4px;">--</div>
+                <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">إجمالي الأيام: <span id="ownership-days-count" class="num">0</span> يوم</div>
+              </div>
+
+              <div style="background:rgba(8,10,14,0.6); border:1px solid var(--border-aura); border-radius:14px; padding:14px;">
                 <div style="font-size:12px; color:var(--text-secondary);">المسافة المقطوعة الحالية</div>
-                <div style="font-size:34px; font-weight:700; color:var(--accent-tan-light);" class="num">
-                  <span id="odometer-display">18,650</span> <span style="font-size:15px; color:var(--text-secondary);">KM</span>
+                <div style="font-size:28px; font-weight:700; color:var(--status-green); margin-top:2px;" class="num">
+                  <span id="odometer-display">18,650</span> <span style="font-size:14px; color:var(--text-secondary);">KM</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">المعدل اليومي منذ الشراء: <strong id="ownership-avg-daily" class="num">0</strong> كم/يوم</div>
+              </div>
+
+              <div style="background:rgba(8,10,14,0.6); border:1px solid var(--border-aura); border-radius:14px; padding:14px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">تاريخ امتلاك السيارة</label>
+                  <input type="date" id="purchase-date-input" class="form-control" value="2026-09-28" onchange="updatePurchaseDate()" />
                 </div>
               </div>
-              <div style="display:flex; gap:8px; align-items:center; flex:1; max-width:420px;">
-                <input type="number" id="odometer-input" class="form-control num" placeholder="أدخل قراءة العداد الجديدة..." />
-                <button class="btn btn-tan" onclick="updateOdometer()">تحديث</button>
-              </div>
+            </div>
+
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input type="number" id="odometer-input" class="form-control num" style="max-width:300px;" placeholder="أدخل المسافة المقطوعة الجديدة (كم)..." />
+              <button class="btn btn-tan" onclick="updateOdometer()">تعديل المسافة المقطوعة</button>
             </div>
           </div>
 
@@ -1814,49 +1816,7 @@
 
           <div class="glass-card">
             <div class="card-header">
-              <div class="card-title">مختبر العناية بالطلاء الرمادي المطفي (Matte Paint & PPF Studio)</div>
-              <span class="badge badge-orange">تحذير: يُمنع الشمع والتلميع الكاشط</span>
-            </div>
-            <div style="background: rgba(255, 170, 43, 0.12); border: 1px solid rgba(255, 170, 43, 0.35); border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 13px; color: #FFD180;">
-              ⚠️ <strong>بروتوكول الطلاء المطفي الصارم:</strong> لا تستخدم أبداً مواد تلميع (Polish)، شمع (Wax)، أو مغاسل الفرش الآلية لأنها تُفقد الطلاء مظهره المطفي وتُحدث بقعاً لامعة دائمة.
-            </div>
-            <div class="grid-2">
-              <div>
-                <h4 style="font-size:14px; color:var(--accent-tan-light); margin-bottom:10px;">قائمة فحص الغسيل الآمن للطلاء المطفي</h4>
-                <div id="matte-checklist" style="display:flex; flex-direction:column; gap:8px;"></div>
-              </div>
-              <div>
-                <h4 style="font-size:14px; color:var(--accent-tan-light); margin-bottom:10px;">تسجيل جلسة غسيل / تجديد حماية PPF & نانو</h4>
-                <form onsubmit="saveDetailingLog(event)" style="margin-bottom: 12px;">
-                  <div class="grid-2">
-                    <div class="form-group">
-                      <label class="form-label">نوع العناية</label>
-                      <select id="detail-type" class="form-control">
-                        <option value="غسيل يدوي آمن (pH-Neutral)">غسيل يدوي آمن (pH-Neutral)</option>
-                        <option value="تجديد نانو سيراميك مطفي">تجديد نانو سيراميك مطفي</option>
-                        <option value="صيانة أفلام حماية PPF">صيانة أفلام حماية PPF</option>
-                        <option value="تنظيف وحماية الجلد الجملي">تنظيف وحماية الجلد الجملي</option>
-                      </select>
-                    </div>
-                    <div class="form-group">
-                      <label class="form-label">التاريخ</label>
-                      <input type="date" id="detail-date" class="form-control" required />
-                    </div>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">اسم الشامبو / المادة المستخدمة</label>
-                    <input type="text" id="detail-product" class="form-control" placeholder="مثال: Gyeon Q2M Bathe / Matte Wash" required />
-                  </div>
-                  <button type="submit" class="btn btn-outline" style="width:100%;">إضافة لسجل العناية بالمطفي</button>
-                </form>
-                <div id="detailing-history-list" style="max-height:150px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-card">
-            <div class="card-header">
-              <div class="card-title">خزنة الضمان (السيارة، بطارية 34.13 kWh، وحماية PPF)</div>
+              <div class="card-title">خزنة الضمان (تُحسب تلقائياً من تاريخ الامتلاك 28/9/2026)</div>
             </div>
             <div class="grid-3" id="warranty-cards-grid"></div>
           </div>
@@ -1944,108 +1904,38 @@
         </section>
 
         <!-- ==================================================================
-             MODULE 5: OFF-ROAD & OVERLANDING
+             MODULE 5: SMART AUTO-PARKING MEMORY
              ================================================================== -->
         <section id="sec-offroad" class="module-section">
-          <div class="grid-2">
-            <div class="glass-card">
-              <div class="card-header">
-                <div class="card-title">مقياس الميلان الحي (Live Pitch & Roll • G700)</div>
-                <button class="btn btn-sm btn-outline" onclick="requestMotionPermission()">ربط المستشعرات</button>
-              </div>
-              <div class="grid-2" style="text-align:center; margin-bottom:14px;">
-                <div style="background:rgba(8,10,14,0.6); border-radius:14px; padding:12px; border:1px solid var(--border-subtle);">
-                  <div style="font-size:12px; color:var(--text-secondary); margin-bottom:6px;">الميلان الجانبي (Roll)</div>
-                  <svg width="160" height="115" viewBox="0 0 170 125">
-                    <line x1="10" y1="102" x2="160" y2="102" stroke="#D69E60" stroke-width="1.5" stroke-dasharray="4 4"/>
-                    <g id="svg-car-roll" style="transform-origin: 85px 78px; transition: transform 0.15s ease-out;">
-                      <rect x="48" y="22" width="74" height="4" rx="2" fill="#D69E60"/>
-                      <rect x="42" y="26" width="86" height="54" rx="8" fill="#3B4048" stroke="#F2C792" stroke-width="2"/>
-                      <rect x="50" y="32" width="70" height="18" rx="4" fill="#08090C"/>
-                      <rect x="65" y="42" width="40" height="34" rx="8" fill="#181C24" stroke="#D69E60" stroke-width="2"/>
-                      <text x="85" y="62" fill="#F2C792" font-size="7" font-weight="700" text-anchor="middle">G700</text>
-                      <rect x="44" y="34" width="4" height="32" rx="2" fill="#FF4D4D"/>
-                      <rect x="122" y="34" width="4" height="32" rx="2" fill="#FF4D4D"/>
-                      <rect x="40" y="80" width="18" height="21" rx="4" fill="#0D0F14" stroke="#D69E60" stroke-width="1.5"/>
-                      <rect x="112" y="80" width="18" height="21" rx="4" fill="#0D0F14" stroke="#D69E60" stroke-width="1.5"/>
-                    </g>
-                  </svg>
-                  <div class="num" style="font-size:22px; font-weight:700; color:var(--accent-tan-light);" id="roll-deg-val">0°</div>
-                </div>
-
-                <div style="background:rgba(8,10,14,0.6); border-radius:14px; padding:12px; border:1px solid var(--border-subtle);">
-                  <div style="font-size:12px; color:var(--text-secondary); margin-bottom:6px;">زاوية الصعود/النزول (Pitch)</div>
-                  <svg width="160" height="115" viewBox="0 0 170 125">
-                    <line x1="10" y1="102" x2="160" y2="102" stroke="#D69E60" stroke-width="1.5" stroke-dasharray="4 4"/>
-                    <g id="svg-car-pitch" style="transform-origin: 85px 78px; transition: transform 0.15s ease-out;">
-                      <rect x="18" y="48" width="9" height="26" rx="3" fill="#181C24" stroke="#D69E60" stroke-width="1.5"/>
-                      <line x1="36" y1="36" x2="104" y2="36" stroke="#D69E60" stroke-width="2.5"/>
-                      <path d="M 27 80 L 29 40 L 106 40 L 122 52 L 146 56 L 148 80 Z" fill="#3B4048" stroke="#F2C792" stroke-width="2"/>
-                      <circle cx="52" cy="84" r="14" fill="#0D0F14" stroke="#D69E60" stroke-width="2"/>
-                      <circle cx="124" cy="84" r="14" fill="#0D0F14" stroke="#D69E60" stroke-width="2"/>
-                    </g>
-                  </svg>
-                  <div class="num" style="font-size:22px; font-weight:700; color:var(--accent-tan-light);" id="pitch-deg-val">0°</div>
-                </div>
-              </div>
-              <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
-                <div>
-                  <div style="display:flex; justify-content:space-between;"><span>زاوية الاقتراب (Approach Angle)</span><strong class="num">الحد الأقصى 35°</strong></div>
-                  <div class="progress-track"><div class="progress-fill" style="width:78%; background:var(--accent-tan);"></div></div>
-                </div>
-                <div>
-                  <div style="display:flex; justify-content:space-between;"><span>زاوية المغادرة (Departure) / العبور الطولي</span><strong class="num">28° / 21°</strong></div>
-                  <div class="progress-track"><div class="progress-fill" style="width:65%; background:var(--status-green);"></div></div>
-                </div>
-                <div>
-                  <div style="display:flex; justify-content:space-between;"><span>قدرة التسلق (Gradeability) / خوض المياه</span><strong class="num">45° / 900 مم</strong></div>
-                  <div class="progress-track"><div class="progress-fill" style="width:92%; background:var(--status-orange);"></div></div>
-                </div>
-              </div>
-              <div style="margin-top:12px; display:flex; gap:8px;">
-                <button class="btn btn-sm btn-outline" style="flex:1;" onclick="simulateTilt(18, 22)">محاكاة طعس 22°</button>
-                <button class="btn btn-sm btn-outline" style="flex:1;" onclick="simulateTilt(0, 0)">تصفير</button>
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">احفظ مكان سيارتي تلقائي عند الوقوف</div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <span class="badge badge-green" id="auto-park-status-badge">الوقوف التلقائي نشط</span>
+                <button class="btn btn-sm btn-tan" onclick="captureParkedLocation(false, 'تسجيل يدوي فوري')">📍 حفظ موقع الوقوف الآن</button>
               </div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:16px;">
-              <div class="glass-card" style="margin-bottom:0;">
-                <div class="card-header">
-                  <div class="card-title">حفظ إحداثيات المخيم والعودة Offline</div>
-                  <span class="badge badge-tan num" id="gps-altitude-badge">الارتفاع: -- m</span>
-                </div>
-                <div style="display:flex; gap:8px; margin-bottom:12px;">
-                  <button class="btn btn-tan" style="flex:1;" onclick="saveCurrentWaypoint()">📍 حفظ موقعي الحالي (المخيم)</button>
-                  <button class="btn btn-outline" onclick="updateWaypointDistance()">تحديث المسافة</button>
-                </div>
-                <div id="waypoint-status-box" style="background:rgba(8,10,14,0.55); padding:12px; border-radius:12px; font-size:13px;">
-                  لا يوجد موقع مخيم محفوظ حالياً.
-                </div>
-              </div>
+            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
+              يرصد النظام توقف السيارة تلقائياً عبر GPS ومستشعرات الحركة ويحفظ إحداثيات الموقف والوقت تلقائياً حتى لا تنسى أين أوقفت سيارتك، مع حساب المسافة والاتجاه للعودة إليها.
+            </p>
 
-              <div class="glass-card" style="margin-bottom:0;">
-                <div class="card-header">
-                  <div class="card-title">بروتوكول التطعيس وخوض المياه (900mm)</div>
-                </div>
-                <div id="offroad-protocol-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-              </div>
+            <div id="parked-location-card" style="background:rgba(8,10,14,0.68); border:1px solid var(--border-aura); border-radius:16px; padding:16px; margin-bottom:14px;">
+              لم يتم تسجيل مكان وقوف للسيارة بعد. سيتسجل تلقائياً عند الوقوف أو بالضغط على "حفظ موقع الوقوف الآن".
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="updateParkedDistance()">🔄 تحديث المسافة إلى السيارة</button>
+              <button class="btn btn-outline" onclick="openParkedInGoogleMaps()">🗺️ فتح الموقع في قوقل ماب</button>
+              <button class="btn btn-outline" onclick="simulateAutoStopDetection()">🧪 محاكاة توقف السيارة تلقائياً</button>
             </div>
           </div>
 
           <div class="glass-card">
             <div class="card-header">
-              <div class="card-title">قائمة العزبة الذكية (Smart Overlanding Gear)</div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-sm btn-outline" onclick="loadEzbaPreset('kashta')">كشتة خفيفة</button>
-                <button class="btn btn-sm btn-outline" onclick="loadEzbaPreset('camping')">تخييم مبيت</button>
-                <button class="btn btn-sm btn-outline" onclick="loadEzbaPreset('family')">سفر عائلي</button>
-              </div>
+              <div class="card-title">سجل مواقف السيارة الأخيرة</div>
             </div>
-            <div style="display:flex; gap:8px; margin-bottom:12px;">
-              <input type="text" id="new-ezba-item" class="form-control" placeholder="أضف غرض جديد للعزبة..." />
-              <button class="btn btn-tan" onclick="addEzbaItem()">إضافة</button>
-            </div>
-            <div id="ezba-items-grid" class="grid-3"></div>
+            <div id="parking-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
           </div>
         </section>
 
@@ -2091,47 +1981,24 @@
         </section>
 
         <!-- ==================================================================
-             MODULE 7: TRIPS, QATTA SPLITTER, FATIGUE GUARD & RECOVERY
+             MODULE 7: FATIGUE GUARD & RECOVERY
              ================================================================== -->
         <section id="sec-trips" class="module-section">
-          <div class="grid-2">
-            <div class="glass-card">
-              <div class="card-header">
-                <div class="card-title">حاسبة السفر وتقسيم "القطة"</div>
-                <button class="btn btn-sm btn-tan" onclick="copyQattaWhatsApp()">نسخ ملخص واتساب</button>
-              </div>
-              <div class="form-group">
-                <label class="form-label">عدد المشاركين في الرحلة</label>
-                <input type="number" id="qatta-people" class="form-control num" value="4" min="1" oninput="renderQatta()" />
-              </div>
-              <form onsubmit="addQattaExpense(event)" style="display:flex; gap:8px; margin-bottom:12px;">
-                <input type="text" id="qatta-desc" class="form-control" placeholder="البند (بنزين، ذبيحة، عزبة...)" required />
-                <input type="number" id="qatta-amount" class="form-control num" style="max-width:120px;" placeholder="المبلغ" required />
-                <button type="submit" class="btn btn-tan">+</button>
-              </form>
-              <div id="qatta-items-list" style="max-height:160px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;"></div>
-              <div style="background:rgba(214,158,96,0.14); border:1px solid var(--border-aura); padding:12px; border-radius:12px; display:flex; justify-content:space-between; align-items:center;">
-                <span>المجموع: <strong class="num" id="qatta-total">0</strong> SAR</span>
-                <span style="font-size:16px; color:var(--accent-tan-light);">نصيب الفرد: <strong class="num" id="qatta-per-person">0</strong> SAR</span>
-              </div>
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">حارس الانتباه في السفر (تنبيه كل 90 دقيقة)</div>
+              <span class="badge badge-green" id="guardian-badge">متوقف</span>
             </div>
-
-            <div class="glass-card">
-              <div class="card-header">
-                <div class="card-title">حارس الانتباه في السفر (تنبيه كل 90 دقيقة)</div>
-                <span class="badge badge-green" id="guardian-badge">متوقف</span>
-              </div>
-              <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
-                يراقب مدة القيادة المتواصلة في الخطوط الطويلة ويُصدر تنبيهاً صوتياً وبصرياً لأخذ استراحة كل 90 دقيقة.
-              </p>
-              <div style="text-align:center; padding:14px; background:rgba(8,10,14,0.55); border-radius:14px; margin-bottom:14px; border:1px solid var(--border-subtle);">
-                <div style="font-size:12px; color:var(--text-secondary);">الوقت المتبقي للاستراحة القادمة</div>
-                <div class="num" style="font-size:40px; font-weight:700; color:var(--accent-tan-light);" id="guardian-timer-display">90:00</div>
-              </div>
-              <div style="display:flex; gap:10px;">
-                <button class="btn btn-tan" style="flex:1;" onclick="toggleDriverGuardian()">بدء / إيقاف المؤقت</button>
-                <button class="btn btn-outline" onclick="resetDriverGuardian()">إعادة ضبط 90د</button>
-              </div>
+            <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">
+              يراقب مدة القيادة المتواصلة في الخطوط الطويلة ويُصدر تنبيهاً صوتياً وبصرياً لأخذ استراحة كل 90 دقيقة.
+            </p>
+            <div style="text-align:center; padding:14px; background:rgba(8,10,14,0.55); border-radius:14px; margin-bottom:14px; border:1px solid var(--border-subtle);">
+              <div style="font-size:12px; color:var(--text-secondary);">الوقت المتبقي للاستراحة القادمة</div>
+              <div class="num" style="font-size:40px; font-weight:700; color:var(--accent-tan-light);" id="guardian-timer-display">90:00</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-tan" style="flex:1;" onclick="toggleDriverGuardian()">بدء / إيقاف المؤقت</button>
+              <button class="btn btn-outline" onclick="resetDriverGuardian()">إعادة ضبط 90د</button>
             </div>
           </div>
 
@@ -2178,7 +2045,7 @@
     /* ------------------------------------------------------------------------
        1. APP VERSION & GITHUB SERVICE WORKER + CLOUD OTA ENGINE
        ------------------------------------------------------------------------ */
-    const APP_VERSION = '2050.1.1';
+    const APP_VERSION = '2050.1.2';
     const GH_CLOUD_KEY = 'jetour_g700_github_cloud_v2050';
     const DOCK_STATE_KEY = 'jetour_g700_dock_collapsed_v1';
 
@@ -2201,8 +2068,8 @@
         lastCommitSha: '',
         lastSyncTime: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
         releases: [
-          { tag: 'v2050.1.1', date: '2026-11-28', note: 'توافق كامل مع GitHub Pages وملفات manifest.json و sw.js المنفصلة مع تحديث تلقائي.' },
-          { tag: 'v2050.1.0', date: '2026-11-28', note: 'معمارية عام 2050 الفضائية والتيتانيوم مع مودات القيادة وحاسبة المشوار والصيانة.' }
+          { tag: 'v2050.1.2', date: '2026-11-28', note: 'تحديث تاريخ امتلاك السيارة إلى 28/9/2026 وحساب مدة الامتلاك والضمان تلقائياً.' },
+          { tag: 'v2050.1.1', date: '2026-11-28', note: 'توافق كامل مع GitHub Pages وملفات manifest.json و sw.js المنفصلة مع تحديث تلقائي.' }
         ]
       };
     }
@@ -2225,13 +2092,11 @@
     }
     initSideDockState();
 
-    // Register external ./sw.js for GitHub Pages automatic updates & offline support
     (function registerGitHubServiceWorker() {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js', { scope: './' })
             .then((reg) => {
-              // Check for updates periodically on GitHub Pages
               setInterval(() => {
                 if (navigator.onLine) reg.update().catch(() => {});
               }, 10 * 60 * 1000);
@@ -2471,6 +2336,7 @@
         rgb: '46, 229, 132',
         consumptionFactor: 0.86,
         factorDesc: 'توفير -14% (استرجاع طاقة عالي)',
+        howToEngage: 'من شاشة العدادات أو شاشة الترفيه الرئيسية أو الكونسول الوسطي، اضغط على زر (Drive Mode) ثم اختر وضعية (Eco). يمكن أيضاً تفعيلها عبر الأمر الصوتي داخل قمرة G700.',
         suspensionMm: 215,
         suspensionYOffset: 4,
         suspensionLabel: 'منخفض للديناميكية الهوائية (215 مم)',
@@ -2488,6 +2354,7 @@
         rgb: '214, 158, 96',
         consumptionFactor: 1.00,
         factorDesc: 'قياسي متوازن (1.00x)',
+        howToEngage: 'تُفعّل تلقائياً عند تشغيل السيارة، أو بالضغط على زر (Drive Mode) في الكونسول الوسطي أو شاشة القيادة واختيار (Comfort).',
         suspensionMm: 230,
         suspensionYOffset: 0,
         suspensionLabel: 'قياسي متوازن (230 مم)',
@@ -2505,6 +2372,7 @@
         rgb: '255, 77, 77',
         consumptionFactor: 1.24,
         factorDesc: 'أداء أقصى +24% (904 Ps)',
+        howToEngage: 'افتح قائمة مودات القيادة (Drive Mode) عبر زر الكونسول الوسطي أو الشاشة، ثم اختر (Sport) لتحويل العدادات إلى الطابع الرياضي وتفعيل كامل القوة.',
         suspensionMm: 210,
         suspensionYOffset: 6,
         suspensionLabel: 'منخفض رياضي متماسك (210 مم)',
@@ -2522,6 +2390,7 @@
         rgb: '56, 189, 248',
         consumptionFactor: 1.12,
         factorDesc: 'ثبات ومطر +12%',
+        howToEngage: 'اضغط على زر (Drive Mode) في الكونسول الوسطي أو الشاشة الرئيسية واختر (Snow) قبل السير على الطرق المبتلة أو الزلقة.',
         suspensionMm: 230,
         suspensionYOffset: 0,
         suspensionLabel: 'قياسي مستقر (230 مم)',
@@ -2539,6 +2408,7 @@
         rgb: '242, 199, 146',
         consumptionFactor: 1.48,
         factorDesc: 'مقاومة رمال +48%',
+        howToEngage: 'بعد تنسيم الإطارات، اختر (Sand) من قائمة أوضاع القيادة (XWD) في الشاشة أو الكونسول الوسطي لرفع التعليق وتهيئة العزم للرمال.',
         suspensionMm: 255,
         suspensionYOffset: -8,
         suspensionLabel: 'مرتفع للرمال (+25 مم → 255 مم)',
@@ -2556,6 +2426,7 @@
         rgb: '255, 170, 43',
         consumptionFactor: 1.54,
         factorDesc: 'مقاومة طين +54%',
+        howToEngage: 'من قائمة أوضاع الدفع الذكي (XWD) في الشاشة أو الكونسول الوسطي، اختر (Mud) لتفعيل ارتفاع الطين وتوزيع العزم المتزامن.',
         suspensionMm: 265,
         suspensionYOffset: -11,
         suspensionLabel: 'مرتفع عالي (+35 مم → 265 مم)',
@@ -2573,6 +2444,7 @@
         rgb: '249, 115, 22',
         consumptionFactor: 1.62,
         factorDesc: 'زحف صخري 4L +62%',
+        howToEngage: 'أوقف السيارة أو اخفض سرعتها، ثم اختر (Rock) من قائمة أوضاع القيادة (XWD) لرفع الهيكل لأقصى حد وتفعيل وضع الزحف والكاميرات.',
         suspensionMm: 275,
         suspensionYOffset: -14,
         suspensionLabel: 'أقصى ارتفاع (+45 مم → 275 مم)',
@@ -2590,6 +2462,7 @@
         rgb: '6, 182, 212',
         consumptionFactor: 1.38,
         factorDesc: 'مقاومة مياه +38%',
+        howToEngage: 'قبل دخول المجرى المائي، اختر (Wade) من قائمة أوضاع القيادة في الشاشة أو الكونسول الوسطي لرفع التعليق وتفعيل رادار عمق المياه.',
         suspensionMm: 275,
         suspensionYOffset: -14,
         suspensionLabel: 'أقصى ارتفاع + رادار عمق المياه (900mm)',
@@ -2717,12 +2590,16 @@
               <span style="font-size:12px; color:var(--text-secondary);">الاستخدام الأمثل: ${activeMode.bestFor}</span>
             </div>
           </div>
-          <span class="badge badge-tan num">ضغط الإطارات الموصى به: ${activeMode.recommendedPsi}</span>
+          <span class="badge badge-tan num">ضغط الإطارات: ${activeMode.recommendedPsi}</span>
         </div>
 
-        <p style="font-size:13.5px; line-height:1.75; color:var(--text-primary); background:rgba(255,255,255,0.03); padding:12px 14px; border-radius:12px; border-right:3px solid ${activeMode.color}; margin-bottom:14px;">
+        <p style="font-size:13.5px; line-height:1.75; color:var(--text-primary); background:rgba(255,255,255,0.03); padding:12px 14px; border-radius:12px; border-right:3px solid ${activeMode.color}; margin-bottom:10px;">
           ${activeMode.howItWorks}
         </p>
+
+        <div style="font-size:13px; line-height:1.65; color:var(--accent-tan-light); background:rgba(var(--mode-aura-rgb), 0.1); border:1px solid rgba(var(--mode-aura-rgb), 0.3); padding:11px 14px; border-radius:12px; margin-bottom:14px;">
+          <strong>🎛️ طريقة وضع الوضعية:</strong> ${activeMode.howToEngage}
+        </div>
 
         <div class="grid-3">
           <div style="background:rgba(8,10,14,0.65); padding:11px 13px; border-radius:12px; border:1px solid var(--border-subtle);">
@@ -2782,17 +2659,17 @@
     }
 
     /* ------------------------------------------------------------------------
-       3. LOCATION + DRIVE MODE TRIP COST CALCULATOR & TARIFFS
+       3. GOOGLE MAPS SEARCH + LOCATION & MODE TRIP COST CALCULATOR
        ------------------------------------------------------------------------ */
     function loadTariffsToInputs() {
-      const t = appState.tariffs || { p91: 2.18, p95: 2.33, ac: 0.18, dc: 1.10, activeGrade: '95', kwhPer100: 18.5, fuelPer100: 7.8 };
+      const t = appState.tariffs || DEFAULT_STATE.tariffs;
       document.getElementById('tariff-p91').value = t.p91;
       document.getElementById('tariff-p95').value = t.p95;
       document.getElementById('tariff-elec-ac').value = t.ac;
       document.getElementById('tariff-elec-dc').value = t.dc;
-      document.getElementById('active-fuel-grade').value = t.activeGrade;
-      document.getElementById('eff-kwh-100km').value = t.kwhPer100;
-      document.getElementById('eff-fuel-100km').value = t.fuelPer100;
+      document.getElementById('active-fuel-grade').value = t.activeGrade || '95';
+      document.getElementById('eff-kwh-100km').value = t.kwhPer100 || 18.5;
+      document.getElementById('eff-fuel-100km').value = t.fuelPer100 || 7.8;
     }
 
     function saveTariffSettings() {
@@ -2801,13 +2678,13 @@
         p95: Number(document.getElementById('tariff-p95').value) || 2.33,
         ac: Number(document.getElementById('tariff-elec-ac').value) || 0.18,
         dc: Number(document.getElementById('tariff-elec-dc').value) || 1.10,
-        activeGrade: document.getElementById('active-fuel-grade').value || '95',
+        activeGrade: document.getElementById('active-fuel-grade').value,
         kwhPer100: Number(document.getElementById('eff-kwh-100km').value) || 18.5,
         fuelPer100: Number(document.getElementById('eff-fuel-100km').value) || 7.8
       };
       saveState();
       calculateLocationTripCost();
-      showToast('تم حفظ أسعار البنزين والكهرباء ومعدلات الاستهلاك');
+      showToast('تم حفظ تسعيرة البنزين والكهرباء ومعدلات الاستهلاك');
     }
 
     function selectTripMode(modeId) {
@@ -2818,7 +2695,7 @@
     function syncTripModeWithActive() {
       selectedTripModeId = appState.driveMode || 'Comfort';
       calculateLocationTripCost();
-      showToast(`تمت مزامنة الحاسبة مع المود النشط (${selectedTripModeId})`);
+      showToast(`تمت مزامنة مود المشوار مع الوضعية النشطة (${selectedTripModeId})`);
     }
 
     function applyRoutePreset(origin, dest, distKm, modeId) {
@@ -2827,21 +2704,109 @@
       document.getElementById('trip-distance-km').value = distKm;
       if (modeId) selectedTripModeId = modeId;
       calculateLocationTripCost();
-      showToast(`تم تحديد المسار: ${origin} ← ${dest} (${distKm} كم) بمود ${selectedTripModeId}`);
+      showToast(`تم تحميل مسار ${origin} ← ${dest} (${distKm} كم)`);
     }
 
     function useCurrentGPSForOrigin() {
       if (currentCoords) {
-        document.getElementById('trip-origin-name').value = `موقعي (${currentCoords.latitude.toFixed(4)}, ${currentCoords.longitude.toFixed(4)})`;
-        showToast('تم تعيين إحداثيات GPS الحالية كنقطة انطلاق');
-      } else {
-        document.getElementById('trip-origin-name').value = 'موقعي الحالي (مكة المكرمة GPS)';
+        document.getElementById('trip-origin-name').value = `موقعي الحالي (${currentCoords.latitude.toFixed(4)}, ${currentCoords.longitude.toFixed(4)})`;
+        window._tripOriginCoords = { lat: currentCoords.latitude, lon: currentCoords.longitude };
+        calculateLocationTripCost();
         showToast('تم تعيين موقعك الحالي كنقطة انطلاق');
+      } else {
+        showToast('فعّل خدمة الموقع GPS في المتصفح أو اختر من مسارات المشاوير');
       }
+    }
+
+    async function searchGoogleMapsLocation(target) {
+      const inputEl = document.getElementById(target === 'origin' ? 'trip-origin-name' : 'trip-dest-name');
+      const resultsEl = document.getElementById(target === 'origin' ? 'trip-origin-results' : 'trip-dest-results');
+      const q = (inputEl.value || '').trim();
+
+      if (!q) {
+        showToast('اكتب اسم الموقع للبحث في قوقل ماب');
+        return;
+      }
+
+      resultsEl.style.display = 'flex';
+      resultsEl.innerHTML = `<div style="font-size:12px; color:var(--text-secondary); padding:6px 8px;">جاري البحث في قوقل ماب...</div>`;
+
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=ar&q=${encodeURIComponent(q)}`;
+        const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        const places = await res.json();
+
+        if (!Array.isArray(places) || places.length === 0) {
+          resultsEl.innerHTML = `<div style="font-size:12px; color:var(--status-orange); padding:6px 8px;">لم يتم العثور على نتائج مطابقة — يمكنك الإدخال اليدوي أو الضغط على 🗺️ لفتح قوقل ماب.</div>`;
+          return;
+        }
+
+        resultsEl.innerHTML = places.map((p, idx) => {
+          const shortName = p.display_name.split(',').slice(0, 3).join('، ');
+          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.display_name)}`;
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; background:rgba(15,19,28,0.95); border:1px solid var(--border-subtle); border-radius:9px; padding:7px 9px; font-size:11.5px;">
+              <button type="button" style="background:none; border:none; color:var(--text-primary); text-align:right; cursor:pointer; flex:1; font-family:inherit;" onclick="selectGoogleMapsPlace('${target}', ${idx})">
+                📍 ${shortName}
+              </button>
+              <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--holo-cyan); text-decoration:none; font-size:11px; white-space:nowrap;">Maps ↗</a>
+            </div>
+          `;
+        }).join('');
+
+        window._lastMapPlaces = places;
+      } catch (err) {
+        const fallbackUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+        resultsEl.innerHTML = `<a href="${fallbackUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="text-decoration:none;">فتح "${q}" في قوقل ماب ↗</a>`;
+      }
+    }
+
+    function selectGoogleMapsPlace(target, index) {
+      const places = window._lastMapPlaces || [];
+      const chosen = places[index];
+      if (!chosen) return;
+
+      const shortName = chosen.display_name.split(',').slice(0, 3).join('، ');
+      const inputEl = document.getElementById(target === 'origin' ? 'trip-origin-name' : 'trip-dest-name');
+      const resultsEl = document.getElementById(target === 'origin' ? 'trip-origin-results' : 'trip-dest-results');
+
+      inputEl.value = shortName;
+      resultsEl.style.display = 'none';
+
+      if (target === 'origin') {
+        window._tripOriginCoords = { lat: Number(chosen.lat), lon: Number(chosen.lon) };
+      } else {
+        window._tripDestCoords = { lat: Number(chosen.lat), lon: Number(chosen.lon) };
+      }
+
+      if (window._tripOriginCoords && window._tripDestCoords) {
+        const R = 6371;
+        const dLat = (window._tripDestCoords.lat - window._tripOriginCoords.lat) * Math.PI / 180;
+        const dLon = (window._tripDestCoords.lon - window._tripOriginCoords.lon) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) ** 2 +
+          Math.cos(window._tripOriginCoords.lat * Math.PI / 180) *
+          Math.cos(window._tripDestCoords.lat * Math.PI / 180) *
+          Math.sin(dLon / 2) ** 2;
+        const straightKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        const estimatedRoadKm = Math.max(1, Math.round(straightKm * 1.25));
+        document.getElementById('trip-distance-km').value = estimatedRoadKm;
+        showToast(`تم تحديد المسافة التقديرية عبر قوقل ماب: ${estimatedRoadKm} كم`);
+      } else {
+        showToast(`تم اختيار: ${shortName}`);
+      }
+
       calculateLocationTripCost();
     }
 
-    function computeCostForModeAndDistance(modeObj, distKm, startSoc, chargeSource) {
+    function syncStartSocFromFuelGauge() {
+      const fuelL = Number(document.getElementById('trip-current-fuel-l').value);
+      if (!isNaN(fuelL)) {
+        appState.currentFuelLiters = Math.max(0, Math.min(100, fuelL));
+        saveState();
+      }
+    }
+
+    function computeCostForModeAndDistance(modeObj, distKm, startSoc, chargeSource, currentFuelLiters = 75) {
       const p91 = Number(document.getElementById('tariff-p91').value) || 2.18;
       const p95 = Number(document.getElementById('tariff-p95').value) || 2.33;
       const activeGrade = document.getElementById('active-fuel-grade').value || '95';
@@ -2867,6 +2832,11 @@
       const kwhUsed = (electricKm / 100) * adjKwhPer100;
       const litersUsed = (petrolKm / 100) * adjFuelPer100;
 
+      const remainingFuelLiters = Math.max(0, currentFuelLiters - litersUsed);
+      const remainingBatterySoc = Math.max(0, startSoc - (kwhUsed / 34.13) * 100);
+      const remainingFuelRangeKm = Math.round((remainingFuelLiters / adjFuelPer100) * 100);
+      const remainingBatteryRangeKm = Math.round((Math.max(0, (remainingBatterySoc - 15) / 100) * 34.13 / adjKwhPer100) * 100);
+
       const elecCost = kwhUsed * elecPrice;
       const fuelCost = litersUsed * fuelPrice;
       const totalTripCost = elecCost + fuelCost;
@@ -2876,6 +2846,10 @@
         petrolKm,
         kwhUsed,
         litersUsed,
+        remainingFuelLiters,
+        remainingBatterySoc,
+        remainingFuelRangeKm,
+        remainingBatteryRangeKm,
         elecCost,
         fuelCost,
         totalTripCost,
@@ -2888,7 +2862,8 @@
       const origin = document.getElementById('trip-origin-name').value || 'نقطة الانطلاق';
       const dest = document.getElementById('trip-dest-name').value || 'الوجهة';
       const distKm = Math.max(1, Number(document.getElementById('trip-distance-km').value) || 85);
-      const startSoc = Math.min(100, Math.max(10, Number(document.getElementById('trip-start-soc').value) || 85));
+      const currentFuelLiters = Math.min(100, Math.max(0, Number(document.getElementById('trip-current-fuel-l').value) || 0));
+      const startSoc = Math.min(100, Math.max(0, Number(document.getElementById('trip-start-soc').value) || 0));
       const chargeSource = document.getElementById('trip-charge-source').value || 'ac';
 
       const selectedMode = DRIVE_MODES_DATA.find(m => m.id === selectedTripModeId) || DRIVE_MODES_DATA[1];
@@ -2907,7 +2882,7 @@
       factorBadge.style.borderColor = selectedMode.color;
       factorBadge.style.color = selectedMode.color;
 
-      const calc = computeCostForModeAndDistance(selectedMode, distKm, startSoc, chargeSource);
+      const calc = computeCostForModeAndDistance(selectedMode, distKm, startSoc, chargeSource, currentFuelLiters);
       const costPerKm = calc.totalTripCost / distKm;
 
       const traditionalLiters = (distKm / 100) * (15.5 * selectedMode.consumptionFactor);
@@ -2915,7 +2890,7 @@
       const tripSavings = Math.max(0, traditionalCost - calc.totalTripCost);
 
       const compareRowsHtml = DRIVE_MODES_DATA.map(m => {
-        const mCalc = computeCostForModeAndDistance(m, distKm, startSoc, chargeSource);
+        const mCalc = computeCostForModeAndDistance(m, distKm, startSoc, chargeSource, currentFuelLiters);
         const isCurrent = m.id === selectedMode.id;
         return `
           <tr class="${isCurrent ? 'active-row' : ''}" style="cursor:pointer;" onclick="selectTripMode('${m.id}')">
@@ -2928,6 +2903,8 @@
         `;
       }).join('');
 
+      const gmapsRouteUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}`;
+
       const resBox = document.getElementById('location-trip-results');
       resBox.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
@@ -2937,7 +2914,10 @@
               📍 ${origin} ➔ 🏁 ${dest} (<span class="num">${distKm}</span> كم) • <span style="color:${selectedMode.color};">${selectedMode.icon} ${selectedMode.arName}</span>
             </div>
           </div>
-          <span class="badge badge-green num">توفير المشوار: ${tripSavings.toFixed(1)} ريال</span>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <a href="${gmapsRouteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="text-decoration:none;">🗺️ فتح المسار في قوقل ماب</a>
+            <span class="badge badge-green num">توفير المشوار: ${tripSavings.toFixed(1)} ريال</span>
+          </div>
         </div>
 
         <div class="grid-4" style="margin-bottom:14px;">
@@ -2963,6 +2943,20 @@
             <div style="font-size:11.5px; color:var(--text-secondary);">مقارنة بسيارة V8 بنزين</div>
             <div class="num" style="font-size:18px; font-weight:700; color:var(--text-muted); text-decoration:line-through;">${traditionalCost.toFixed(2)} SAR</div>
             <div class="num" style="font-size:11px; color:var(--status-green);">وفّرت ${Math.round((tripSavings / Math.max(1, traditionalCost)) * 100)}% من التكلفة</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div style="background:rgba(255,170,43,0.08); border:1px solid rgba(255,170,43,0.35); border-radius:12px; padding:12px;">
+            <div style="font-size:12px; color:var(--status-orange); font-weight:700; margin-bottom:4px;">⛽ التوقع للمتبقي من البنزين بعد المشوار</div>
+            <div class="num" style="font-size:18px; font-weight:700; color:var(--text-primary);">${calc.remainingFuelLiters.toFixed(1)} لتر <span style="font-size:12px; color:var(--text-secondary);">(${Math.round(calc.remainingFuelLiters)}% من 100L)</span></div>
+            <div class="num" style="font-size:12px; color:var(--accent-tan-light); margin-top:2px;">المدى المتوقع بالبنزين المتبقي: ~${calc.remainingFuelRangeKm.toLocaleString('en-US')} كم</div>
+          </div>
+
+          <div style="background:rgba(46,229,132,0.08); border:1px solid rgba(46,229,132,0.35); border-radius:12px; padding:12px;">
+            <div style="font-size:12px; color:var(--status-green); font-weight:700; margin-bottom:4px;">⚡ التوقع للمتبقي من الكهرباء بعد المشوار</div>
+            <div class="num" style="font-size:18px; font-weight:700; color:var(--text-primary);">${calc.remainingBatterySoc.toFixed(0)}% <span style="font-size:12px; color:var(--text-secondary);">(${((calc.remainingBatterySoc / 100) * 34.13).toFixed(1)} kWh)</span></div>
+            <div class="num" style="font-size:12px; color:var(--status-green); margin-top:2px;">المدى المتوقع بالكهرباء المتبقية: ~${calc.remainingBatteryRangeKm.toLocaleString('en-US')} كم</div>
           </div>
         </div>
 
@@ -3082,9 +3076,11 @@
     /* ------------------------------------------------------------------------
        5. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
        ------------------------------------------------------------------------ */
-    const STORAGE_KEY = 'jetour_g700_phev_2026_state_v3';
+    const STORAGE_KEY = 'jetour_g700_phev_2026_state_v5';
 
     const DEFAULT_STATE = {
+      purchaseDate: '2026-09-28',
+      currentFuelLiters: 75,
       odometer: 18650,
       driveMode: 'Comfort',
       speedLimit: 120,
@@ -3100,61 +3096,29 @@
       },
       tires: { fl: 36, fr: 36, rl: 36, rr: 36, treadDepth: 7.8 },
       schedules: [
-        { id: 'oil_2t', name: 'زيت المحرك 2.0TD والفلتر (صيانة 10,000 كم)', interval: 10000, intervalMonths: 6, lastOdo: 10000, lastDate: '2026-06-12' },
-        { id: 'dht_oil', name: 'زيت ناقل الحركة الهجين (2-Speed DHT)', interval: 60000, intervalMonths: 36, lastOdo: 0, lastDate: '2026-01-15' },
-        { id: 'coolant_ev', name: 'سائل تبريد بطارية 800V والمحركات', interval: 40000, intervalMonths: 24, lastOdo: 0, lastDate: '2026-01-15' },
-        { id: 'filters_pm25', name: 'فلتر الهواء وفلتر المقصورة (PM2.5)', interval: 15000, intervalMonths: 12, lastOdo: 10000, lastDate: '2026-06-12' },
-        { id: 'brake_pads', name: 'تيل الفرامل (الأمامي والخلفي)', interval: 30000, intervalMonths: 24, lastOdo: 0, lastDate: '2026-01-15' },
-        { id: 'tire_rotate', name: 'تدوير وترصيص الإطارات (275/60 R20)', interval: 10000, intervalMonths: 6, lastOdo: 10000, lastDate: '2026-06-12' }
+        { id: 'oil_2t', name: 'زيت المحرك 2.0TD والفلتر (صيانة 10,000 كم)', interval: 10000, intervalMonths: 6, lastOdo: 10000, lastDate: '2026-10-15' },
+        { id: 'dht_oil', name: 'زيت ناقل الحركة الهجين (2-Speed DHT)', interval: 60000, intervalMonths: 36, lastOdo: 0, lastDate: '2026-09-28' },
+        { id: 'coolant_ev', name: 'سائل تبريد بطارية 800V والمحركات', interval: 40000, intervalMonths: 24, lastOdo: 0, lastDate: '2026-09-28' },
+        { id: 'filters_pm25', name: 'فلتر الهواء وفلتر المقصورة (PM2.5)', interval: 15000, intervalMonths: 12, lastOdo: 10000, lastDate: '2026-10-15' },
+        { id: 'brake_pads', name: 'تيل الفرامل (الأمامي والخلفي)', interval: 30000, intervalMonths: 24, lastOdo: 0, lastDate: '2026-09-28' },
+        { id: 'tire_rotate', name: 'تدوير وترصيص الإطارات (275/60 R20)', interval: 10000, intervalMonths: 6, lastOdo: 10000, lastDate: '2026-10-15' }
       ],
       maintenanceLogs: [
         {
           id: 1,
           serviceId: 'oil_2t',
           serviceName: 'زيت المحرك 2.0TD والفلتر (صيانة 10,000 كم)',
-          date: '2026-06-12',
+          date: '2026-10-15',
           odo: 10000,
           cost: 540,
           center: 'وكالة التوريدات الوطنية (NMS)',
           notes: 'صيانة الـ 10 آلاف كم الدورية + فحص بطارية CATL 800V'
         }
       ],
-      matteChecklist: [
-        { id: 'm1', text: 'شطف السيارة بالماء لإزالة الأتربة قبل لمس الطلاء', checked: true },
-        { id: 'm2', text: 'استخدام شامبو مخصص للطلاء المطفي (pH-Neutral) خالٍ من الشمع', checked: true },
-        { id: 'm3', text: 'استخدام نظام الدلوين وقفاز مايكروفايبر نظيف', checked: false },
-        { id: 'm4', text: 'تجنب التلميع الدائري أو الفرك القوي لأي بقعة', checked: true },
-        { id: 'm5', text: 'التجفيف بالمنشفة بالتربيت اللطيف أو منفاخ الهواء', checked: false }
-      ],
-      detailingLogs: [
-        { id: 1, type: 'تجديد نانو سيراميك مطفي', date: '2026-09-02', product: 'Gyeon Q2 Matte EVO' }
-      ],
-      warranties: [
-        { title: 'ضمان السيارة الشامل (NMS)', expiry: '2032-05-01', limitKm: '200,000 كم', invoice: 'INV-G700-8841' },
-        { title: 'ضمان بطارية الهايبرد (CATL)', expiry: '2034-05-01', limitKm: '250,000 كم', invoice: 'BAT-G700-3413' },
-        { title: 'ضمان حماية الطلاء المطفي PPF', expiry: '2031-05-15', limitKm: 'ضمان 5 سنوات', invoice: 'PPF-9920' }
-      ],
       accelRecords: ['4.62 s', '4.75 s'],
       voiceNotes: [],
-      waypoint: null,
-      offroadChecks: [
-        { id: 'o1', text: 'تنسيم ضغط الكفرات (275/60 R20) إلى 16 PSI للرمال الناعمة', checked: false },
-        { id: 'o2', text: 'تفعيل وضعية الرمال (Sand Mode) أو الطين (Mud Mode)', checked: false },
-        { id: 'o3', text: 'تفعيل رادار قياس عمق المياه (الحد الأقصى 900mm)', checked: false },
-        { id: 'o4', text: 'التأكد من تثبيت العزبة والأغراض الثقيلة في الصندوق', checked: true }
-      ],
-      ezbaItems: [
-        { text: 'ماطور هواء تيربو + عيار ضغط', checked: true },
-        { text: 'واير سحب حركي 12 طن + شواكل', checked: true },
-        { text: 'ثلاجة بر 45 لتر (موصلة بـ V2L)', checked: true },
-        { text: 'شنطة إسعافات أولية وطفاية حريق', checked: true },
-        { text: 'كشافات LED محمولة + قاعدة', checked: false },
-        { text: 'عدة القهوة والشاي والغاز', checked: true }
-      ],
-      qattaExpenses: [
-        { desc: 'تعبئة بنزين 95 للرحلة', amount: 180 },
-        { desc: 'مقاضي العزبة والضيافة', amount: 340 }
-      ]
+      parkedLocation: null,
+      parkingHistory: []
     };
 
     let appState = loadState();
@@ -3251,7 +3215,7 @@
           <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
             <div style="display:flex; justify-content:space-between;"><span>السعة والجهد:</span><strong class="num">34.13 kWh • معمارية 800V</strong></div>
             <div style="display:flex; justify-content:space-between;"><span>الشحن السريع DC 170kW:</span><strong class="num" style="color:var(--status-green);">من 30% إلى 80% في 10 دقائق</strong></div>
-            <div style="display:flex; justify-content:space-between;"><span>مخرج الطاقة الخارجي V2L:</span><strong class="num" style="color:var(--accent-tan-light);">6.6 kW (220V)</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span>تاريخ امتلاك السيارة:</span><strong class="num" style="color:var(--accent-tan-light);">${appState.purchaseDate || '2026-09-28'}</strong></div>
           </div>
         `);
       } else if (part === 'fuel') {
@@ -3259,17 +3223,6 @@
           <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
             <div style="display:flex; justify-content:space-between;"><span>السعة الرسمية:</span><strong class="num">100 لتر</strong></div>
             <div style="display:flex; justify-content:space-between;"><span>المدى الإجمالي المشترك:</span><strong class="num" style="color:var(--accent-tan-light);">1,000 - 1,400 كم</strong></div>
-          </div>
-        `);
-      } else if (part === 'paint') {
-        openModal('حالة الهيكل والطلاء الرمادي المطفي (Matte Grey)', `
-          <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
-            <div style="display:flex; justify-content:space-between;"><span>نوع الطلاء:</span><strong>رمادي مطفي أصلي (Factory Matte Grey)</strong></div>
-            <div style="display:flex; justify-content:space-between;"><span>طبقة الحماية:</span><strong style="color:var(--status-green);">PPF مطفي + نانو سيراميك Gyeon</strong></div>
-            <p style="font-size:12.5px; color:var(--status-orange); background:rgba(255,170,43,0.12); padding:10px; border-radius:10px;">
-              تذكير: يُغسل بشامبو pH-Neutral فقط ويُمنع التلميع الكاشط أو الشمع نهائياً.
-            </p>
-            <button class="btn btn-tan btn-sm" onclick="closeModal(); switchTab('maintenance');">الانتقال لمختبر الطلاء المطفي</button>
           </div>
         `);
       } else if (part === 'tires') {
@@ -3303,8 +3256,56 @@
     }
 
     /* ------------------------------------------------------------------------
-       7. MAINTENANCE ALERTS, ODOMETER, MATTE LAB & PDF A4
+       7. OWNERSHIP DURATION (FROM 28/9/2026), MAINTENANCE & WARRANTY
        ------------------------------------------------------------------------ */
+    function getOwnershipStats() {
+      const pDateStr = appState.purchaseDate || '2026-09-28';
+      const startObj = new Date(pDateStr + 'T00:00:00');
+      const nowObj = new Date();
+      const diffMs = Math.max(0, nowObj - startObj);
+      const totalDays = Math.max(1, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+
+      let years = nowObj.getFullYear() - startObj.getFullYear();
+      let months = nowObj.getMonth() - startObj.getMonth();
+      let days = nowObj.getDate() - startObj.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(nowObj.getFullYear(), nowObj.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+      years = Math.max(0, years);
+      months = Math.max(0, months);
+      days = Math.max(0, days);
+
+      const parts = [];
+      if (years > 0) parts.push(`${years} ${years === 1 ? 'سنة' : years === 2 ? 'سنتان' : 'سنوات'}`);
+      if (months > 0) parts.push(`${months} ${months === 1 ? 'شهر' : months === 2 ? 'شهران' : 'أشهر'}`);
+      parts.push(`${days} ${days === 1 ? 'يوم' : days === 2 ? 'يومان' : 'أيام'}`);
+
+      const avgDailyKm = (appState.odometer / totalDays).toFixed(1);
+
+      return {
+        startObj,
+        totalDays,
+        formattedText: parts.join(' و '),
+        avgDailyKm
+      };
+    }
+
+    function updatePurchaseDate() {
+      const val = document.getElementById('purchase-date-input').value;
+      if (!val) return;
+      appState.purchaseDate = val;
+      saveState();
+      renderMaintenanceModule();
+      showToast(`تم تحديث تاريخ امتلاك السيارة إلى ${val}`);
+    }
+
     function evaluateScheduleStatus(item) {
       const drivenSince = Math.max(0, appState.odometer - item.lastOdo);
       const remainingKm = item.interval - drivenSince;
@@ -3434,8 +3435,8 @@
     function updateOdometer() {
       const inp = document.getElementById('odometer-input');
       const val = Number(inp.value);
-      if (!val || val < appState.odometer) {
-        showToast('يرجى إدخال قراءة عداد صحيحة أكبر من الحالية');
+      if (!val || val < 0) {
+        showToast('يرجى إدخال قراءة عداد صحيحة');
         return;
       }
       appState.odometer = val;
@@ -3443,15 +3444,25 @@
       saveState();
       renderMaintenanceModule();
       evaluateAndRenderMaintenanceAlerts(true);
-      showToast(`تم تحديث عداد الكيلومترات إلى ${val.toLocaleString('en-US')} كم`);
+      showToast(`تم تحديث المسافة المقطوعة إلى ${val.toLocaleString('en-US')} كم`);
     }
 
     function renderMaintenanceModule() {
+      const pDateInput = document.getElementById('purchase-date-input');
+      if (pDateInput) pDateInput.value = appState.purchaseDate || '2026-09-28';
+
+      const ownStats = getOwnershipStats();
+      const ownDurEl = document.getElementById('ownership-duration-display');
+      const ownDaysEl = document.getElementById('ownership-days-count');
+      const ownAvgEl = document.getElementById('ownership-avg-daily');
+      if (ownDurEl) ownDurEl.textContent = ownStats.formattedText;
+      if (ownDaysEl) ownDaysEl.textContent = ownStats.totalDays.toLocaleString('en-US');
+      if (ownAvgEl) ownAvgEl.textContent = ownStats.avgDailyKm;
+
       document.getElementById('odometer-display').textContent = appState.odometer.toLocaleString('en-US');
       document.getElementById('hud-odo-display').textContent = appState.odometer.toLocaleString('en-US');
       document.getElementById('log-odo').value = appState.odometer;
       document.getElementById('log-date').valueAsDate = new Date();
-      document.getElementById('detail-date').valueAsDate = new Date();
 
       const grid = document.getElementById('maintenance-schedules-grid');
       const select = document.getElementById('log-service-type');
@@ -3479,9 +3490,13 @@
             <div class="progress-track" style="margin-bottom:8px;">
               <div class="progress-fill" style="width:${item.pctUsed}%; background:${color};"></div>
             </div>
-            <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-secondary);">
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-secondary); margin-bottom:10px;">
               <span>الدورة: <span class="num">${item.interval.toLocaleString('en-US')}</span> كم / <span class="num">${item.intervalMonths || 6}</span> أشهر</span>
               <span>الموعد القادم: <span class="num">${item.dueDateStr}</span></span>
+            </div>
+            <div style="display:flex; gap:6px; justify-content:flex-end;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="openEditScheduleModal('${item.id}')">تعديل</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteScheduleItem('${item.id}')">حذف</button>
             </div>
           </div>
         `;
@@ -3508,24 +3523,20 @@
       });
       document.getElementById('total-maint-cost').textContent = `${totalCost.toLocaleString('en-US')} SAR`;
 
-      const matteList = document.getElementById('matte-checklist');
-      matteList.innerHTML = appState.matteChecklist.map((chk, idx) => `
-        <label style="display:flex; align-items:center; gap:10px; background:rgba(8,10,14,0.5); padding:10px 12px; border-radius:10px; cursor:pointer; font-size:13px;">
-          <input type="checkbox" ${chk.checked ? 'checked' : ''} onchange="appState.matteChecklist[${idx}].checked=!appState.matteChecklist[${idx}].checked; saveState(); renderMaintenanceModule();" style="width:18px; height:18px; accent-color:var(--accent-tan);" />
-          <span style="${chk.checked ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${chk.text}</span>
-        </label>
-      `).join('');
+      const calcExpiryFromPurchase = (yearsToAdd) => {
+        const d = new Date(ownStats.startObj);
+        d.setFullYear(d.getFullYear() + yearsToAdd);
+        return d.toISOString().slice(0, 10);
+      };
 
-      const detList = document.getElementById('detailing-history-list');
-      detList.innerHTML = appState.detailingLogs.slice().reverse().map(d => `
-        <div style="background:rgba(8,10,14,0.5); padding:8px 12px; border-radius:10px; font-size:12px; display:flex; justify-content:space-between;">
-          <span><strong>${d.type}</strong> (${d.product})</span>
-          <span class="num" style="color:var(--accent-tan-light);">${d.date}</span>
-        </div>
-      `).join('');
+      const dynamicWarranties = [
+        { title: 'ضمان السيارة الشامل (NMS)', expiry: calcExpiryFromPurchase(6), limitKm: '200,000 كم (6 سنوات من 28/9/2026)', invoice: 'INV-G700-8841' },
+        { title: 'ضمان بطارية الهايبرد (CATL)', expiry: calcExpiryFromPurchase(8), limitKm: '250,000 كم (8 سنوات من 28/9/2026)', invoice: 'BAT-G700-3413' },
+        { title: 'ضمان الحماية والهيكل', expiry: calcExpiryFromPurchase(5), limitKm: '5 سنوات من تاريخ الامتلاك', invoice: 'WAR-G700-5020' }
+      ];
 
       const wGrid = document.getElementById('warranty-cards-grid');
-      wGrid.innerHTML = appState.warranties.map(w => `
+      wGrid.innerHTML = dynamicWarranties.map(w => `
         <div style="background:rgba(8,10,14,0.55); border:1px solid var(--border-aura); border-radius:14px; padding:14px;">
           <div style="font-weight:700; color:var(--accent-tan-light); font-size:14px; margin-bottom:6px;">${w.title}</div>
           <div style="font-size:12.5px; color:var(--text-secondary);">ينتهي في: <strong class="num" style="color:var(--status-green);">${w.expiry}</strong></div>
@@ -3533,6 +3544,64 @@
           <div style="font-size:12px; color:var(--text-muted); margin-top:6px;">رقم الفاتورة: <span class="num">${w.invoice}</span></div>
         </div>
       `).join('');
+    }
+
+    function openEditScheduleModal(schedId) {
+      const item = appState.schedules.find(s => s.id === schedId);
+      if (!item) return;
+      openModal('تعديل بند الصيانة الدورية', `
+        <form onsubmit="saveEditedSchedule(event, '${item.id}')">
+          <div class="form-group">
+            <label class="form-label">اسم البند</label>
+            <input type="text" id="edit-sched-name" class="form-control" value="${item.name}" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">الدورة بالكيلومتر</label>
+              <input type="number" id="edit-sched-interval" class="form-control num" value="${item.interval}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">الدورة بالأشهر</label>
+              <input type="number" id="edit-sched-months" class="form-control num" value="${item.intervalMonths || 6}" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">عداد آخر صيانة (كم)</label>
+              <input type="number" id="edit-sched-lastodo" class="form-control num" value="${item.lastOdo}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">تاريخ آخر صيانة</label>
+              <input type="date" id="edit-sched-lastdate" class="form-control" value="${item.lastDate || new Date().toISOString().slice(0, 10)}" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-tan" style="width:100%;">حفظ التعديلات</button>
+        </form>
+      `);
+    }
+
+    function saveEditedSchedule(e, schedId) {
+      e.preventDefault();
+      const idx = appState.schedules.findIndex(s => s.id === schedId);
+      if (idx === -1) return;
+      appState.schedules[idx].name = document.getElementById('edit-sched-name').value.trim();
+      appState.schedules[idx].interval = Math.max(100, Number(document.getElementById('edit-sched-interval').value) || 10000);
+      appState.schedules[idx].intervalMonths = Math.max(1, Number(document.getElementById('edit-sched-months').value) || 6);
+      appState.schedules[idx].lastOdo = Math.max(0, Number(document.getElementById('edit-sched-lastodo').value) || 0);
+      appState.schedules[idx].lastDate = document.getElementById('edit-sched-lastdate').value;
+      saveState();
+      closeModal();
+      renderMaintenanceModule();
+      evaluateAndRenderMaintenanceAlerts(false);
+      showToast('تم تعديل بند الصيانة الدورية');
+    }
+
+    function deleteScheduleItem(schedId) {
+      appState.schedules = appState.schedules.filter(s => s.id !== schedId);
+      saveState();
+      renderMaintenanceModule();
+      evaluateAndRenderMaintenanceAlerts(false);
+      showToast('تم حذف بند الصيانة من الجدول');
     }
 
     function saveMaintenanceRecord(e) {
@@ -3597,27 +3666,15 @@
       showToast('تمت إضافة بند الصيانة المخصص');
     }
 
-    function saveDetailingLog(e) {
-      e.preventDefault();
-      appState.detailingLogs.push({
-        id: Date.now(),
-        type: document.getElementById('detail-type').value,
-        date: document.getElementById('detail-date').value,
-        product: document.getElementById('detail-product').value
-      });
-      document.getElementById('detail-product').value = '';
-      saveState(); renderMaintenanceModule();
-      showToast('تم حفظ سجل العناية بالطلاء المطفي');
-    }
-
     function generatePDFReport() {
       const container = document.getElementById('print-report-container');
       const totalCost = appState.maintenanceLogs.reduce((acc, item) => acc + Number(item.cost || 0), 0);
+      const ownStats = getOwnershipStats();
       container.innerHTML = `
         <div style="border-bottom: 3px solid #D69E60; padding-bottom: 12px; margin-bottom: 18px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <h1 style="margin:0; font-size:22px;">سجل الصيانة والعناية الشامل (Certified Vehicle Log)</h1>
-            <p style="margin:4px 0 0 0; font-size:14px;">المركبة: <strong>Jetour G700 Comfort 2026 (PHEV 904 Ps)</strong> • اللون: رمادي مطفي</p>
+            <h1 style="margin:0; font-size:22px;">سجل الصيانة والامتلاك الشامل (Certified Vehicle Log)</h1>
+            <p style="margin:4px 0 0 0; font-size:14px;">المركبة: <strong>Jetour G700 Comfort 2026 (PHEV 904 Ps)</strong> • تاريخ الامتلاك: <strong>${appState.purchaseDate || '2026-09-28'}</strong> (${ownStats.formattedText})</p>
           </div>
           <div style="text-align:left; font-size:13px;">
             <div>تاريخ التقرير: <strong>${new Date().toLocaleDateString('ar-SA')}</strong></div>
@@ -3643,9 +3700,11 @@
     }
 
     /* ------------------------------------------------------------------------
-       8. COCKPIT TELEMETRY, CHARGING, V2L, OFF-ROAD, DIMENSIONS & TRIPS
+       8. COCKPIT TELEMETRY, CHARGING, AUTO-PARKING MEMORY, DIMENSIONS & GUARD
        ------------------------------------------------------------------------ */
     let currentSpeedKmh = 0, accelArmed = false, accelStartTime = null, accelInterval = null, currentCoords = null;
+    let wasMovingRecently = false;
+    let lastAutoParkTimestamp = 0;
 
     function playBeep(freq = 880, duration = 0.25) {
       try {
@@ -3669,6 +3728,7 @@
     function toggleHudMirror() { document.getElementById('hud-overlay').classList.toggle('mirrored'); }
 
     function updateSpeedUI(kmh) {
+      const prevSpeed = currentSpeedKmh;
       currentSpeedKmh = Math.round(kmh);
       document.getElementById('live-gps-speed').textContent = currentSpeedKmh;
       const hudEl = document.getElementById('hud-speed-val');
@@ -3679,6 +3739,16 @@
           playBeep(980, 0.3); window._lastSpeedBeep = Date.now();
         }
       } else hudEl.classList.remove('overspeed');
+
+      if (currentSpeedKmh >= 5) {
+        wasMovingRecently = true;
+      } else if (wasMovingRecently && currentSpeedKmh === 0 && prevSpeed > 0) {
+        wasMovingRecently = false;
+        if (Date.now() - lastAutoParkTimestamp > 45000) {
+          lastAutoParkTimestamp = Date.now();
+          captureParkedLocation(true, 'توقف تلقائي مرصود');
+        }
+      }
 
       if (accelArmed && currentSpeedKmh >= 3 && !accelStartTime) {
         accelStartTime = performance.now();
@@ -3714,8 +3784,7 @@
       navigator.geolocation.watchPosition((pos) => {
         currentCoords = pos.coords;
         if (pos.coords.speed !== null && pos.coords.speed >= 0) updateSpeedUI(pos.coords.speed * 3.6);
-        if (pos.coords.altitude !== null) document.getElementById('gps-altitude-badge').textContent = `الارتفاع: ${Math.round(pos.coords.altitude)} m`;
-        updateWaypointDistance();
+        updateParkedDistance();
       }, () => {}, { enableHighAccuracy: true, maximumAge: 1000 });
     }
 
@@ -3726,11 +3795,6 @@
     }
 
     function bindSensorListeners() {
-      window.addEventListener('deviceorientation', (e) => {
-        if (e.gamma !== null && e.beta !== null) {
-          applyTiltVisuals(Math.max(-45, Math.min(45, Math.round(e.gamma))), Math.max(-45, Math.min(45, Math.round(e.beta - 45))));
-        }
-      });
       window.addEventListener('devicemotion', (e) => {
         if (e.acceleration) {
           const latG = Number(((e.acceleration.x || 0) / 9.81).toFixed(2));
@@ -3795,90 +3859,106 @@
       }, 1000);
     }
 
-    const V2L_DEVICES = [
-      { name: 'ثلاجة بر (60W)', watts: 60, active: true },
-      { name: 'إضاءة مخيم LED (45W)', watts: 45, active: true },
-      { name: 'غلاية كهربائية (1500W)', watts: 1500, active: false },
-      { name: 'شواحن ولابتوب (120W)', watts: 120, active: true },
-      { name: 'ماكينة إسبريسو (1200W)', watts: 1200, active: false },
-      { name: 'شاشة/بروجيكتور (150W)', watts: 150, active: false }
-    ];
-    function renderV2LDevices() {
-      document.getElementById('v2l-appliances-grid').innerHTML = V2L_DEVICES.map((d, i) => `
-        <label style="display:flex; align-items:center; gap:8px; background:rgba(8,10,14,0.55); padding:9px 10px; border-radius:10px; cursor:pointer; font-size:12.5px; border:1px solid ${d.active ? 'var(--accent-tan)' : 'transparent'};">
-          <input type="checkbox" ${d.active ? 'checked' : ''} onchange="V2L_DEVICES[${i}].active=!V2L_DEVICES[${i}].active; renderV2LDevices();" style="accent-color:var(--accent-tan);" />
-          <span>${d.name}</span>
-        </label>
-      `).join('');
-      calculateV2L();
-    }
-    function calculateV2L() {
-      const soc = Number(document.getElementById('v2l-soc').value) || 85;
-      const usableWh = (Math.max(0, soc - 20) / 100) * 34130;
-      const totalWatts = V2L_DEVICES.filter(d => d.active).reduce((sum, d) => sum + d.watts, 0);
-      document.getElementById('v2l-total-watts').textContent = `${totalWatts.toLocaleString('en-US')} W`;
-      document.getElementById('v2l-runtime').textContent = totalWatts === 0 ? '∞ ساعة' : `${(usableWh / totalWatts).toFixed(1)} ساعة`;
-    }
+    /* Automatic Parking Location Memory */
+    function captureParkedLocation(isAuto = false, reasonText = 'وقوف السيارة') {
+      const lat = currentCoords ? currentCoords.latitude : 21.4225;
+      const lng = currentCoords ? currentCoords.longitude : 39.8262;
+      const nowTime = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+      const nowDate = new Date().toLocaleDateString('ar-SA');
 
-    function applyTiltVisuals(roll, pitch) {
-      document.getElementById('roll-deg-val').textContent = `${roll}°`;
-      document.getElementById('pitch-deg-val').textContent = `${pitch}°`;
-      document.getElementById('svg-car-roll').style.transform = `rotate(${roll}deg)`;
-      document.getElementById('svg-car-pitch').style.transform = `rotate(${-pitch}deg)`;
-    }
-    function simulateTilt(r, p) { applyTiltVisuals(r, p); }
+      const record = {
+        lat,
+        lng,
+        time: nowTime,
+        date: nowDate,
+        reason: reasonText,
+        hasGpsFix: Boolean(currentCoords)
+      };
 
-    function saveCurrentWaypoint() {
-      appState.waypoint = currentCoords ? { lat: currentCoords.latitude, lng: currentCoords.longitude } : { lat: 21.4225, lng: 39.8262 };
-      saveState(); updateWaypointDistance(); showToast('تم حفظ إحداثيات المخيم للعودة بدون إنترنت');
-    }
-    function updateWaypointDistance() {
-      const box = document.getElementById('waypoint-status-box');
-      if (!appState.waypoint) return;
-      const wp = appState.waypoint;
-      if (currentCoords) {
-        const R = 6371e3, φ1 = currentCoords.latitude * Math.PI / 180, φ2 = wp.lat * Math.PI / 180;
-        const Δφ = (wp.lat - currentCoords.latitude) * Math.PI / 180, Δλ = (wp.lng - currentCoords.longitude) * Math.PI / 180;
-        const a = Math.sin(Δφ/2)**2 + Math.cos(φ1)*Math.cos(φ2)*Math.sin(Δλ/2)**2;
-        const d = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        box.innerHTML = `📍 موقع المخيم محفوظ (<span class="num">${wp.lat.toFixed(4)}, ${wp.lng.toFixed(4)}</span>) • المسافة للعودة: <strong class="num" style="color:var(--status-green);">${d > 1000 ? (d/1000).toFixed(2)+' كم' : Math.round(d)+' متر'}</strong>`;
+      appState.parkedLocation = record;
+      appState.parkingHistory = appState.parkingHistory || [];
+      appState.parkingHistory.unshift(record);
+      if (appState.parkingHistory.length > 8) appState.parkingHistory.length = 8;
+
+      saveState();
+      renderParkingMemory();
+      if (isAuto) {
+        showToast('تم حفظ مكان سيارتك تلقائياً عند الوقوف');
       } else {
-        box.innerHTML = `📍 موقع المخيم محفوظ (<span class="num">${wp.lat.toFixed(4)}, ${wp.lng.toFixed(4)}</span>) • اضغط "تحديث المسافة" عند تفعيل GPS.`;
+        showToast('تم حفظ موقع وقوف السيارة الآن');
       }
     }
 
-    function renderOffroadAndEzba() {
-      document.getElementById('offroad-protocol-list').innerHTML = appState.offroadChecks.map((c, idx) => `
-        <label style="display:flex; align-items:center; gap:10px; background:rgba(8,10,14,0.5); padding:9px 12px; border-radius:10px; cursor:pointer; font-size:12.5px;">
-          <input type="checkbox" ${c.checked ? 'checked' : ''} onchange="appState.offroadChecks[${idx}].checked=!appState.offroadChecks[${idx}].checked; saveState(); renderOffroadAndEzba();" style="width:17px; height:17px; accent-color:var(--accent-tan);" />
-          <span style="${c.checked ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${c.text}</span>
-        </label>
-      `).join('');
+    function simulateAutoStopDetection() {
+      updateSpeedUI(35);
+      showToast('رصد حركة السيارة (35 كم/س) — جاري محاكاة الوقوف...');
+      setTimeout(() => {
+        updateSpeedUI(0);
+        captureParkedLocation(true, 'توقف تلقائي ذكي');
+      }, 1200);
+    }
 
-      document.getElementById('ezba-items-grid').innerHTML = appState.ezbaItems.map((item, idx) => `
-        <div style="display:flex; align-items:center; justify-content:space-between; background:rgba(8,10,14,0.55); border:1px solid ${item.checked ? 'var(--border-aura)' : 'var(--border-subtle)'}; padding:10px 12px; border-radius:12px;">
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; flex:1;">
-            <input type="checkbox" ${item.checked ? 'checked' : ''} onchange="appState.ezbaItems[${idx}].checked=!appState.ezbaItems[${idx}].checked; saveState(); renderOffroadAndEzba();" style="accent-color:var(--accent-tan);" />
-            <span style="${item.checked ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${item.text}</span>
-          </label>
-          <button class="btn btn-sm btn-danger" style="min-height:28px; padding:2px 8px;" onclick="appState.ezbaItems.splice(${idx},1); saveState(); renderOffroadAndEzba();">✕</button>
-        </div>
-      `).join('');
+    function openParkedInGoogleMaps() {
+      const p = appState.parkedLocation;
+      if (!p) {
+        showToast('لا يوجد موقع وقوف محفوظ بعد');
+        return;
+      }
+      const url = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
-    function addEzbaItem() {
-      const inp = document.getElementById('new-ezba-item');
-      if (!inp.value.trim()) return;
-      appState.ezbaItems.push({ text: inp.value.trim(), checked: false });
-      inp.value = ''; saveState(); renderOffroadAndEzba();
+
+    function updateParkedDistance() {
+      renderParkingMemory();
     }
-    function loadEzbaPreset(type) {
-      const presets = {
-        kashta: ['جمر وحطب + مشب', 'عدة القهوة والشاي', 'حافظات ثلج ومياه', 'فرشات أرضية'],
-        camping: ['خيمة مبيت + رواق', 'ثلاجة V2L 45L', 'إنارة مخيم + قاعدة', 'ماطور هواء + واير سحب'],
-        family: ['ألعاب أطفال ومناديل', 'شواحن سريعة للجميع', 'وجبات خفيفة ومياه', 'حقيبة إسعافات']
-      };
-      appState.ezbaItems = presets[type].map(text => ({ text, checked: false }));
-      saveState(); renderOffroadAndEzba(); showToast('تم تحميل قالب العزبة');
+
+    function renderParkingMemory() {
+      const card = document.getElementById('parked-location-card');
+      const histEl = document.getElementById('parking-history-list');
+      if (!card || !histEl) return;
+
+      const p = appState.parkedLocation;
+      if (!p) {
+        card.innerHTML = 'لم يتم تسجيل مكان وقوف للسيارة بعد. سيتسجل تلقائياً عند الوقوف أو بالضغط على "حفظ موقع الوقوف الآن".';
+      } else {
+        let distHtml = '<span style="color:var(--text-secondary);">فعّل GPS لمعرفة المسافة المباشرة إلى السيارة</span>';
+        if (currentCoords) {
+          const R = 6371e3;
+          const φ1 = currentCoords.latitude * Math.PI / 180;
+          const φ2 = p.lat * Math.PI / 180;
+          const Δφ = (p.lat - currentCoords.latitude) * Math.PI / 180;
+          const Δλ = (p.lng - currentCoords.longitude) * Math.PI / 180;
+          const a = Math.sin(Δφ / 2) ** 2 + Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) ** 2;
+          const d = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+          distHtml = `<strong class="num" style="color:var(--status-green); font-size:17px;">${d > 1000 ? (d / 1000).toFixed(2) + ' كم' : Math.round(d) + ' متر'}</strong>`;
+        }
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <div style="font-size:15px; font-weight:700; color:var(--accent-tan-light);">🚗 موقع السيارة المحفوظ (${p.reason})</div>
+              <div style="font-size:12px; color:var(--text-secondary);">🕒 الساعة <span class="num">${p.time}</span> • 📅 <span class="num">${p.date}</span></div>
+            </div>
+            <div style="text-align:left;">
+              <div style="font-size:11.5px; color:var(--text-secondary);">المسافة إلى سيارتك:</div>
+              ${distHtml}
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted);" class="num">الإحداثيات: ${Number(p.lat).toFixed(5)}, ${Number(p.lng).toFixed(5)}</div>
+        `;
+      }
+
+      const history = appState.parkingHistory || [];
+      if (history.length === 0) {
+        histEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted);">لا توجد مواقف سابقة مسجلة.</div>`;
+      } else {
+        histEl.innerHTML = history.map(item => `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(8,10,14,0.5); border:1px solid var(--border-subtle); border-radius:10px; padding:9px 12px; font-size:12.5px;">
+            <span>📍 <strong>${item.reason}</strong> (<span class="num">${Number(item.lat).toFixed(4)}, ${Number(item.lng).toFixed(4)}</span>)</span>
+            <span class="num" style="color:var(--accent-tan-light);">${item.date} • ${item.time}</span>
+          </div>
+        `).join('');
+      }
     }
 
     function checkTightSpot() {
@@ -3896,31 +3976,6 @@
         res.style.background = 'rgba(46,229,132,0.12)'; res.style.borderColor = 'rgba(46,229,132,0.35)';
         res.innerHTML = `<strong style="color:var(--status-green); font-size:15px;">✅ آمن ومناسب لـ Jetour G700</strong><p style="font-size:13px; margin-top:6px;">خلوص مريح فوق السقف (<span class="num">${(hClear*100).toFixed(0)}</span> سم) وعلى الجوانب (<span class="num">${(wClear*100).toFixed(0)}</span> سم).</p>`;
       }
-    }
-
-    function renderQatta() {
-      const people = Math.max(1, Number(document.getElementById('qatta-people').value) || 1);
-      const listEl = document.getElementById('qatta-items-list');
-      let total = 0;
-      listEl.innerHTML = appState.qattaExpenses.map((item, idx) => {
-        total += Number(item.amount) || 0;
-        return `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(8,10,14,0.5); padding:8px 12px; border-radius:10px; font-size:13px;"><span>${item.desc}</span><div style="display:flex; gap:8px; align-items:center;"><strong class="num" style="color:var(--accent-tan-light);">${Number(item.amount).toLocaleString('en-US')} SAR</strong><button class="btn btn-sm btn-danger" style="min-height:26px; padding:0 7px;" onclick="appState.qattaExpenses.splice(${idx},1); saveState(); renderQatta();">✕</button></div></div>`;
-      }).join('');
-      document.getElementById('qatta-total').textContent = total.toLocaleString('en-US');
-      document.getElementById('qatta-per-person').textContent = (total / people).toFixed(1);
-    }
-    function addQattaExpense(e) {
-      e.preventDefault();
-      appState.qattaExpenses.push({ desc: document.getElementById('qatta-desc').value.trim(), amount: Number(document.getElementById('qatta-amount').value) || 0 });
-      document.getElementById('qatta-desc').value = ''; document.getElementById('qatta-amount').value = '';
-      saveState(); renderQatta();
-    }
-    function copyQattaWhatsApp() {
-      const people = Math.max(1, Number(document.getElementById('qatta-people').value) || 1);
-      const total = appState.qattaExpenses.reduce((s, i) => s + Number(i.amount || 0), 0);
-      const lines = appState.qattaExpenses.map(i => `• ${i.desc}: ${i.amount} ريال`).join('\n');
-      const msg = `🚗 *ملخص قطة رحلة Jetour G700*\n${lines}\n━━━━━━━━━━━━━━\n💰 المجموع: *${total} ريال*\n👥 عدد الأشخاص: *${people}*\n✅ نصيب الفرد: *${(total / people).toFixed(1)} ريال*`;
-      navigator.clipboard?.writeText(msg).then(() => showToast('تم نسخ ملخص القطة لواتساب')).catch(() => showToast('تعذر النسخ التلقائي'));
     }
 
     let guardianSecs = 90 * 60, guardianInterval = null;
@@ -3946,17 +4001,18 @@
     function renderAll() {
       selectDriveModeById(appState.driveMode || 'Comfort', true);
       loadTariffsToInputs();
+      const fuelInput = document.getElementById('trip-current-fuel-l');
+      if (fuelInput && typeof appState.currentFuelLiters === 'number') {
+        fuelInput.value = appState.currentFuelLiters;
+      }
       calculateLocationTripCost();
       renderMaintenanceModule();
       evaluateAndRenderMaintenanceAlerts(false);
       renderAccelRecords();
       renderVoiceNotes();
       calculateChargingTime();
-      renderV2LDevices();
-      updateWaypointDistance();
-      renderOffroadAndEzba();
+      renderParkingMemory();
       checkTightSpot();
-      renderQatta();
       document.getElementById('speed-limit-input').value = appState.speedLimit || 120;
       document.getElementById('hud-limit-display').textContent = appState.speedLimit || 120;
     }
