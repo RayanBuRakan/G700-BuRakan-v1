@@ -34,7 +34,6 @@
         return canvas.toDataURL('image/png');
       }
 
-      // Metallic brushed charcoal studio background
       const bgGrad = ctx.createRadialGradient(256 * s, 185 * s, 24 * s, 256 * s, 256 * s, 370 * s);
       bgGrad.addColorStop(0, '#444A52');
       bgGrad.addColorStop(0.52, '#23272D');
@@ -48,7 +47,6 @@
       ctx.fillStyle = vigGrad;
       ctx.fillRect(0, 0, size, size);
 
-      // Silver-steel beveled frame
       ctx.save();
       const pad = 16 * s, r = 34 * s, w = size - pad * 2, h = size - pad * 2;
       const frameGrad = ctx.createLinearGradient(0, pad, size, size - pad);
@@ -67,7 +65,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Ground contact shadow
       const shGrad = ctx.createRadialGradient(272 * s, 314 * s, 14 * s, 272 * s, 314 * s, 198 * s);
       shGrad.addColorStop(0, 'rgba(0,0,0,0.92)');
       shGrad.addColorStop(0.68, 'rgba(0,0,0,0.52)');
@@ -77,7 +74,6 @@
       ctx.ellipse(274 * s, 314 * s, 192 * s, 28 * s, -0.05, 0, Math.PI * 2);
       ctx.fill();
 
-      // Jetour G700 3/4 front-left studio silhouette
       ctx.save();
       ctx.fillStyle = '#14171C';
       ctx.beginPath();
@@ -108,7 +104,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // Windshield & side windows
       ctx.fillStyle = '#1A1E24';
       ctx.beginPath();
       ctx.moveTo(194 * s, 108 * s);
@@ -127,7 +122,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Front grille + C-clamp LEDs
       ctx.fillStyle = '#0E1014';
       ctx.beginPath();
       ctx.roundRect(72 * s, 174 * s, 168 * s, 46 * s, 6 * s);
@@ -146,7 +140,6 @@
       ctx.textAlign = 'center';
       ctx.fillText('J E T O U R', 148 * s, 195 * s);
 
-      // Bumper & G700 Plate
       ctx.fillStyle = '#191C21';
       ctx.beginPath();
       ctx.roundRect(68 * s, 222 * s, 178 * s, 48 * s, 8 * s);
@@ -164,7 +157,6 @@
       ctx.font = `700 ${Math.round(12 * s)}px sans-serif`;
       ctx.fillText('G700', 140 * s, 247 * s);
 
-      // Wheels
       const drawWheel = (cx, cy, rx, ry) => {
         ctx.fillStyle = '#0B0C0F';
         ctx.beginPath();
@@ -184,7 +176,6 @@
       drawWheel(430 * s, 248 * s, 26 * s, 36 * s);
       ctx.restore();
 
-      // Champagne-Gold 3D Wordmark: BuRakan
       ctx.save();
       ctx.font = `700 ${Math.round(98 * s)}px Georgia, "Times New Roman", serif`;
       ctx.textAlign = 'center';
@@ -1171,7 +1162,7 @@
           <div class="top-actions">
             <button type="button" class="gh-cloud-pill" onclick="syncWithGitHubCloud(false)" title="فحص تحديثات GitHub">
               <span id="gh-status-dot" class="gh-dot"></span>
-              <span class="num">v2050.2.0</span>
+              <span class="num">v2050.2.1</span>
               <span id="gh-status-label">محدّث</span>
             </button>
 
@@ -1377,7 +1368,7 @@
               <div class="form-group">
                 <label class="form-label">نقطة الانطلاق (اختر من قوقل ماب أو موقعي الحالي)</label>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <input type="text" id="trip-origin-name" class="form-control" style="flex:1; min-width:130px;" value="موقعي الحالي" placeholder="نقطة الانطلاق..." oninput="calculateLocationTripCost()" />
+                  <input type="text" id="trip-origin-name" class="form-control" style="flex:1; min-width:130px;" value="موقعي الحالي" placeholder="نقطة الانطلاق..." oninput="handleLocationFieldTyping('origin')" />
                   <button type="button" class="btn btn-sm btn-outline" onclick="useCurrentGPSForOrigin()">📍 موقعي</button>
                   <button type="button" class="btn btn-sm btn-tan" onclick="openGoogleMapsPickerModal('origin')">🗺️ قوقل ماب</button>
                 </div>
@@ -1386,14 +1377,20 @@
               <div class="form-group">
                 <label class="form-label">الوجهة (اختر من نافذة قوقل ماب)</label>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <input type="text" id="trip-dest-name" class="form-control" style="flex:1; min-width:130px;" value="جدة (الكورنيش)" placeholder="الوجهة..." oninput="calculateLocationTripCost()" />
+                  <input type="text" id="trip-dest-name" class="form-control" style="flex:1; min-width:130px;" value="جدة (الكورنيش)" placeholder="الوجهة..." oninput="handleLocationFieldTyping('dest')" />
                   <button type="button" class="btn btn-sm btn-tan" onclick="openGoogleMapsPickerModal('dest')">🗺️ قوقل ماب</button>
                 </div>
               </div>
 
               <div class="form-group">
-                <label class="form-label">المسافة الإجمالية (كم)</label>
-                <input type="number" id="trip-distance-km" class="form-control num" value="85" min="1" oninput="calculateLocationTripCost()" />
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <label class="form-label">المسافة الإجمالية (كم)</label>
+                  <span id="distance-calc-status" style="font-size:10.5px; color:var(--status-green); font-weight:600;">محسوبة تلقائياً</span>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <input type="number" id="trip-distance-km" class="form-control num" style="flex:1;" value="85" min="1" oninput="calculateLocationTripCost()" />
+                  <button type="button" class="btn btn-sm btn-outline" onclick="recalculateRouteDistanceAutomatically(true)" title="إعادة حساب المسافة بين الانطلاق والوجهة">🔄 احسب</button>
+                </div>
               </div>
             </div>
 
@@ -1416,6 +1413,51 @@
             </div>
 
             <div id="location-trip-results" style="background:rgba(7, 10, 15, 0.92); border:1px solid rgba(var(--mode-aura-rgb), 0.42); border-radius:16px; padding:16px; margin-top:4px;"></div>
+          </div>
+
+          <!-- Daily Fuel & Electricity Consumption Log (Editable & Deletable) -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">سجل صرفية البنزين والكهرباء اليومي (بتاريخ اليوم • قابل للتعديل والحذف)</div>
+              <span id="daily-consumption-total-badge" class="badge badge-tan num">0.00 SAR</span>
+            </div>
+
+            <form onsubmit="addDailyConsumptionEntry(event)" style="margin-bottom:14px;">
+              <div class="grid-4">
+                <div class="form-group">
+                  <label class="form-label">تاريخ يوم الصرفية</label>
+                  <input type="date" id="cons-date" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">المسافة المقطوعة في اليوم (كم)</label>
+                  <input type="number" step="0.1" id="cons-distance" class="form-control num" placeholder="مثال: 85" oninput="autoEstimateDailyConsumptionCost()" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">صرفية البنزين (لتر أو كم من 800)</label>
+                  <input type="number" step="0.1" id="cons-fuel-liters" class="form-control num" value="0" min="0" oninput="autoEstimateDailyConsumptionCost()" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">صرفية الكهرباء (kWh)</label>
+                  <input type="number" step="0.1" id="cons-elec-kwh" class="form-control num" value="0" min="0" oninput="autoEstimateDailyConsumptionCost()" required />
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label">إجمالي التكلفة (ريال SAR)</label>
+                  <input type="number" step="0.01" id="cons-cost-sar" class="form-control num" placeholder="تُحسب تلقائياً أو أدخلها" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">وصف المشوار / ملاحظات اليوم</label>
+                  <input type="text" id="cons-notes" class="form-control" placeholder="مثال: مشوار مكة - جدة مود Comfort" />
+                </div>
+                <div class="form-group" style="justify-content:flex-end;">
+                  <button type="submit" class="btn btn-tan" style="width:100%;">+ تسجيل صرفية اليوم</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="daily-consumption-history-list" style="display:flex; flex-direction:column; gap:9px; max-height:360px; overflow-y:auto;"></div>
           </div>
 
           <!-- Tariffs Settings -->
@@ -1822,7 +1864,7 @@
     /* ========================================================================
        CORE APPLICATION STATE & STORAGE
        ======================================================================== */
-    const APP_VERSION = '2050.2.0';
+    const APP_VERSION = '2050.2.1';
     const STORAGE_KEY = 'jetour_g700_phev_2026_clean_v1';
     const DOCK_STATE_KEY = 'jetour_g700_dock_collapsed_v1';
 
@@ -1945,6 +1987,7 @@
         }
       ],
       maintenanceLogs: [],
+      dailyConsumptionLogs: [],
       accelRecords: ['4.62 s', '4.75 s'],
       voiceNotes: [],
       parkedLocation: null,
@@ -1956,7 +1999,12 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, DEFAULT_STATE, parsed, {
+            dailyConsumptionLogs: Array.isArray(parsed.dailyConsumptionLogs) ? parsed.dailyConsumptionLogs : []
+          });
+        }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
@@ -2066,8 +2114,11 @@
       if (locEl) locEl.textContent = currentPlaceLabel;
 
       const originInput = document.getElementById('trip-origin-name');
-      if (originInput && originInput.value.trim() === 'موقعي الحالي') {
+      if (originInput && (originInput.value.trim() === 'موقعي الحالي' || originInput.value.trim().startsWith('موقعي الحالي ('))) {
         window._tripOriginCoords = { lat: coords.latitude, lon: coords.longitude };
+        if (window._tripDestCoords) {
+          computeDistanceFromCoordsToDest();
+        }
         calculateLocationTripCost();
       }
 
@@ -2440,7 +2491,7 @@
     }
 
     /* ========================================================================
-       MODULE 2: TRIP COST CALCULATOR + POPUP GOOGLE MAPS PICKER
+       MODULE 2: AUTO DISTANCE CALCULATION + GOOGLE MAPS PICKER + DAILY LOGS
        ======================================================================== */
     function loadTariffsToInputs() {
       const t = appState.tariffs || DEFAULT_STATE.tariffs;
@@ -2486,6 +2537,9 @@
       if (origin === 'موقعي الحالي' && currentCoords) {
         window._tripOriginCoords = { lat: currentCoords.latitude, lon: currentCoords.longitude };
       }
+      window._tripDestCoords = null;
+      const statusEl = document.getElementById('distance-calc-status');
+      if (statusEl) statusEl.textContent = 'مسار جاهز';
       if (modeId) selectedTripModeId = modeId;
       calculateLocationTripCost();
       showToast(`تم تحميل مسار ${origin} ← ${dest} (${distKm} كم)`);
@@ -2495,9 +2549,7 @@
       const applyCoords = (lat, lon) => {
         window._tripOriginCoords = { lat, lon };
         document.getElementById('trip-origin-name').value = `موقعي الحالي (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
-        if (window._tripDestCoords) computeDistanceFromCoordsToDest();
-        calculateLocationTripCost();
-        showToast('تم تحديد موقعك الحالي كنقطة انطلاق');
+        recalculateRouteDistanceAutomatically(true);
       };
 
       if (currentCoords) {
@@ -2518,7 +2570,7 @@
     }
 
     function computeDistanceFromCoordsToDest() {
-      if (!window._tripOriginCoords || !window._tripDestCoords) return;
+      if (!window._tripOriginCoords || !window._tripDestCoords) return false;
       const R = 6371;
       const dLat = (window._tripDestCoords.lat - window._tripOriginCoords.lat) * Math.PI / 180;
       const dLon = (window._tripDestCoords.lon - window._tripOriginCoords.lon) * Math.PI / 180;
@@ -2527,8 +2579,103 @@
         Math.cos(window._tripDestCoords.lat * Math.PI / 180) *
         Math.sin(dLon / 2) ** 2;
       const straightKm = R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      const estimatedRoadKm = Math.max(1, Math.round(straightKm * 1.25));
+      const estimatedRoadKm = Math.max(1, Math.round(straightKm * 1.24));
       document.getElementById('trip-distance-km').value = estimatedRoadKm;
+      const statusEl = document.getElementById('distance-calc-status');
+      if (statusEl) statusEl.textContent = `محسوبة تلقائياً (${estimatedRoadKm} كم)`;
+      return true;
+    }
+
+    function parseCoordinatesFromText(rawText) {
+      if (!rawText) return null;
+      const m = rawText.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
+      if (m) {
+        const lat = Number(m[1]), lon = Number(m[2]);
+        if (!isNaN(lat) && !isNaN(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+          return { lat, lon };
+        }
+      }
+      return null;
+    }
+
+    async function geocodePlaceQuery(queryText) {
+      const trimmed = (queryText || '').trim();
+      if (!trimmed) return null;
+
+      if (trimmed === 'موقعي الحالي' || trimmed.startsWith('موقعي الحالي (')) {
+        const parsed = parseCoordinatesFromText(trimmed);
+        if (parsed) return parsed;
+        if (currentCoords) return { lat: currentCoords.latitude, lon: currentCoords.longitude };
+        return { lat: 21.3891, lon: 39.8579 }; // Makkah fallback
+      }
+
+      const directCoords = parseCoordinatesFromText(trimmed);
+      if (directCoords) return directCoords;
+
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ar&q=${encodeURIComponent(trimmed)}`;
+        const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+        const list = await res.json();
+        if (Array.isArray(list) && list.length > 0) {
+          return { lat: Number(list[0].lat), lon: Number(list[0].lon) };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    let _locationTypingDebounce = null;
+    function handleLocationFieldTyping(which) {
+      if (which === 'origin') window._tripOriginCoords = null;
+      else window._tripDestCoords = null;
+
+      calculateLocationTripCost();
+      clearTimeout(_locationTypingDebounce);
+      _locationTypingDebounce = setTimeout(() => {
+        recalculateRouteDistanceAutomatically(false);
+      }, 900);
+    }
+
+    async function recalculateRouteDistanceAutomatically(notifyUser = false) {
+      const originVal = (document.getElementById('trip-origin-name').value || '').trim();
+      const destVal = (document.getElementById('trip-dest-name').value || '').trim();
+      const statusEl = document.getElementById('distance-calc-status');
+
+      if (!originVal || !destVal) return;
+
+      if (statusEl) statusEl.textContent = 'جاري حساب المسافة...';
+
+      if (!window._tripOriginCoords) {
+        window._tripOriginCoords = await geocodePlaceQuery(originVal);
+      }
+      if (!window._tripDestCoords) {
+        window._tripDestCoords = await geocodePlaceQuery(destVal);
+      }
+
+      if (window._tripOriginCoords && window._tripDestCoords) {
+        // Try OSRM driving route distance first, fallback to road-adjusted Haversine
+        try {
+          const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${window._tripOriginCoords.lon},${window._tripOriginCoords.lat};${window._tripDestCoords.lon},${window._tripDestCoords.lat}?overview=false`;
+          const res = await fetch(osrmUrl);
+          const data = await res.json();
+          if (data && data.code === 'Ok' && data.routes && data.routes[0]) {
+            const roadKm = Math.max(1, Math.round(data.routes[0].distance / 1000));
+            document.getElementById('trip-distance-km').value = roadKm;
+            if (statusEl) statusEl.textContent = `مسافة الطريق: ${roadKm} كم ✓`;
+            calculateLocationTripCost();
+            if (notifyUser) showToast(`تم حساب المسافة تلقائياً: ${roadKm} كم`);
+            return;
+          }
+        } catch (e) {}
+
+        computeDistanceFromCoordsToDest();
+        calculateLocationTripCost();
+        if (notifyUser) {
+          showToast(`تم حساب المسافة التقريبية: ${document.getElementById('trip-distance-km').value} كم`);
+        }
+      } else {
+        if (statusEl) statusEl.textContent = 'أدخل المسافة يدوياً أو اختر من قوقل ماب';
+        calculateLocationTripCost();
+      }
     }
 
     function openGoogleMapsPickerModal(target) {
@@ -2570,7 +2717,7 @@
           </div>
 
           <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-tan" style="flex:1;" onclick="confirmGoogleMapsModalSelection()">✅ اعتماد هذا الموقع</button>
+            <button type="button" class="btn btn-tan" style="flex:1;" onclick="confirmGoogleMapsModalSelection()">✅ اعتماد وحساب المسافة تلقائياً</button>
             <button type="button" class="btn btn-outline" onclick="closeModal()">إلغاء</button>
           </div>
         </div>
@@ -2692,7 +2839,7 @@
       }
     }
 
-    function confirmGoogleMapsModalSelection() {
+    async function confirmGoogleMapsModalSelection() {
       const target = window._gmapsPickerTarget || 'dest';
       const sel = window._gmapsModalSelection;
       if (!sel || !sel.label) {
@@ -2706,15 +2853,8 @@
       if (target === 'origin') window._tripOriginCoords = sel.coords || null;
       else window._tripDestCoords = sel.coords || null;
 
-      if (window._tripOriginCoords && window._tripDestCoords) {
-        computeDistanceFromCoordsToDest();
-        showToast(`تم اعتماد "${sel.label}" وحساب المسافة (${document.getElementById('trip-distance-km').value} كم)`);
-      } else {
-        showToast(`تم اعتماد الموقع: ${sel.label}`);
-      }
-
       closeModal();
-      calculateLocationTripCost();
+      await recalculateRouteDistanceAutomatically(true);
     }
 
     function syncFuelRangeState() {
@@ -2834,8 +2974,8 @@
             </div>
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-            <a href="${gmapsRouteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="text-decoration:none;">🗺️ فتح المسار في قوقل ماب</a>
-            <span class="badge badge-green num">توفير المشوار: ${tripSavings.toFixed(1)} ريال</span>
+            <button type="button" class="btn btn-sm btn-tan" onclick="logCurrentCalculatedTripToDaily()">+ تسجيل هذه الصرفية بتاريخ اليوم</button>
+            <a href="${gmapsRouteUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="text-decoration:none;">🗺️ قوقل ماب</a>
           </div>
         </div>
 
@@ -2859,9 +2999,9 @@
           </div>
 
           <div style="background:rgba(7,10,15,0.7); border:1px solid var(--border-subtle); padding:11px; border-radius:12px;">
-            <div style="font-size:11.5px; color:var(--text-secondary);">مقارنة بسيارة V8 بنزين</div>
-            <div class="num" style="font-size:17px; font-weight:700; color:var(--text-muted); text-decoration:line-through;">${traditionalCost.toFixed(2)} SAR</div>
-            <div class="num" style="font-size:11px; color:var(--status-green);">وفّرت ${Math.round((tripSavings / Math.max(1, traditionalCost)) * 100)}% من التكلفة</div>
+            <div style="font-size:11.5px; color:var(--text-secondary);">توفير الهايبرد مقابل V8</div>
+            <div class="num" style="font-size:17px; font-weight:700; color:var(--status-green);">${tripSavings.toFixed(1)} SAR</div>
+            <div class="num" style="font-size:11px; color:var(--text-secondary);">وفّرت ${Math.round((tripSavings / Math.max(1, traditionalCost)) * 100)}% من التكلفة</div>
           </div>
         </div>
 
@@ -2899,6 +3039,194 @@
           </div>
         </details>
       `;
+    }
+
+    /* ================= DAILY FUEL & ELECTRICITY CONSUMPTION LOG ================= */
+    function autoEstimateDailyConsumptionCost() {
+      const liters = Number(document.getElementById('cons-fuel-liters').value) || 0;
+      const kwh = Number(document.getElementById('cons-elec-kwh').value) || 0;
+      const p91 = Number(document.getElementById('tariff-p91').value) || 2.18;
+      const p95 = Number(document.getElementById('tariff-p95').value) || 2.33;
+      const activeGrade = document.getElementById('active-fuel-grade').value || '95';
+      const fuelPrice = activeGrade === '95' ? p95 : p91;
+      const elecPrice = Number(document.getElementById('tariff-elec-ac').value) || 0.18;
+
+      const totalCost = (liters * fuelPrice) + (kwh * elecPrice);
+      document.getElementById('cons-cost-sar').value = totalCost.toFixed(2);
+    }
+
+    function logCurrentCalculatedTripToDaily() {
+      const origin = document.getElementById('trip-origin-name').value || 'نقطة الانطلاق';
+      const dest = document.getElementById('trip-dest-name').value || 'الوجهة';
+      const distKm = Math.max(1, Number(document.getElementById('trip-distance-km').value) || 85);
+      const currentFuelRangeKm = Math.min(800, Math.max(0, Number(document.getElementById('trip-current-fuel-km').value) || 0));
+      const startSoc = Math.min(100, Math.max(0, Number(document.getElementById('trip-start-soc').value) || 0));
+      const chargeSource = document.getElementById('trip-charge-source').value || 'ac';
+      const selectedMode = DRIVE_MODES_DATA.find(m => m.id === selectedTripModeId) || DRIVE_MODES_DATA[1];
+
+      const calc = computeCostForModeAndDistance(selectedMode, distKm, startSoc, chargeSource, currentFuelRangeKm);
+      const todayStr = new Date().toISOString().slice(0, 10);
+
+      appState.dailyConsumptionLogs = appState.dailyConsumptionLogs || [];
+      appState.dailyConsumptionLogs.unshift({
+        id: Date.now(),
+        date: todayStr,
+        distanceKm: distKm,
+        fuelLiters: Number(calc.litersUsed.toFixed(2)),
+        elecKwh: Number(calc.kwhUsed.toFixed(2)),
+        costSar: Number(calc.totalTripCost.toFixed(2)),
+        notes: `${origin} ➔ ${dest} (مود ${selectedMode.id})`
+      });
+
+      saveState();
+      renderDailyConsumptionLogs();
+      showToast('تم تسجيل صرفية المشوار في سجل الصرفية اليومي');
+    }
+
+    function addDailyConsumptionEntry(e) {
+      e.preventDefault();
+      const date = document.getElementById('cons-date').value || new Date().toISOString().slice(0, 10);
+      const distanceKm = Number(document.getElementById('cons-distance').value) || 0;
+      const fuelLiters = Number(document.getElementById('cons-fuel-liters').value) || 0;
+      const elecKwh = Number(document.getElementById('cons-elec-kwh').value) || 0;
+      const costSar = Number(document.getElementById('cons-cost-sar').value) || 0;
+      const notes = (document.getElementById('cons-notes').value || '').trim();
+
+      appState.dailyConsumptionLogs = appState.dailyConsumptionLogs || [];
+      appState.dailyConsumptionLogs.unshift({
+        id: Date.now(),
+        date,
+        distanceKm,
+        fuelLiters,
+        elecKwh,
+        costSar,
+        notes
+      });
+
+      document.getElementById('cons-distance').value = '';
+      document.getElementById('cons-fuel-liters').value = '0';
+      document.getElementById('cons-elec-kwh').value = '0';
+      document.getElementById('cons-cost-sar').value = '';
+      document.getElementById('cons-notes').value = '';
+
+      saveState();
+      renderDailyConsumptionLogs();
+      showToast('تم تسجيل صرفية البنزين والكهرباء بتاريخ اليوم');
+    }
+
+    function openEditConsumptionLogModal(entryId) {
+      const list = appState.dailyConsumptionLogs || [];
+      const item = list.find(x => x.id === entryId);
+      if (!item) return;
+
+      openModal('تعديل سجل صرفية البنزين والكهرباء', `
+        <form onsubmit="saveEditedConsumptionLog(event, ${item.id})">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">تاريخ الصرفية</label>
+              <input type="date" id="edit-cons-date" class="form-control" value="${item.date}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">المسافة (كم)</label>
+              <input type="number" step="0.1" id="edit-cons-dist" class="form-control num" value="${item.distanceKm}" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">صرفية البنزين (لتر)</label>
+              <input type="number" step="0.01" id="edit-cons-fuel" class="form-control num" value="${item.fuelLiters}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">صرفية الكهرباء (kWh)</label>
+              <input type="number" step="0.01" id="edit-cons-elec" class="form-control num" value="${item.elecKwh}" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">إجمالي التكلفة (SAR)</label>
+              <input type="number" step="0.01" id="edit-cons-cost" class="form-control num" value="${item.costSar}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">ملاحظات / المشوار</label>
+              <input type="text" id="edit-cons-notes" class="form-control" value="${item.notes || ''}" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-tan" style="width:100%;">حفظ التعديلات</button>
+        </form>
+      `);
+    }
+
+    function saveEditedConsumptionLog(e, entryId) {
+      e.preventDefault();
+      const list = appState.dailyConsumptionLogs || [];
+      const idx = list.findIndex(x => x.id === entryId);
+      if (idx === -1) return;
+
+      list[idx] = {
+        ...list[idx],
+        date: document.getElementById('edit-cons-date').value,
+        distanceKm: Number(document.getElementById('edit-cons-dist').value) || 0,
+        fuelLiters: Number(document.getElementById('edit-cons-fuel').value) || 0,
+        elecKwh: Number(document.getElementById('edit-cons-elec').value) || 0,
+        costSar: Number(document.getElementById('edit-cons-cost').value) || 0,
+        notes: document.getElementById('edit-cons-notes').value.trim()
+      };
+
+      saveState();
+      closeModal();
+      renderDailyConsumptionLogs();
+      showToast('تم تعديل سجل الصرفية بنجاح');
+    }
+
+    function deleteConsumptionLog(entryId) {
+      appState.dailyConsumptionLogs = (appState.dailyConsumptionLogs || []).filter(x => x.id !== entryId);
+      saveState();
+      renderDailyConsumptionLogs();
+      showToast('تم حذف سجل الصرفية');
+    }
+
+    function renderDailyConsumptionLogs() {
+      const dateInput = document.getElementById('cons-date');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().slice(0, 10);
+      }
+
+      const listEl = document.getElementById('daily-consumption-history-list');
+      const totalBadge = document.getElementById('daily-consumption-total-badge');
+      if (!listEl) return;
+
+      const logs = appState.dailyConsumptionLogs || [];
+      let totalSar = 0;
+
+      if (logs.length === 0) {
+        listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); text-align:center; padding:14px;">لا توجد سجلات صرفية يومية بعد. يمكنك الإضافة من النموذج أعلاه أو مباشرة من حاسبة المشوار.</div>`;
+        if (totalBadge) totalBadge.textContent = '0.00 SAR';
+        return;
+      }
+
+      listEl.innerHTML = logs.map(item => {
+        totalSar += Number(item.costSar) || 0;
+        return `
+          <div style="background:rgba(7,10,15,0.68); border:1px solid var(--border-subtle); border-radius:12px; padding:11px 13px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:3px;">
+                <strong class="num" style="color:var(--accent-gold-light); font-size:13px;">📅 ${item.date}</strong>
+                <span class="badge badge-tan num">${Number(item.distanceKm).toLocaleString('en-US')} كم</span>
+                <span class="badge badge-orange num">⛽ ${Number(item.fuelLiters).toFixed(1)} لتر</span>
+                <span class="badge badge-green num">⚡ ${Number(item.elecKwh).toFixed(1)} kWh</span>
+                <span class="badge badge-blue num">${Number(item.costSar).toFixed(2)} SAR</span>
+              </div>
+              ${item.notes ? `<div style="font-size:12px; color:var(--text-secondary);">📝 ${item.notes}</div>` : ''}
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button type="button" class="btn btn-sm btn-outline" onclick="openEditConsumptionLogModal(${item.id})">تعديل</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteConsumptionLog(${item.id})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (totalBadge) totalBadge.textContent = `الإجمالي: ${totalSar.toFixed(2)} SAR`;
     }
 
     /* ========================================================================
@@ -3974,6 +4302,7 @@
           fuelRangeInput.value = typeof appState.currentFuelRangeKm === 'number' ? appState.currentFuelRangeKm : 600;
         }
         calculateLocationTripCost();
+        renderDailyConsumptionLogs();
         renderMaintenanceModule();
         evaluateAndRenderMaintenanceAlerts(false);
         renderAccelRecords();
